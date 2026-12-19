@@ -57,10 +57,15 @@ def sync_auth() -> Path:
     names = {"sessdata": "SESSDATA", "bili_jct": "bili_jct", "buvid3": "buvid3"}
     cookies = []
     for key, name in names.items():
-        if not by_lower.get(key):
+        value = by_lower.get(key, "")
+        # bili-cli 的凭据里 buvid3 可能为空（之前实测只带 SESSDATA + bili_jct 也能存草稿）；
+        # buvid3 有值就带上，没值就跳过，不把它当成登录必需项。
+        if not value and key != "buvid3":
             raise RuntimeError(f"{cred_file} 里缺少 {key}")
+        if not value:
+            continue
         cookies.append({
-            "name": name, "value": by_lower[key], "domain": ".bilibili.com",
+            "name": name, "value": value, "domain": ".bilibili.com",
             "path": "/", "expires": -1, "httpOnly": False, "secure": True,
             "sameSite": "Lax",
         })

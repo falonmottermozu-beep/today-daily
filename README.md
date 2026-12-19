@@ -83,12 +83,12 @@
 
 ## B站日更视频（今天这条已升级）
 
-- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**93.2 秒，3.7 MB**，H.264 + AAC 30fps，口播 8 段；今天主推「小站隐私体检」）
-- 画面：每页 **Ken Burns 缓慢推近** + **ASS 小句字幕已烧录**（底部深色描边，不压内容）+ **很轻的合成和弦背景音乐**（numpy 自合成，无版权素材，混在成片里）；另附 `2026-12-19.srt`（小句级时间轴）、`script.md`（口播稿）、`upload.md`（3 个标题候选 / 简介 / 标签 / 置顶评论 / 上传提示）。
+- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**93.2 秒，3.8 MB**，H.264 + AAC 30fps，口播 8 段；今天主推「小站隐私体检」）
+- 画面：第 5 段有**产品流程示意动画**（浏览器窗口、自动输入网址、体检进度条、红黄绿三张报告卡依次出现，明确标注“示意动画 · 不是实拍录屏”）；其余页 **Ken Burns 缓慢推近** + **ASS 小句字幕已烧录**（底部深色描边，不压内容）+ **很轻的合成和弦背景音乐**（numpy 自合成，无版权素材，混在成片里）；另附 `2026-12-19.srt`（小句级时间轴）、`script.md`（口播稿）、`upload.md`（3 个标题候选 / 简介 / 标签 / 置顶评论 / 上传提示）。
 - 封面上传用 `video/2026-12-19/cover.png`（1146×717），另有 `cover-16x9.png`（1920×1080）。
 - 运行：`python make_video.py`（默认最新一期）或 `python make_video.py --date 2026-12-19`；`--tts-only` 只重做口播和文案。需要 `edge-tts` 联网、`playwright` + 系统 Chrome、`ffmpeg/ffprobe`、Pillow、numpy；音色 `zh-CN-YunxiNeural`、语速 `+8%`。
-- 已用 ffprobe 核对：h264 1920×1080 30fps + aac，93.245898 秒，3,890,166 字节；音量 mean −27.6 dB / max −4.7 dB；抽查 3 / 47 / 88 秒帧（frame_min3_3/47/88.jpg），字幕正常、不挡内容。
-- **草稿箱自动上传（本机）**：用 `@deluxebear/bilibilicli@0.1.0`（Node 版 Playwright 依赖已装到 `tools/bilibilicli/package/node_modules`）+ 本机 `bili-cli` 的登录 cookie，**今天这条已经上传到 B站草稿箱（未公开）**：draft id `4293598`、cid `44589779076`，标题「小站隐私体检：你的弹窗真拒绝追踪了吗？｜每天一个能落地的点子」，分区 科技 → 软件应用（tid 230），封面和简介文案都带上了。
+- 已用 ffprobe 核对：h264 1920×1080 30fps + aac，93.245898 秒，3,967,880 字节；音量 mean −27.6 dB / max −4.7 dB；抽查第 5 段 44.5 / 50.7 秒帧（frame_demo_final2.jpg / frame_demo_final.jpg）与示意帧 contact sheet（.cache/verify/demo_contact.jpg），流程动画、字幕正常、不挡内容。
+- **草稿箱自动上传（本机）**：用 `@deluxebear/bilibilicli@0.1.0`（Node 版 Playwright 依赖已装到 `tools/bilibilicli/package/node_modules`）+ 本机 `bili-cli` 的登录 cookie，**今天这条（带流程示意动画的新版）已经上传到 B站草稿箱（未公开）**：draft id `4293696`、cid `44590304469`，标题「小站隐私体检：你的弹窗真拒绝追踪了吗？｜每天一个能落地的点子」，分区 科技 → 软件应用（tid 230），封面、8 个标签和 425 字简介都带上了。旧的无动画草稿 `4293598` 已删除。
 - 每日自动化：Windows 计划任务 `TodayDailyVideoDraft` 每天 **08:15** 调 `pythonw.exe E:\DSH\opportunity-radar\run_video_draft.py`：`git pull --ff-only` 拉云端当天最新一期 → `make_video.py --date 今天` 出成片/封面/文案 → `bili_upload_draft.py` 把 `.bili-ai/credentials.json` 同步为 `~/.bilibilicli/profiles/default/auth.json` 后调用 `bilibilicli video draft` 存草稿。`state/bili-uploads.json` 记录每天是否已上传（一天只传一次；`--force` 才重传）。日志：`logs/video-draft-task.log`。**只进草稿箱，不自动公开发布**；发布前请在 B站创作中心 → 稿件管理 → 草稿箱 过目后点发布。
 - 手动补传：`python bili_upload_draft.py --date 2026-12-19`（或 `python run_video_draft.py` 手动跑整套）。电脑要开着 + 联网；若 B站登录 cookie 过期，需要重新登录 `bili-cli`，脚本会报上传失败。
 
@@ -153,8 +153,8 @@ opportunity-radar/
 - B站数据小报：`python bili_stats.py` 实测写入 `state/bili-stats.json`：粉丝 2、稿件 4、总播放 51、累计获赞 9；4 条已发布稿件的「平均看到」29.6% / 26.2% / 42.9% / 42.8%；近一周（结算日 20261218）播放 0 / 点赞 7 / 评论 0 / 分享 0 / 新增粉丝 1；小报桌面 + 手机截图目检正常（`.cache/verify/analytics_bili_final.png`）。
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
 - 云端：run 50484594138（打分质量版生成）与 50488657734（只部署最新一轮）均 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200，Playwright 打开 title 为「今天干啥 · 小站隐私体检 等 18 件 · 2026-12-19」，6 个分类 tab、footer 的「B站关注 ↗」、主推独立页链接都有；18 个独立页 200，sitemap 19 loc。失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
-- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,890,166 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-min3.log`。
-- B站草稿上传：`bilibilicli doctor` 确认账号 `吃Y-token的大肥鱼`（mid 3747586290748226）isLogin=true；`bilibilicli video draft` 返回 ok=true、草稿箱列表里已看到 draft id `4293598` / cid `44589779076`（标题、分区 230、8 个标签、封面 URL、422 字简介都在）。`run_video_draft.py` 端到端跑通（拉取→出片→发现今天已传则跳过）；Windows 计划任务 `TodayDailyVideoDraft` 已注册并手动触发：LastTaskResult=0，NextRunTime 2026-12-20 08:15。
+- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,967,880 字节；第 5 段流程示意动画帧生成、抽帧目检（小句字幕、缩放、封面、示意动画）正常；日志 `logs/make-video-20261219-demo.log`。
+- B站草稿上传：`bilibilicli doctor` 确认账号 `吃Y-token的大肥鱼`（mid 3747586290748226）isLogin=true；`bilibilicli video draft` 返回 ok=true、草稿箱列表里已看到新版 draft id `4293696` / cid `44590304469`（标题、分区 230、8 个标签、封面 URL、425 字简介都在），旧草稿 4293598 已删除；上传返回里没有 draft id，id 是由 `listDrafts` 查到的。`buvid3` 在凭据里可能为空，`sync_auth()` 已改为空则跳过（只强制 SESSDATA、bili_jct）。`run_video_draft.py` 端到端跑通（拉取→出片→发现今天已传则跳过）；Windows 计划任务 `TodayDailyVideoDraft` 已注册并手动触发：LastTaskResult=0，NextRunTime 2026-12-20 08:15。
 - 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`、`idea_desktop_top.png`、`idea_desktop_full.png`、`idea_mobile_top.png` 等。
 
 ## 已知边界

@@ -289,6 +289,138 @@ def slide_html(issue: dict, seg: dict) -> str:
     )
 
 
+DEMO_CSS = r"""
+.demo-scene .kicker{margin-top:18px;font-size:23px;letter-spacing:4px}
+.demo-scene h1{font-size:64px;line-height:1.1;margin:4px 0 10px;letter-spacing:-2px}
+.demo-scene .content{padding-top:2px;padding-bottom:62px;justify-content:flex-start}
+.browser{width:100%;border:3px solid #1B1812;border-radius:18px;background:#FBF7EE;box-shadow:9px 9px 0 #1B1812;overflow:hidden}
+.bbar{display:flex;align-items:center;gap:14px;height:46px;border-bottom:3px solid #1B1812;padding:0 20px;background:#E8E0CC}
+.dots{display:flex;gap:7px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #1B1812;background:#F5C84B;display:block}.dots i:nth-child(1){background:#D2471F}.dots i:nth-child(3){background:#3F8F6A}
+.addr{font-family:Consolas,'Courier New',monospace;font-size:19px;color:#5B5141}
+.live{margin-left:auto;font-size:18px;font-weight:800;color:#D2471F;letter-spacing:1px}
+.bbody{padding:14px 24px 14px}
+.dhead{display:flex;justify-content:space-between;align-items:center}
+.dtitle{font-size:29px;font-weight:900}
+.dtitle span{font-size:20px;font-weight:600;color:#6B6151;margin-left:12px}
+.dsub{font-size:20px;color:#6B6151}
+.url-row{display:flex;gap:12px;margin-top:8px}
+.url-box{flex:1;border:3px solid #1B1812;border-radius:10px;background:#fff;padding:8px 16px;font-family:Consolas,'Courier New',monospace;font-size:27px;font-weight:700;min-height:56px;white-space:nowrap;overflow:hidden}
+.go{display:flex;align-items:center;justify-content:center;border:3px solid #1B1812;border-radius:10px;background:#F5C84B;font-size:26px;font-weight:900;padding:0 20px;box-shadow:4px 4px 0 #1B1812;transform-origin:center;flex:none}
+.prow{display:flex;align-items:center;gap:14px;margin-top:10px}
+.pbar{flex:1;height:15px;border:2px solid #1B1812;background:#fff;overflow:hidden}
+#pfill{height:100%;width:0;background:#D2471F}
+#phase{font-size:20px;font-weight:700;color:#5B5141;min-width:335px;text-align:right}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.rcard{position:relative;border:3px solid #1B1812;border-radius:12px;background:#fff;padding:8px 16px 10px 26px;height:150px;display:flex;flex-direction:column;opacity:0;transform:translateY(16px)}
+.rcard .bar{position:absolute;left:0;top:0;bottom:0;width:12px;background:#F5C84B}
+.rcard.r .bar{background:#D2471F}.rcard.g .bar{background:#0B8F6A}
+.rhead{font-size:19px;font-weight:800;color:#6B6151;letter-spacing:2px}
+.rbig{font-size:34px;font-weight:900;line-height:1.25;margin-top:2px}
+.rsub{font-size:19px;color:#4D4638;font-weight:600;margin-top:2px}
+.rstat{margin-top:auto;font-size:19px;font-weight:900;padding:1px 12px;border:2px solid #1B1812;border-radius:999px;align-self:flex-start;background:#F3EDDE}
+.rcard.r .rstat{background:#D2471F;color:#fff}.rcard.g .rstat{background:#0B8F6A;color:#fff}
+.demo-note{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:19px;color:#6B6151}
+.demo-note b{color:#1B1812}
+"""
+
+
+def demo_html(issue: dict, seg: dict) -> str | None:
+    """给小站隐私体检主推做一段“产品流程示意”动画（按时间驱动的 DOM）。"""
+    if seg.get("n") != 5:
+        return None
+    main = issue["main"]
+    if not any(k in str(main.get("name", "")) for k in ("隐私", "Cookie", "弹窗")):
+        return None
+    d = float(seg.get("dur") or 0)
+    tpl = r'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>__CSS__ __DEMO_CSS__</style></head>
+<body class="demo-scene"><div class="frame">
+__TOPBAR__
+<div class="kicker">WHAT IT LOOKS LIKE</div>
+<h1>做出来长什么样？</h1>
+<div class="content">
+  <div class="browser">
+    <div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">xiaozhan-privacy.demo</span><span class="live">● FLOW DEMO</span></div>
+    <div class="bbody">
+      <div class="dhead"><div class="dtitle">小站隐私体检 <span>输入网址，先查再改</span></div><div class="dsub">示意动画</div></div>
+      <div class="url-row"><div class="url-box" id="url">https://</div><div class="go" id="go">开始体检 →</div></div>
+      <div class="prow"><div class="pbar"><div id="pfill"></div></div><div id="phase">输入网址</div></div>
+      <div class="results">
+        <div class="rcard r" id="rc1"><span class="bar"></span><div class="rhead">弹窗检查</div><div class="rbig">点了拒绝还跟</div><div class="rsub">Cookie 弹窗有没有真拒绝</div><span class="rstat">红 · 高</span></div>
+        <div class="rcard y" id="rc2"><span class="bar"></span><div class="rhead">追踪脚本</div><div class="rbig">哪几个在跑</div><div class="rsub">清单逐个列出来</div><span class="rstat">黄 · 中</span></div>
+        <div class="rcard g" id="rc3"><span class="bar"></span><div class="rhead">修改建议</div><div class="rbig">3 条改法</div><div class="rsub">照着改就行</div><span class="rstat">绿 · 低</span></div>
+      </div>
+      <div class="demo-note"><span><b>输入网址 → 体检 → 一张红黄绿报告</b></span><span>示意动画 · 不是实拍录屏</span></div>
+    </div>
+  </div>
+</div>
+__FOOT__
+</div>
+<script>
+const URLTEXT='www.example-shop.cn';
+const D=__DUR__;
+const cards=['rc1','rc2','rc3'];
+function clamp01(x){return Math.max(0,Math.min(1,x));}
+function setTime(t){
+  const n=Math.floor(clamp01((t-0.5)/1.7)*URLTEXT.length);
+  document.getElementById('url').textContent='https://'+URLTEXT.slice(0,n);
+  const active=t>=2.3&&t<2.95;
+  const go=document.getElementById('go');
+  go.style.transform=active?'scale(1.06)':'scale(1)';
+  go.style.boxShadow=active?'6px 6px 0 #1B1812':'4px 4px 0 #1B1812';
+  const p=clamp01((t-2.95)/3.25);
+  document.getElementById('pfill').style.width=(p*100).toFixed(1)+'%';
+  let ph='输入网址';
+  if(t>=2.3&&t<2.95) ph='点一下「开始体检」';
+  else if(t>=2.95&&t<4.4) ph='检查 Cookie 弹窗…';
+  else if(t>=4.4&&t<5.6) ph='扫描正在跑的追踪脚本…';
+  else if(t>=5.6&&t<6.2) ph='生成红黄绿报告…';
+  else if(t>=6.2) ph='体检完成 · 红黄绿报告已生成';
+  document.getElementById('phase').textContent=ph;
+  const starts=[6.3,7.3,8.3];
+  const hi=t>=9.2?Math.floor((t-9.2)/1.6)%3:-1;
+  cards.forEach((id,i)=>{
+    const a=clamp01((t-starts[i])/0.45);
+    const el=document.getElementById(id);
+    el.style.opacity=a.toFixed(2);
+    el.style.transform='translateY('+((1-a)*16).toFixed(1)+'px)';
+    el.style.boxShadow=i===hi?'6px 6px 0 #1B1812':'none';
+    el.style.background=i===hi?'#FBF7EE':'#fff';
+  });
+}
+setTime(0);
+</script>
+</body></html>'''
+    out = (
+        tpl.replace("__CSS__", CSS)
+        .replace("__DEMO_CSS__", DEMO_CSS)
+        .replace("__TOPBAR__", topbar(5))
+        .replace("__FOOT__", foot(issue))
+        .replace("__DUR__", f"{d:.3f}")
+    )
+    return out
+
+
+def render_demo_frames(html_text: str, seg: dict, outdir: Path, fps: int = 15) -> Path:
+    """把演示动画按 15fps 渲染成 jpg 帧序列，交给 ffmpeg 与口播/字幕合成。"""
+    from playwright.sync_api import sync_playwright
+    frames_dir = outdir / "frames"
+    frames_dir.mkdir(parents=True, exist_ok=True)
+    for old in frames_dir.glob("*.jpg"):
+        old.unlink()
+    n = max(1, int(round(float(seg["dur"]) * fps)))
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=CHROME, headless=True)
+        ctx = b.new_context(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+        page = ctx.new_page()
+        page.set_content(html_text, wait_until="load")
+        for i in range(n):
+            page.evaluate("(t) => window.setTime(t)", i / fps)
+            page.screenshot(path=str(frames_dir / f"frame-{i:04d}.jpg"), type="jpeg", quality=88)
+        ctx.close()
+        b.close()
+    return frames_dir
+
+
 def render_screens(htmls: list[str], slides_dir: Path, cover: Path) -> None:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -479,7 +611,24 @@ def build_video(segs: list[dict], slides_dir: Path, audio_dir: Path, out: Path, 
         d = float(seg["dur"])
         part = parts_dir / f"part-{i:02d}.mp4"
         write_seg_ass(seg, parts_dir / f"sub-{i:02d}.ass")
-        # 画面缓慢推近（Ken Burns）+ 把这一段的字幕烧进画面
+        demo_frames = seg.get("demo_frames")
+        if demo_frames:
+            # 第 5 段用按时间驱动的产品流程示意动画（不是实拍录屏），仍烧录同一份小句字幕
+            cmd = [
+                FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+                "-framerate", "15", "-start_number", "0",
+                "-i", str(Path(demo_frames) / "frame-%04d.jpg"),
+                "-i", str(audio_dir / f"seg-{i:02d}.mp3"),
+                "-t", f"{d:.3f}",
+                "-vf", f"fps=30,subtitles=filename=parts/sub-{i:02d}.ass",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                "-r", "30", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+                "-shortest", "-movflags", "+faststart", str(part),
+            ]
+            subprocess.run(cmd, check=True, cwd=str(outdir))
+            parts.append(part)
+            continue
+        # 其余画面缓慢推近（Ken Burns）+ 把这一段的字幕烧进画面
         vf = (
             "scale=3840:2160:flags=lanczos,"
             "zoompan=z='min(zoom+0.00035,1.045)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,"
@@ -553,11 +702,17 @@ def write_texts(date: str, issue: dict, segs: list[dict], outdir: Path) -> None:
     title2 = f"今天推荐一个能落地的小点子：{m['name']}"
     title3 = f"{m['name']}：{m.get('sell', '')}｜每天一个能落地的点子"
     tags = "#今天干啥 #每天一个能落地的点子 #副业点子 #搞钱思路 #小生意 #小工具"
+    has_demo = any(s.get("demo_frames") for s in segs)
+    screen_note = (
+        "第 5 段有产品流程示意动画（不是实拍录屏）+ 其余页缓慢推近动效 + 小句字幕已烧录 + 很轻的和弦背景音乐"
+        if has_demo else
+        "每页缓慢推近的动效 + 小句字幕已烧录 + 很轻的和弦背景音乐"
+    )
     up = [
         f"# B站发布文案 · {date}",
         "",
         f"- 视频：`{date}.mp4`（1920x1080）",
-        "- 画面：每页缓慢推近的动效 + 小句字幕已烧录 + 很轻的和弦背景音乐",
+        f"- 画面：{screen_note}",
         "- 封面：`cover.png`（B站推荐 1146x717）；备用 `cover-16x9.png`",
         f"- 字幕：画面里已经烧录了字幕；另附 `{date}.srt` 备用",
         "- 口播稿：`script.md`",
@@ -620,6 +775,15 @@ def main() -> None:
 
     # 2. 口播
     asyncio.run(tts_all(segs, audio_dir))
+    write_texts(date, issue, segs, outdir)
+
+    # 2.5 第 5 段若有产品流程示意动画，渲染时间驱动帧序列（需先有 TTS 时长）
+    for seg in segs:
+        demo = demo_html(issue, seg)
+        if demo:
+            seg["demo_frames"] = render_demo_frames(demo, seg, outdir)
+            print("  [demo] 第 5 段流程示意动画帧已生成", flush=True)
+    # 重新写 upload.md，让“画面：”包含演示动画说明
     write_texts(date, issue, segs, outdir)
 
     # 3. 拼视频

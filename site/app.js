@@ -28,6 +28,26 @@
   var votesHydrated = false;
   var VOTES_KEY = "today-daily-votes";
   var KIND_ORDER = ["视频", "小工具", "服务", "小生意", "资料包", "玩法"];
+  var EVENTS_KEY = "today-daily-events";
+  var LOCAL_API = (window.location.protocol === "http:" || window.location.protocol === "https:") &&
+    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" || window.location.hostname === "::1");
+
+  function trackEvent(type, extra) {
+    var ev = { type: String(type || ""), date: currentIssue ? String(currentIssue.date || "") : "", at: new Date().toISOString() };
+    if (extra) Object.keys(extra).forEach(function (key) { if (extra[key] != null) ev[key] = extra[key]; });
+    try {
+      var arr = JSON.parse(window.localStorage.getItem(EVENTS_KEY) || "[]");
+      if (!Array.isArray(arr)) arr = [];
+      arr.push(ev);
+      if (arr.length > 300) arr = arr.slice(arr.length - 300);
+      window.localStorage.setItem(EVENTS_KEY, JSON.stringify(arr));
+    } catch (err) { /* 存不了也不影响看内容 */ }
+    if (LOCAL_API) {
+      try {
+        fetch("/api/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(ev), keepalive: true }).catch(function () {});
+      } catch (err2) { /* 只统计，不挡操作 */ }
+    }
+  }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -147,6 +167,7 @@
     votes[voteKey(date, name)] = vote;
     saveLocalVotes();
     syncVoteUI();
+    trackEvent("vote", { item: name, kind: kind, vote: vote });
     fetch("/api/feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -283,7 +304,7 @@
         "</div>" +
         '<h3 class="pick-name">' + esc(pick.name) + "</h3>" +
         '<p class="pick-what">' + esc(pick.what) + "</p>" +
-        '<p class="pick-page"><a class="idea-link" href="' + esc(ideaSlug(currentIssue.date, no)) + '">有独立页 · 可搜可转 ↗</a></p>' +
+        '<p class="pick-page"><a class="idea-link" data-idea-name="' + esc(pick.name) + '" href="' + esc(ideaSlug(currentIssue.date, no)) + '">有独立页 · 可搜可转 ↗</a></p>' +
         (scoreLine ? '<p class="pick-scoreline">' + scoreLine + "</p>" : "") +
         voteRow(currentIssue, pick) +
         '<div class="pick-why"><span class="pick-label">为什么是现在</span><p>' + esc(pick.why_now) + "</p></div>" +
@@ -498,7 +519,7 @@
             "</div>" +
             (mainScoreHtml ? '<div class="score-note">' + mainScoreHtml + "</div>" : "") +
             voteRow(issue, main) +
-            '<p class="hero-page"><a class="idea-link" href="' + esc(ideaSlug(issue.date, 1)) + '">这个点子有独立页 · 可搜可转 ↗</a></p>' +
+            '<p class="hero-page"><a class="idea-link" data-idea-name="' + esc(main.name) + '" href="' + esc(ideaSlug(issue.date, 1)) + '">这个点子有独立页 · 可搜可转 ↗</a></p>' +
           "</div>" +
         "</section>" +
 
@@ -680,10 +701,11 @@
     return ok;
   }
 
-  function feedbackCopy(btn, label, defaultLabel, ok) {
+  function feedbackCopy(btn, label, defaultLabel, ok, item) {
     if (ok) showToast("已复制。打开反重力，粘贴发送就行。");
     else showToast("没复制上。上面的字可以手动选中复制。");
     if (!btn || !label || !ok) return;
+    trackEvent("copy", { item: item || "" });
     btn.classList.add("is-copied");
     label.textContent = "已复制 ✓ 去粘贴给反重力";
     if (copyTimers) {
@@ -697,16 +719,16 @@
     }
   }
 
-  function copyTextWithFeedback(text, btn, label, defaultLabel) {
+  function copyTextWithFeedback(text, btn, label, defaultLabel, item) {
     if (!text) return;
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () {
-        feedbackCopy(btn, label, defaultLabel, true);
+        feedbackCopy(btn, label, defaultLabel, true, item);
       }).catch(function () {
-        feedbackCopy(btn, label, defaultLabel, legacyCopy(text));
+        feedbackCopy(btn, label, defaultLabel, legacyCopy(text), item);
       });
     } else {
-      feedbackCopy(btn, label, defaultLabel, legacyCopy(text));
+      feedbackCopy(btn, label, defaultLabel, legacyCopy(text), item);
     }
   }
 
@@ -714,7 +736,7 @@
     var text = currentIssue && currentIssue.main ? String(currentIssue.main.brief || "") : "";
     var btn = $("copyBrief");
     var label = btn ? btn.querySelector(".copy-btn-label") : null;
-    copyTextWithFeedback(text, btn, label, "复制这段话，粘给反重力");
+    copyTextWithFeedback(text, btn, label, "复制这段话，粘给反重力", currentIssue && currentIssue.main ? currentIssue.main.name : "");
   }
 
   function setRefreshBusy(busy) {
@@ -745,6 +767,7 @@
       .then(function (result) {
         var data = result.data || {};
         if (result.status === 200 && data.ok) {
+          trackEvent("refresh", {});
           try { window.sessionStorage.setItem("today-refreshed", "1"); } catch (err) {}
           window.location.reload();
           return;
@@ -791,10 +814,17 @@
           var list = currentIssue && Array.isArray(currentIssue.picks) ? currentIssue.picks : [];
           var pick = list[idx];
           if (!pick) return;
-          copyTextWithFeedback(String(pick.brief || ""), pickBtn, pickBtn.querySelector(".pick-copy-label"), "复制这段，粘给反重力");
+          copyTextWithFeedback(String(pick.brief || ""), pickBtn, pickBtn.querySelector(".pick-copy-label"), "复制这段，粘给反重力", pick.name || "");
         }
       });
     }
+
+    document.addEventListener("click", function (e) {
+      var target = e.target;
+      if (!(target instanceof Element)) return;
+      var ideaLink = target.closest("a.idea-link");
+      if (ideaLink) trackEvent("idea_click", { item: ideaLink.getAttribute("data-idea-name") || "" });
+    });
 
     if (archiveList) {
       archiveList.addEventListener("click", function (e) {
@@ -808,6 +838,7 @@
         if (!found) return;
         if (archiveDialog) archiveDialog.close();
         renderIssue(found);
+        trackEvent("view", {});
         syncUrl(found.date);
         window.scrollTo(0, 0);
       });
@@ -851,6 +882,7 @@
     renderIssue(initial);
     syncUrl(initial.date);
     hydrateVotes();
+    trackEvent("view", {});
 
     try {
       if (window.sessionStorage.getItem("today-refreshed")) {

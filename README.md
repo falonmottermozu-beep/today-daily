@@ -21,6 +21,7 @@
 6. 往期在右上角「往期」；地址栏 `?date=YYYY-MM-DD` 可直达某一天。
 7. 每个点子都有独立页面（`site/ideas/`，页面上是「有独立页 · 可搜可转 ↗」），可以单独转发，也能被搜索引擎收录。
 8. 每个主推 / 其它点子上都有 **「这个点子行吗？ 行 / 不行」**；本地服务会记到 `state/feedback.json`，生成下一批时会作为口语化偏好参考（同等条件下多给点过“行”的形式、避开点过“不行”的）。
+9. 页脚「数据小报」→ 本机 `http://127.0.0.1:8765/analytics.html`：看今天被浏览、复制、点开独立页和投票的汇总（只在这台电脑的 8765 上有数据）。
 
 ## 每天自动更新（云端，电脑不开也跑）
 
@@ -36,8 +37,8 @@
 
 ## 发布包
 
-- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`idea.css`、`ideas/` 15 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
-- `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）。
+- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 15 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
+- `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）、`preview-analytics.png`（本机数据小报）。
 
 ## 这一份怎么来的
 
@@ -71,6 +72,12 @@
 - `radar.py` 的 `rebuild_site_data()` 写完结果后会自动调用 `build_idea_pages(data)`，本地生成与 GitHub Actions 云跑都会自动重建独立页。
 - 页面入口：首屏主推的「这个点子有独立页 · 可搜可转 ↗」；每张其它点子卡的「有独立页 · 可搜可转 ↗」。
 
+## 传播数据小报（本机）
+
+- 首页会自动记动作并 `POST /api/events`：`view`（打开页面/切往期）、`copy`（复制主推或某个点子的口令，带 `item` 名字）、`idea_click`（点独立页链接）、`refresh`（换一批成功）、`vote`（行/不行，带 `vote`）。同时写一份浏览器 localStorage（最多 300 条）。
+- `GET /api/analytics?date=YYYY-MM-DD` 汇总 `views / copies / ideaClicks / refreshes / votesUp / votesDown / byKindVotes / topItems`；`analytics.html`（noindex）显示 4 张卡、被复制/点开的点子排行、按形式投票。
+- 事件写在本机 `state/events.json`（最多 5000 条，已在 `.gitignore`）；只有本地 8765 记录，GitHub Pages 纯静态没有 `/api`，线上打开小报只显示说明。
+
 ## B站日更视频（今天这条已升级）
 
 - 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**95.6 秒，4.0 MB**，H.264 + AAC 30fps，口播 8 段）
@@ -95,7 +102,7 @@ python tools/gh_client.py ... # 本地 GitHub 调用 helper（tools/ 不进 git�
 ```
 
 - 需要 Python 3.11；`requirements.txt` 为 `requests>=2.31`；额外视频依赖按上面。
-- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
+- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`、`POST /api/events`（埋点）、`GET /api/analytics?date=...`（汇总）。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
 - 每次生成会更新 `reports/{date}.md`、`reports/latest.md`、`state/issue-{date}.json`、`state/shown-{date}.json`、`state/history.json`、`site/data.js` / `site/data.json`，并自动重建 `site/ideas/`、`site/sitemap.xml`、`site/robots.txt`。
 - 云端由 GitHub Actions 的 `daily.yml` 负责，每天北京时间 07:30 一次；不再依赖 Windows 计划任务。
 
@@ -113,9 +120,10 @@ opportunity-radar/
 ├── .github/workflows/daily.yml  # 云端每日生成 + 提交 + Pages 部署 + 失败 issue
 ├── tools/                    # 本地辅助（Cf MCP / GitHub helper），不进 git
 ├── reports/{date}.md、latest.md
-├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json
+├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json、events.json
 ├── site/                     # 「今天干啥」线上静态站
 │   ├── index.html、styles.css、app.js、data.js、data.json、favicon.svg
+│   ├── analytics.html        # 本机传播数据小报（noindex）
 │   ├── idea.css、ideas/2026-12-19-01..15.html
 │   └── sitemap.xml、robots.txt
 ├── logs/                     # 生成 / 服务 / 换一批 / 视频 / 云端失败日志
@@ -130,7 +138,7 @@ opportunity-radar/
 ## 验收记录（2026-12-19）
 
 - 语法：`python -m py_compile radar.py serve.py launch.pyw build_pages.py make_video.py` 通过；bundled node `--check site/app.js` 通过。
-- 界面：`test4.py` **35/35 passed**（分类 tab、默认视频、主推独占分类提示、展开、复制到剪贴板、手机 390 无溢出等；最新云数据 15 件）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（15 个独立页、title 唯一、canonical、JSON-LD、sitemap 16 loc、robots、复制、手机）。
+- 界面：`test4.py` **35/35 passed**（分类 tab、默认视频、主推独占分类提示、展开、复制到剪贴板、手机 390 无溢出等；最新云数据 15 件）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（15 个独立页、title 唯一、canonical、JSON-LD、sitemap 16 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API）。
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
 - 云端：run 50484594138 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200 且 Playwright 打开 title 等正常；失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
 - B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.02 + 7.20 + 12.14 + 13.25 + 16.94 + 10.27 + 11.76 + 15.05 秒，成片 95.607 秒、4,080,520 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-2035.log`、`logs/make-video-20261219-2040.log`。
@@ -140,6 +148,7 @@ opportunity-radar/
 
 - 目前只有 1 期真实内容（2026-12-19）；往期功能之前用测试数据验证过，列表结构没变。
 - 云端 GitHub Pages 是静态托管：它没有本地 `/api`，所以「换一批」和口味落盘只在本地 8765 有效；线上「换一批」会提示连不上，投票只存浏览器 localStorage。
+- 传播数据（浏览 / 复制 / 独立页点击 / 投票 / 换一批）也只记在本地 8765 的 `state/events.json` 与 `state/feedback.json`；线上小报没有云端数据，要统计线上的访问得另外接统计服务或云函数（未做）。
 - 每日云端工作流只运行网页生成；B站视频仍要本机手动跑，云端不会自动生成/上传。
 - 「换一批」当天反复点很多次后会复用当天已出过的候选（热榜里合适的点子有限）。
 - 快捷方式点了会调 `pythonw.exe launch.pyw`；若 8765 已有别的进程占用、或 Python 环境变动，需要手动重启 `serve.py`。

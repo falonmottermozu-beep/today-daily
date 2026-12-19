@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>数据小报 · 今天干啥</title>
+  <style>
+    :root { --paper:#F3EDDE; --paper-2:#FBF7EE; --ink:#1B1812; --ink-2:#4D4638; --line:#C8BDA4; --accent:#D2471F; --yellow:#F5C84B; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Microsoft YaHei","Segoe UI",Arial,sans-serif; line-height:1.6; }
+    .an-wrap { max-width: 940px; margin: 0 auto; padding: 28px 22px 70px; }
+    .an-top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:14px; border-bottom:1.5px solid var(--ink); }
+    .an-back { color:var(--ink); text-decoration:none; font-weight:800; }
+    .an-back:hover { color:var(--accent); }
+    .an-tag { font-size:12px; letter-spacing:.08em; color:var(--ink-2); font-family:Consolas,monospace; }
+    .an-kicker { margin-top:44px; color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; }
+    h1 { margin:8px 0 10px; font-size:clamp(30px,5vw,56px); line-height:1.1; letter-spacing:-.02em; }
+    .an-lede { margin:0; max-width:680px; color:var(--ink-2); font-size:16px; }
+    .an-status { margin:22px 0 0; padding:12px 14px; border:1px dashed var(--line); color:var(--ink-2); background:var(--paper-2); }
+    .an-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px; }
+    .an-card { min-height:120px; border:1.5px solid var(--ink); background:var(--paper-2); padding:12px 14px 10px; box-shadow:3px 3px 0 var(--ink); }
+    .an-card--hi { background:var(--yellow); }
+    .an-card .lab { font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--ink-2); }
+    .an-card .num { display:block; font-size:38px; font-weight:900; line-height:1.2; }
+    .an-card .sub { font-size:12px; color:var(--ink-2); }
+    .an-sec { margin-top:32px; }
+    .an-sec h2 { display:inline-block; margin:0 0 12px; font-size:22px; border-bottom:3px solid var(--yellow); }
+    .an-list { margin:0; padding-left:22px; }
+    .an-list li { margin:4px 0; }
+    .an-empty { color:var(--ink-2); font-size:14px; }
+    .an-kinds { display:flex; flex-wrap:wrap; gap:8px; }
+    .an-kind { border:1px solid var(--line); background:var(--paper-2); padding:4px 10px; border-radius:999px; font-size:13px; }
+    .an-note { margin-top:30px; padding-top:12px; border-top:1px solid var(--line); color:var(--ink-2); font-size:12px; }
+    code { font-family:Consolas,monospace; }
+    @media (max-width:760px) { .an-cards { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:400px) { .an-cards { grid-template-columns:1fr; } .an-top { align-items:flex-start; flex-direction:column; gap:4px; } }
+  </style>
+</head>
+<body>
+  <div class="an-wrap">
+    <header class="an-top">
+      <a class="an-back" href="./index.html">← 回《今天干啥》</a>
+      <span class="an-tag">LOCAL · 本机 8765 · 数据小报</span>
+    </header>
+    <div class="an-kicker">WHAT'S WORKING · 小报</div>
+    <h1>什么东西被看了、被复制了？</h1>
+    <p class="an-lede">本机 8765 的浏览、复制口令、点子独立页点击，以及“行 / 不行”的投票，都汇总在这里。只数动作，不跟踪你是谁。</p>
+    <div id="anStatus" class="an-status">正在读本机数据…</div>
+    <div id="anCards" class="an-cards"></div>
+    <section class="an-sec">
+      <h2>被复制 / 被点开的点子</h2>
+      <div id="anTop" class="an-empty">还没有数据。</div>
+    </section>
+    <section class="an-sec">
+      <h2>按形式投票</h2>
+      <div id="anKinds" class="an-empty">还没有投票。</div>
+    </section>
+    <p class="an-note">数据存在本机 <code>state/events.json</code> + <code>state/feedback.json</code>。GitHub Pages 是纯静态站，不连这个接口；在那边看只显示说明。</p>
+  </div>
+  <script>
+    (function () {
+      "use strict";
+      var statusEl = document.getElementById("anStatus");
+      var cardsEl = document.getElementById("anCards");
+      var topEl = document.getElementById("anTop");
+      var kindsEl = document.getElementById("anKinds");
+      var local = (location.protocol === "http:" || location.protocol === "https:") &&
+        (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "::1");
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = String(text);
+        return e;
+      }
+      function card(label, num, sub, hi) {
+        var c = el("div", "an-card" + (hi ? " an-card--hi" : ""));
+        c.appendChild(el("span", "lab", label));
+        c.appendChild(el("b", "num", num));
+        c.appendChild(el("span", "sub", sub));
+        return c;
+      }
+      if (!local) {
+        statusEl.textContent = "线上静态站没有本机数据接口。要看数据小报，请用桌面快捷方式打开 127.0.0.1:8765。";
+        topEl.textContent = "—"; kindsEl.textContent = "—";
+        return;
+      }
+      fetch("/api/analytics").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || !d.ok) throw new Error("bad");
+        statusEl.textContent = "读到了 · 截至 " + (d.updated || "刚刚");
+        cardsEl.appendChild(card("被浏览", d.views, "页面打开次数", false));
+        cardsEl.appendChild(card("被复制", d.copies, "复制口令次数", true));
+        cardsEl.appendChild(card("点子页点击", d.ideaClicks, "点独立页链接次数", false));
+        cardsEl.appendChild(card("投票", d.votesUp + " / " + d.votesDown, "行 / 不行", false));
+        var top = Array.isArray(d.topItems) ? d.topItems : [];
+        topEl.textContent = "";
+        if (top.length) {
+          var ol = el("ol", "an-list");
+          top.forEach(function (t) { ol.appendChild(el("li", null, t.name + " — " + t.count + " 次")); });
+          topEl.appendChild(ol);
+        } else topEl.textContent = "还没有。复制一段口令或点开一个独立页，这里就会出现。";
+        var kinds = d.byKindVotes || {};
+        var keys = Object.keys(kinds);
+        kindsEl.textContent = "";
+        if (keys.length) {
+          var wrap = el("div", "an-kinds");
+          keys.forEach(function (k) { wrap.appendChild(el("span", "an-kind", k + " · " + kinds[k] + " 票")); });
+          kindsEl.appendChild(wrap);
+        } else kindsEl.textContent = "还没有投票。回首页点一下行 / 不行试试。";
+      }).catch(function () {
+        statusEl.textContent = "读不到统计接口。可能服务是旧版（请重启快捷方式），或页面没走 8765。";
+      });
+    })();
+  </script>
+</body>
+</html>

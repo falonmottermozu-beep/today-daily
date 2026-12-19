@@ -17,6 +17,7 @@ import subprocess
 import sys
 import threading
 import time
+from collections import Counter
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -28,6 +29,7 @@ LOGS = ROOT / "logs"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _refresh_lock = threading.Lock()
+_events_lock = threading.Lock()
 _state = {"busy": False, "date": "", "started": 0.0, "finished": 0.0, "ok": None}
 
 
@@ -76,6 +78,13 @@ class Handler(SimpleHTTPRequestHandler):
                 votes = [v for v in votes if v.get("date") == date]
             self._json(200, {"ok": True, "votes": votes})
             return
+        if path == "/api/analytics":
+            date = (parse_qs(urlparse(self.path).query).get("date") or [""])[0].strip()
+            if date and not DATE_RE.match(date):
+                self._json(400, {"ok": False, "message": "日期格式不对"})
+                return
+            self._json(200, _events_summary(date))
+            return
         return super().do_GET()
 
     def _origin_ok(self) -> bool:
@@ -101,6 +110,9 @@ class Handler(SimpleHTTPRequestHandler):
                 data = {}
         if not isinstance(data, dict):
             data = {}
+        if path == "/api/events":
+            self._handle_event(data)
+            return
         if path == "/api/feedback":
             self._handle_feedback(data)
             return
@@ -176,6 +188,33 @@ class Handler(SimpleHTTPRequestHandler):
         tmp.replace(path)
         self._json(200, {"ok": True, "message": "记下了。下次挑点子会参考你的口味。", "count": len(votes)})
 
+    def _handle_event(self, data: dict):
+        etype = str(data.get("type") or "").strip()
+        date = str(data.get("date") or "").strip()
+        if etype not in ("view", "copy", "idea_click", "refresh", "vote") or (date and not DATE_RE.match(date)):
+            self._json(400, {"ok": False, "message": "统计格式不对"})
+            return
+        ev = {
+            "type": etype,
+            "date": date,
+            "item": str(data.get("item") or "").strip()[:120],
+            "kind": str(data.get("kind") or "").strip()[:20],
+            "vote": str(data.get("vote") or "").strip()[:8],
+            "at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        with _events_lock:
+            events = _load_events()
+            events.append(ev)
+            if len(events) > 5000:
+                events = events[-5000:]
+            path = ROOT / "state" / "events.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"updated": time.strftime("%Y-%m-%d %H:%M:%S"), "events": events},
+                                      ensure_ascii=False, indent=1), encoding="utf-8")
+            tmp.replace(path)
+        self._json(200, {"ok": True})
+
 
 def _load_votes() -> list:
     path = ROOT / "state" / "feedback.json"
@@ -185,6 +224,45 @@ def _load_votes() -> list:
         return [v for v in votes if isinstance(v, dict)] if isinstance(votes, list) else []
     except Exception:
         return []
+
+
+def _load_events() -> list:
+    path = ROOT / "state" / "events.json"
+    try:
+        store = json.loads(path.read_text(encoding="utf-8"))
+        events = store.get("events") if isinstance(store, dict) else store
+        return [e for e in events if isinstance(e, dict)] if isinstance(events, list) else []
+    except Exception:
+        return []
+
+
+def _events_summary(date: str = "") -> dict:
+    """本机数据小报：浏览 / 复制的动作 / 点子页点击 / 行-不行 投票。"""
+    events = _load_events()
+    votes = _load_votes()
+    if date:
+        events = [e for e in events if e.get("date") == date]
+        votes = [v for v in votes if v.get("date") == date]
+    by_type = Counter(str(e.get("type") or "") for e in events)
+    items = Counter()
+    for e in events:
+        if e.get("type") in ("copy", "idea_click") and e.get("item"):
+            items[str(e["item"])] += 1
+    kind_votes = Counter(str(v.get("kind") or "未分类") for v in votes)
+    return {
+        "ok": True,
+        "date": date or "全部",
+        "views": int(by_type.get("view", 0)),
+        "copies": int(by_type.get("copy", 0)),
+        "ideaClicks": int(by_type.get("idea_click", 0)),
+        "refreshes": int(by_type.get("refresh", 0)),
+        "votesUp": sum(1 for v in votes if v.get("vote") == "up"),
+        "votesDown": sum(1 for v in votes if v.get("vote") == "down"),
+        "byType": dict(by_type),
+        "byKindVotes": dict(kind_votes),
+        "topItems": [{"name": n, "count": c} for n, c in items.most_common(8)],
+        "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
 
 
 def main():

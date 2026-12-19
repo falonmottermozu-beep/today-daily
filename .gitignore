@@ -5,6 +5,7 @@ logs/
 dist/
 tools/
 video/
+state/events.json
 __pycache__/
 *.pyc
 preview-*.png

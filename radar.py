@@ -38,7 +38,8 @@ _BANNED_IN_BRIEF = ("DSH", "GPT", "总控", "分工", "审查", "验收", "预�
 
 _MAIN_FIELDS = (
     "name", "what", "why_now", "who", "pain", "product", "sell",
-    "money", "market", "cost", "time", "tools", "risk", "first_step", "brief",
+    "money", "market", "cost", "time", "tools", "risk", "first_step",
+    "competitors", "validate", "brief",
 )
 
 _KINDS = ("视频", "小工具", "服务", "小生意", "资料包", "玩法")
@@ -129,6 +130,51 @@ def _load_history() -> dict:
         except Exception:
             return {}
     return {}
+
+
+def _load_feedback() -> list:
+    """用户点过的 行/不行（state/feedback.json）。"""
+    p = STATE_DIR / "feedback.json"
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        votes = data.get("votes") if isinstance(data, dict) else data
+        return [v for v in votes if isinstance(v, dict)] if isinstance(votes, list) else []
+    except Exception:
+        return []
+
+
+def _feedback_hint() -> str:
+    """把口味压成一段给模型看的提示：哪种形式点过行、哪种点过不行。"""
+    votes = _load_feedback()
+    if not votes:
+        return ""
+    likes, dislikes, up_names, down_names = {}, {}, [], []
+    for v in votes[-200:]:
+        kind = str(v.get("kind") or "").strip() or "其它"
+        name = str(v.get("name") or "").strip()
+        if v.get("vote") == "up":
+            likes[kind] = likes.get(kind, 0) + 1
+            if name:
+                up_names.append(name)
+        elif v.get("vote") == "down":
+            dislikes[kind] = dislikes.get(kind, 0) + 1
+            if name:
+                down_names.append(name)
+    if not likes and not dislikes:
+        return ""
+    bits = ["【老板的真实反馈（最近 200 条）】"]
+    if likes:
+        bits.append("点过“行”的形式：" + "、".join(f"{k}{n}" for k, n in sorted(likes.items(), key=lambda x: -x[1])) + "。")
+    if dislikes:
+        bits.append("点过“不行”的形式：" + "、".join(f"{k}{n}" for k, n in sorted(dislikes.items(), key=lambda x: -x[1])) + "。")
+    if up_names:
+        bits.append("点过“行”的名字（最近几个）：" + "、".join(up_names[-8:]) + "。")
+    if down_names:
+        bits.append("点过“不行”的名字（最近几个）：" + "、".join(down_names[-8:]) + "。")
+    bits.append("同等条件下，多给老板点过“行”的形式和方向一些位置；点过“不行”的形式、以及跟它们很像的换皮方向，少推或不推。别照抄旧名字，也别编理由。")
+    return "\n".join(bits)
 
 
 def _uniq_list(items) -> list:
@@ -311,7 +357,7 @@ SYS_PICK = """你每天帮一个普通人找“今天就能动手干的小机会
 - 宁可少，不可假。不要编造数据、用户数、收入、竞品情况；信号里没出现的，别当成事实，用“可能/看起来”这样的说法。
 
 输出 JSON，格式：
-{"candidates":[{"name":"短名字（不超过 12 字，像个项目名/标题）","kind":"小工具","what":"做什么，一句大白话，不超过 40 字","why_now":"为什么是现在，1-2 句大白话，点到具体信号","signals":["GH1","BL3"],"who":"谁会用到、谁可能掏钱","money":"钱从哪来、怎么收钱，1-2 句","effort":"大概要多久、几个人、花多少钱","mvp":"做出来是什么样，2-3 句具体描述（文章/视频/资料包/服务就写它长什么样）"}]}
+{"candidates":[{"name":"短名字（不超过 12 字，像个项目名/标题）","kind":"小工具","what":"做什么，一句大白话，不超过 40 字","why_now":"为什么是现在，1-2 句大白话，点到具体信号","signals":["GH1","BL3"],"who":"谁会用到、谁可能掏钱","money":"钱从哪来、怎么收钱，1-2 句","effort":"大概要多久、几个人、花多少钱","mvp":"做出来是什么样，2-3 句具体描述（文章/视频/资料包/服务就写它长什么样）","competition":"别人在做没：信号里看到的同类就点名；没看到就老实写‘还没看到直接对手，要再查’，别编","validate":"最快怎么验证：1 天内能做的一步（发视频/挂链接/问 3 个目标用户）"}]}
 给 24 个候选，6 种形式各 4 个，按值得做的程度从高到低排。signals 必须是下面出现过的编号，每条候选 0-3 个，宁缺毋滥，实在没有直接信号可以留空（why_now 里就说清只是方向判断），不要硬凑。只输出 JSON。"""
 
 SYS_AUDIT = """你是严格的“证据核对员”。下面每个候选都带着它挑中的信号（编号 + 来源 + 标题 + 摘要）。你的任务：逐条判断这个信号是不是真的直接支撑这个候选的“为什么是现在”。
@@ -351,6 +397,8 @@ SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥�
    "tools":"要什么工具、要几个人：1 句大白话",
    "risk":"最大的坑或不确定在哪：1 句大白话",
    "first_step":"如果现在就开始，第一步先干啥：1 句大白话",
+   "competitors":"别人在做没：从候选/信号里看到的同类就点名；没看到就老实写‘还没看到直接对手，要再查’，别编",
+   "validate":"最快怎么验证：1 天内能做的一步，比如先发一条内容看有没有人问、先挂个链接/收个定金、先给 3 个目标用户看",
    "brief":"一段要原样粘给反重力的话"
  },
  "backups":[
@@ -362,6 +410,7 @@ SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥�
 重要规则：
 - main.name 必须和某个候选的 name 一模一样；main.signals 必须原样抄该候选的 signals，不要自己改。
 - 只使用候选和信号里有的信息。不知道的数字（用户数、收入、市场规模、竞品名字）不要编；可以说“看起来/可能/没查到具体数字”。why_now 只复述候选 why_now 和 signals 里明确写出的事实，不要从别处补料、不要写候选没提的来源。
+- competitors 和 validate 要单独写，不能只重复前面的话：查不到对手就直说“还没看到直接对手，要再查”；第一步验证要具体到今天/明天就能做的一件小事。
 - 说人话：少用术语，不用“赋能、闭环、抓手、护城河、颠覆”这种空词。句子短，直接。
 - 不要提团队分工：不要写“让 DSH 做/GPT 审查/谁来干”之类的话（brief 里更不能写）。老板已经和反重力谈好了。
 
@@ -387,6 +436,24 @@ SYS_PICKS = """你要给《今天干啥》的“今天还有这些也能干”�
 - 只用候选里有的信息，不编数字，不提候选没提的来源。
 
 输出 JSON，每个候选都要出现，顺序一致：{"picks":[{"name":"候选名（照抄）","brief":"..."}]}。只输出 JSON。"""
+
+
+SYS_CURATE = """你是《今天干啥》的挑剔主编。下面这些候选是今天从热榜里初挑出来的，可能有重复换皮、凑数、不够硬的。请你来把质量关。
+
+对每个候选给一个 0-100 的“值得做指数”，四件事都算：
+- 是否有真实信号/需求苗头（没有信号的，最多 70 分）；
+- 一个人几天内能不能做出能看、能用、能卖的东西（要花大钱、大团队或很久的扣分）；
+- 谁掏钱、为什么现在愿意掏，讲不讲得清；
+- 是不是跟别人重复换皮、是不是只是新闻、太泛。
+
+去重：
+- 同一个需求、同一个人群、同一个故事换个名字的，只留最好的那一个；
+- 删掉明显凑数的、同质化严重的、泛泛而谈的；
+- 每种形式（视频/小工具/服务/小生意/资料包/玩法）最多留 4 个、至少留 1 个，总数 12-18 个最好；宁可少，不要凑。
+- 视频类要真能拍的画面/脚本才算，泛泛的“做自媒体”低分或删掉。
+- 只能从候选里保留，名字必须照抄，不能改名，不能造新候选。
+
+输出 JSON：{"kept":[{"name":"候选名照抄","score":88,"reason":"一句人话理由"}],"dropped":["被删的候选名"]}。kept 按分数从高到低排。只输出 JSON。"""
 
 
 # ------------------------------------------------------------------ 生成
@@ -440,6 +507,8 @@ def _finalize(final: dict, candidates: list) -> dict:
     # 以候选的真实信号为准（模型有时会改写）
     m["signals"] = list(cand.get("signals") or [])[:3]
     m["kind"] = _norm_kind(cand.get("kind"))
+    m["score"] = int(cand.get("score") or 0)
+    m["score_reason"] = str(cand.get("score_reason") or "").strip()
     final["backups"] = [
         {"name": str(b.get("name", "")).strip(), "line": str(b.get("line", "")).strip()}
         for b in final.get("backups", [])[:2]
@@ -462,6 +531,72 @@ def _fallback_pick_brief(cand: dict) -> str:
     if not _valid_pick_brief(s):
         s = f"反重力，帮我做一个「{name}」。先做个最小版本，做好给我看，我来发布。"
     return s
+
+
+def curate_candidates(candidates: list) -> list:
+    """主编打分 + 去重：给每个候选 0-100 分，删掉换皮/凑数项。失败退回原候选。"""
+    orig = [dict(c) for c in candidates if isinstance(c, dict)]
+    if not orig:
+        return []
+    keys = ("name", "kind", "what", "why_now", "who", "money", "effort", "mvp", "signals")
+    packed = [{k: c.get(k, "") for k in keys} for c in orig]
+    user = ("候选：\n" + json.dumps(packed, ensure_ascii=False, indent=1)
+            + "\n\n请给每个候选打分、去重，只输出约定 JSON。")
+    fb = _feedback_hint()
+    if fb:
+        user += "\n\n" + fb
+    messages = [{"role": "system", "content": SYS_CURATE}, {"role": "user", "content": user}]
+    for attempt in range(2):
+        try:
+            out = _parse_json(call_llm(messages, temperature=0.2, max_tokens=4000))
+            kept = out.get("kept") if isinstance(out, dict) else None
+            if not isinstance(kept, list) or not kept:
+                raise ValueError("kept 为空")
+            result, used = [], set()
+            for item in kept:
+                if not isinstance(item, dict):
+                    continue
+                c = _match_candidate(orig, item.get("name", ""))
+                if not c:
+                    continue
+                nm = _norm_name(c.get("name", ""))
+                if nm in used:
+                    continue
+                try:
+                    sc = int(float(item.get("score", 0)))
+                except Exception:  # noqa: BLE001
+                    sc = 0
+                cc = dict(c)
+                cc["score"] = max(0, min(100, sc))
+                cc["score_reason"] = str(item.get("reason") or "").strip()
+                result.append(cc)
+                used.add(nm)
+            if len(result) < 6:
+                raise ValueError(f"只留下 {len(result)} 个候选")
+            for k in _KINDS:
+                if any(_norm_kind(c.get("kind")) == k for c in result):
+                    continue
+                for c in orig:
+                    nm = _norm_name(c.get("name", ""))
+                    if _norm_kind(c.get("kind")) == k and nm not in used:
+                        cc = dict(c)
+                        cc["score"] = 60
+                        cc["score_reason"] = "作为这一形式的保底灵感"
+                        result.append(cc)
+                        used.add(nm)
+                        break
+            result.sort(key=lambda c: -int(c.get("score") or 0))
+            return result
+        except Exception as e:  # noqa: BLE001
+            print(f"  [curate] 第 {attempt + 1} 次没成功：{e}", flush=True)
+    print("  [curate] 打分去重没成功，退回原候选", flush=True)
+    out = []
+    for c in orig:
+        cc = dict(c)
+        cc.setdefault("score", min(95, 55 + 8 * min(len(cc.get("signals") or []), 3)))
+        cc.setdefault("score_reason", "按直接信号多少粗排")
+        out.append(cc)
+    return out
 
 
 def write_picks(candidates: list, main_name: str, date: str) -> list:
@@ -508,6 +643,10 @@ def write_picks(candidates: list, main_name: str, date: str) -> list:
             "money": str(c.get("money") or "").strip(),
             "effort": str(c.get("effort") or "").strip(),
             "mvp": str(c.get("mvp") or "").strip(),
+            "competition": str(c.get("competition") or "").strip(),
+            "validate": str(c.get("validate") or "").strip(),
+            "score": int(c.get("score") or 0),
+            "score_reason": str(c.get("score_reason") or "").strip(),
             "brief": brief,
         })
     print(f"[{date}] 另外 {len(picks)} 件灵感：" + " / ".join(p["name"] for p in picks), flush=True)
@@ -548,6 +687,9 @@ def generate(date: str, digest_only: bool = False):
                  f"已经推过的名字：{shown_names}\n已经用过的信号编号：{shown_codes}\n"
                  f"请不要重复上面的名字，不要换个说法重复同一个方向，也不要用上面这些信号编号；"
                  f"请从其余信号里找全新的机会。\n\n请按约定格式输出 24 个候选的 JSON（6 种形式各 4 个）。")
+    feedback_note = _feedback_hint()
+    if feedback_note:
+        user1 += "\n\n" + feedback_note
     t1 = call_llm([{"role": "system", "content": SYS_PICK}, {"role": "user", "content": user1}],
                   temperature=0.7, max_tokens=5000)
     cand = _parse_json(t1)
@@ -598,7 +740,13 @@ def generate(date: str, digest_only: bool = False):
         else:
             print(f"[{date}] 换一批没有找到全新候选，仍用初选结果（信号重复）", flush=True)
 
-    # 第二步：定稿 + 写日报和复制区
+    # 第二步：主编打分、去重，宁缺毋滥
+    print(f"[{date}] 让主编给候选打分、去重……", flush=True)
+    candidates = curate_candidates(candidates)
+    print(f"[{date}] 主编精选 {len(candidates)} 个：" +
+          " / ".join(f"{_norm_kind(c.get('kind'))}·{c.get('name', '')}({c.get('score', '?')})" for c in candidates), flush=True)
+
+    # 第三步：定稿 + 写日报和复制区
     print(f"[{date}] 让模型定主推、写日报和复制区……", flush=True)
     messages = [
         {"role": "system", "content": SYS_WRITE},
@@ -698,6 +846,8 @@ def build_issue(date: str, final: dict, payload: dict, total: int) -> dict:
     main["kind"] = _norm_kind(m.get("kind"))
     main["signals"] = list(m.get("signals", []))
     main["evidence"] = _evidence(m.get("signals", []))
+    main["score"] = int(m.get("score") or 0)
+    main["score_reason"] = str(m.get("score_reason") or "").strip()
     picks = []
     for p in final.get("picks", []) or []:
         p = p if isinstance(p, dict) else {}
@@ -711,6 +861,10 @@ def build_issue(date: str, final: dict, payload: dict, total: int) -> dict:
             "money": str(p.get("money") or "").strip(),
             "effort": str(p.get("effort") or "").strip(),
             "mvp": str(p.get("mvp") or "").strip(),
+            "competition": str(p.get("competition") or "").strip(),
+            "validate": str(p.get("validate") or "").strip(),
+            "score": int(p.get("score") or 0),
+            "score_reason": str(p.get("score_reason") or "").strip(),
             "brief": str(p.get("brief") or "").strip(),
             "evidence": _evidence(p.get("signals", [])),
         })

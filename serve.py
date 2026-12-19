@@ -20,7 +20,7 @@ import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
@@ -69,29 +69,45 @@ class Handler(SimpleHTTPRequestHandler):
                              "started": _state["started"], "finished": _state["finished"],
                              "lastOk": _state["ok"]})
             return
+        if path == "/api/feedback":
+            votes = _load_votes()
+            date = (parse_qs(urlparse(self.path).query).get("date") or [""])[0].strip()
+            if date:
+                votes = [v for v in votes if v.get("date") == date]
+            self._json(200, {"ok": True, "votes": votes})
+            return
         return super().do_GET()
 
-    def do_POST(self):
-        path = urlparse(self.path).path
-        if path != "/api/refresh":
-            self._json(404, {"ok": False, "message": "没有这个接口"})
-            return
-
+    def _origin_ok(self) -> bool:
         origin = self.headers.get("Origin") or ""
         if origin:
             host = (urlparse(origin).hostname or "").lower()
             if host not in ("127.0.0.1", "localhost", "::1"):
-                self._json(403, {"ok": False, "message": "只接受本机网页的请求"})
-                return
+                return False
+        return True
 
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if not self._origin_ok():
+            self._json(403, {"ok": False, "message": "只接受本机网页的请求"})
+            return
         length = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(min(length, 65536)) if length else b""
-        date = ""
+        data = {}
         if raw:
             try:
-                date = str(json.loads(raw.decode("utf-8")).get("date") or "").strip()
+                data = json.loads(raw.decode("utf-8"))
             except Exception:
-                date = ""
+                data = {}
+        if not isinstance(data, dict):
+            data = {}
+        if path == "/api/feedback":
+            self._handle_feedback(data)
+            return
+        if path != "/api/refresh":
+            self._json(404, {"ok": False, "message": "没有这个接口"})
+            return
+        date = str(data.get("date") or "").strip()
         if not date:
             date = dt.date.today().isoformat()
         if not DATE_RE.match(date):
@@ -139,6 +155,36 @@ class Handler(SimpleHTTPRequestHandler):
             _state["busy"] = False
             _state["finished"] = time.time()
             _refresh_lock.release()
+
+    def _handle_feedback(self, data: dict):
+        date = str(data.get("date") or "").strip()
+        name = str(data.get("name") or "").strip()[:120]
+        kind = str(data.get("kind") or "").strip()[:20]
+        vote = str(data.get("vote") or "").strip()
+        if not DATE_RE.match(date) or not name or vote not in ("up", "down"):
+            self._json(400, {"ok": False, "message": "反馈格式不对"})
+            return
+        votes = [v for v in _load_votes()
+                 if not (isinstance(v, dict) and v.get("date") == date and v.get("name") == name)]
+        votes.append({"date": date, "name": name, "kind": kind, "vote": vote,
+                      "at": time.strftime("%Y-%m-%d %H:%M:%S")})
+        store = {"updated": time.strftime("%Y-%m-%d %H:%M:%S"), "votes": votes}
+        path = ROOT / "state" / "feedback.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(path)
+        self._json(200, {"ok": True, "message": "记下了。下次挑点子会参考你的口味。", "count": len(votes)})
+
+
+def _load_votes() -> list:
+    path = ROOT / "state" / "feedback.json"
+    try:
+        store = json.loads(path.read_text(encoding="utf-8"))
+        votes = store.get("votes") if isinstance(store, dict) else store
+        return [v for v in votes if isinstance(v, dict)] if isinstance(votes, list) else []
+    except Exception:
+        return []
 
 
 def main():

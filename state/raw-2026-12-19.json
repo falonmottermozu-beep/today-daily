@@ -6,23 +6,23 @@
     {
      "title": "Anna's Archive Torrent Swarm Triage",
      "url": "https://project-elyx.github.io/ATor/",
-     "heat": "1221 分 · 332 评论",
+     "heat": "1223 分 · 333 评论",
      "summary": "Hacker News · by rendx",
-     "_rank": 1221
+     "_rank": 1223
     },
     {
      "title": "Gemini Helium",
      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-     "heat": "724 分 · 587 评论",
+     "heat": "724 分 · 588 评论",
      "summary": "Hacker News · by _hmj",
      "_rank": 724
     },
     {
      "title": "Anthropic's Rattle Language",
      "url": "https://github.com/anthropics/rattle",
-     "heat": "688 分 · 397 评论",
+     "heat": "689 分 · 397 评论",
      "summary": "Hacker News · by guybedo",
-     "_rank": 688
+     "_rank": 689
     },
     {
      "title": "Muse Glimmer 1.5",
@@ -34,9 +34,9 @@
     {
      "title": "Expanding our safeguards on AI research",
      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-     "heat": "551 分 · 578 评论",
+     "heat": "552 分 · 579 评论",
      "summary": "Hacker News · by surprisetalk",
-     "_rank": 551
+     "_rank": 552
     },
     {
      "title": "Three bugs in Anthropic's verified Rattle parser",
@@ -48,51 +48,58 @@
     {
      "title": "GTA VI Now Playable at 30 FPS on Linux",
      "url": "https://portwatch-vi.xyz/",
-     "heat": "484 分 · 424 评论",
+     "heat": "485 分 · 425 评论",
      "summary": "Hacker News · by notfried",
-     "_rank": 484
+     "_rank": 485
     },
     {
      "title": "GPT‑Live‑1.2 with full-duplex video",
      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-     "heat": "443 分 · 201 评论",
+     "heat": "444 分 · 201 评论",
      "summary": "Hacker News · by ilkkao",
-     "_rank": 443
+     "_rank": 444
     },
     {
      "title": "New versions of CockroachDB are going to be closed source",
      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
-     "heat": "368 分 · 222 评论",
+     "heat": "371 分 · 222 评论",
      "summary": "Hacker News · by aghuang",
-     "_rank": 368
+     "_rank": 371
     },
     {
      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
      "url": "https://github.com/V3sr/chonk.cpp",
-     "heat": "317 分 · 99 评论",
+     "heat": "318 分 · 100 评论",
      "summary": "Hacker News · by V3sr",
-     "_rank": 317
+     "_rank": 318
     },
     {
      "title": "Bongo Cat",
      "url": "https://bongo.cat/",
-     "heat": "311 分 · 56 评论",
+     "heat": "311 分 · 57 评论",
      "summary": "Hacker News · by colejohnson66",
      "_rank": 311
     },
     {
      "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
      "url": "https://github.com/emberian/swarmholler",
-     "heat": "307 分 · 22 评论",
+     "heat": "310 分 · 22 评论",
      "summary": "Hacker News · by rendx",
-     "_rank": 307
+     "_rank": 310
+    },
+    {
+     "title": "The Future of Libjpeg-Turbo",
+     "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+     "heat": "300 分 · 132 评论",
+     "summary": "Hacker News · by Y-bar",
+     "_rank": 300
     },
     {
      "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
      "url": "https://opendingo.com/research/2026-11-popular-websites",
-     "heat": "294 分 · 142 评论",
+     "heat": "295 分 · 142 评论",
      "summary": "Hacker News · by ravipatib",
-     "_rank": 294
+     "_rank": 295
     },
     {
      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
@@ -104,44 +111,37 @@
     {
      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-     "heat": "275 分 · 146 评论",
+     "heat": "276 分 · 146 评论",
      "summary": "Hacker News · by cwaffles",
-     "_rank": 275
+     "_rank": 276
     },
     {
      "title": "Ask HN: How can one help improve open models?",
      "url": "https://news.ycombinator.com/item?id=50960937",
-     "heat": "275 分 · 89 评论",
+     "heat": "276 分 · 89 评论",
      "summary": "Hacker News · by qwertyforce",
-     "_rank": 275
+     "_rank": 276
     },
     {
      "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
      "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
-     "heat": "214 分 · 43 评论",
+     "heat": "215 分 · 43 评论",
      "summary": "Hacker News · by xnx",
-     "_rank": 214
+     "_rank": 215
     },
     {
      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
      "url": "https://news.ycombinator.com/item?id=50962809",
-     "heat": "197 分 · 22 评论",
+     "heat": "203 分 · 24 评论",
      "summary": "Hacker News · by 0-day",
-     "_rank": 197
+     "_rank": 203
     },
     {
      "title": "Gitlab.com now supports post-quantum SSH keys",
      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
-     "heat": "112 分 · 11 评论",
+     "heat": "113 分 · 11 评论",
      "summary": "Hacker News · by kuahyeow",
-     "_rank": 112
-    },
-    {
-     "title": "Next-token prediction in 0.76 milliseconds on a single CPU core",
-     "url": "https://arxiv.org/abs/2612.28930",
-     "heat": "89 分 · 8 评论",
-     "summary": "Hacker News · by Betelbuddy",
-     "_rank": 89
+     "_rank": 113
     }
    ]
   },
@@ -158,9 +158,9 @@
     {
      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
      "url": "https://github.com/V3sr/chonk.cpp",
-     "heat": "317 分 · 99 评论",
+     "heat": "318 分 · 100 评论",
      "summary": "HN Show · by V3sr",
-     "_rank": 317
+     "_rank": 318
     },
     {
      "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
@@ -412,91 +412,91 @@
     {
      "title": "《叙世沙》首曝概念PV｜沙中世界",
      "url": "https://www.bilibili.com/video/BV1YmUKzLEyc",
-     "heat": "169.4万播放",
+     "heat": "170.2万播放",
      "summary": "UP主 叙世沙 · 分区 手机游戏 · 陛下，请宽恕我。 我曾令一切风化为沙， 如今，尚未落定的命运，已随王冠来到您的手中。 请您亲手杀了我—— 开启这战火与纷争的长夜。 ◇ - - - - - - "
     },
     {
      "title": "破个案子，真用得着这么大一座城吗？",
      "url": "https://www.bilibili.com/video/BV15bUazWE78",
-     "heat": "76.6万播放",
+     "heat": "78.1万播放",
      "summary": "UP主 你的影月月 · 分区 单机游戏 · "
     },
     {
      "title": "【独家】《凡人修仙传之慕兰之战》第29集【总第205集】",
      "url": "https://www.bilibili.com/video/BV1GFUizfE5s",
-     "heat": "333.4万播放",
+     "heat": "334.7万播放",
      "summary": "UP主 哔哩哔哩国创 · 分区 国产动画 · 每周六中午11:00，bilibili独家呈现"
     },
     {
      "title": "大家好，我是m0NESY，今天我终于入驻B站啦！",
      "url": "https://www.bilibili.com/video/BV1wVUazeEgV",
-     "heat": "29.3万播放",
+     "heat": "29.7万播放",
      "summary": "UP主 realm0NESY · 分区 电子竞技 · 咦!来了是吧!"
     },
     {
      "title": "《你看我像啥》",
      "url": "https://www.bilibili.com/video/BV1SzUaz1EgB",
-     "heat": "430.7万播放",
+     "heat": "431.4万播放",
      "summary": "UP主 Flicker2045 · 分区 短片 · 本作品使用@LibTV 制作《万妖城怪谈》第四话｜《你看我像啥》 张大宝随口一句话，把一只黄鼠狼封成了财神。 三天后，雷公下凡，发现自己多了四百个同行。 “两文"
     },
     {
      "title": "承太郎 vs DIO 这将是你见过最爽的开罗决战！【年度动画巡礼】",
      "url": "https://www.bilibili.com/video/BV1cfUezrEzt",
-     "heat": "142.9万播放",
+     "heat": "143.3万播放",
      "summary": "UP主 在下老酷 · 分区 MAD·AMV · 这期真给我做爽了，弥补了我小时候感觉最终决战不够爽的遗憾"
     },
     {
      "title": "-30°C中俄边境，东北人vs俄罗斯人，没想到倒霉的是我...",
      "url": "https://www.bilibili.com/video/BV11RUezVEKJ",
-     "heat": "130.7万播放",
+     "heat": "131.4万播放",
      "summary": "UP主 盗月社食遇记 · 分区 出行 · 一抬头全是俄罗斯人？这座曾经爆火的中俄边境小城，为什么如此魔幻？"
     },
     {
      "title": "《绝区零》耀嘉音EP | 十万次心跳",
      "url": "https://www.bilibili.com/video/BV1mSUez2Epe",
-     "heat": "49.9万播放",
+     "heat": "50.0万播放",
      "summary": "UP主 绝区零 · 分区 手机游戏 · 十万次心跳的声音替我铭记 挚爱你 十万次刻意去回避 为何一转眼又再别离 ▼ 制作名单 制作人：杨武韬 演唱：于梓贝 作词：于梓贝 作曲：杨武韬 / 于梓贝 编曲"
     },
     {
      "title": "《伪面庄园》小心他们的伪装。。",
      "url": "https://www.bilibili.com/video/BV1QjmSzhEZJ",
-     "heat": "47.2万播放",
+     "heat": "47.4万播放",
      "summary": "UP主 KL_qiqi_ · 分区 单机游戏 · 【世界观背景】 二十一世纪 50 年代，ZEYC 逐渐分裂解体，诞生了两大互相制衡又彼此合作的势力：由绿灵带领的伊甸园 (Eden)，以及霍克统领的机械世界 ("
     },
     {
      "title": "【纪录片】守护解放西·传承季 第5集 青春“修正”时",
      "url": "https://www.bilibili.com/video/BV17jU8z9EDo",
-     "heat": "117.8万播放",
+     "heat": "118.1万播放",
      "summary": "UP主 哔哩哔哩纪录片 · 分区 社会·美食·旅行 · 本期四个故事：1男孩街头摆摊独播被抓后装病；2、10岁男孩报警称被大人殴打警察调查还原真相；3、两男童偷盗被父母扭送派出所求助警察“吓唬”；4、亚文化青年街头抛"
     },
     {
      "title": "“雨爱，但是冻雨”",
      "url": "https://www.bilibili.com/video/BV1kcUvzuEuW",
-     "heat": "388.6万播放",
+     "heat": "389.7万播放",
      "summary": "UP主 十五的月亮廿九圆 · 分区 日常 · 又到了可以冰冰冰的时候，视频无后期调音，音量后期放大8倍，依旧夜深人静的时候录的视频，光线太暗开了个手电筒"
     },
     {
      "title": "比起对手，我更想成为你的伙伴",
      "url": "https://www.bilibili.com/video/BV1wRUaziE5z",
-     "heat": "71.3万播放",
+     "heat": "71.8万播放",
      "summary": "UP主 蓝色星原旅谣 · 分区 手机游戏 · 身为合作伙伴，理应互相了解。 嗯...准备好了，出发吧。 ✦《蓝色星原：旅谣》下载地址：https://www.biligame.com/detail/?id="
     },
     {
      "title": "《百万英镑》前7集合集",
      "url": "https://www.bilibili.com/video/BV1RYUeztE6J",
-     "heat": "71.7万播放",
+     "heat": "71.9万播放",
      "summary": "UP主 阿飞AIGC · 分区 影视剪辑 · "
     },
     {
      "title": "《人间异想计划》序章：缝补的爱与未达之愿 | 首测招募开启",
      "url": "https://www.bilibili.com/video/BV1eUCRzgESX",
-     "heat": "373.8万播放",
+     "heat": "374.2万播放",
      "summary": "UP主 人间异想计划 · 分区 单机游戏 · 雨夜里，她隔着一扇窗，看着别人家的生日蛋糕。 \"一起变成好朋友吧。\" 她想要的也许从来不是朋友。在异乐都，没说出口的愿望会变成执念，执念足够深时会长成一整个心像"
     },
     {
      "title": "《洛克王国：世界》S6赛季奇遇新精灵登场！",
      "url": "https://www.bilibili.com/video/BV1W7Uiz7Ekn",
-     "heat": "58.6万播放",
+     "heat": "58.9万播放",
      "summary": "UP主 洛克王国世界 · 分区 网络游戏 · 阿官温馨提示： 《洛克王国：世界》S6赛季「共绘祈愿」将于12月31日正式开启！ ▶游戏支持PC/安卓/鸿蒙/iOS多端游玩，全平台数据互通 ▶S5赛季创作者激"
     }
    ]
@@ -507,92 +507,92 @@
     {
      "title": "习近平主席出席G20峰会纪实",
      "url": "https://www.baidu.com/s?wd=%E4%B9%A0%E8%BF%91%E5%B9%B3%E4%B8%BB%E5%B8%AD%E5%87%BA%E5%B8%ADG20%E5%B3%B0%E4%BC%9A%E7%BA%AA%E5%AE%9E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7904227 热度",
+     "heat": "7903946 热度",
      "summary": "12月13日至16日，应美国总统特朗普邀请，习近平主席赴迈阿密出席二十国集团（G20）领导人第二十一次峰会。迈阿密3天时间，密集出席10余场重要双多边活动。“十五五”开局之年元首外交的收官之作，为国际社会观察中国与世界关系打开了一扇窗。"
     },
     {
      "title": "日本约80人代表团明起访华",
      "url": "https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E7%BA%A680%E4%BA%BA%E4%BB%A3%E8%A1%A8%E5%9B%A2%E6%98%8E%E8%B5%B7%E8%AE%BF%E5%8D%8E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7808660 热度",
+     "heat": "7809469 热度",
      "summary": "12月19日报道，日本关西经济界约80人代表团将于12月20日至22日访问北京，由松本正义等人共同担任团长。此前中日关系因相关言论跌入低谷，日本经济界试图在政治之外寻找对话突破口，希望经济界仍能像以往一样开展活动。"
     },
     {
      "title": "东北姑娘在杭州被冷哭",
      "url": "https://www.baidu.com/s?wd=%E4%B8%9C%E5%8C%97%E5%A7%91%E5%A8%98%E5%9C%A8%E6%9D%AD%E5%B7%9E%E8%A2%AB%E5%86%B7%E5%93%AD&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7712199 热度",
+     "heat": "7712759 热度",
      "summary": "近日，杭州飘雪，来自吉林延边的东北姑娘表示在杭州被冷哭。此前她以为杭州很暖和，未料杭州从短袖到寒冬仅12天。她感叹在东北零下28度都没这么冷，直言杭州零上气温让人意外，但表示心目中的西湖依然完美。"
     },
     {
      "title": "首艘首次首台！多领域硬核成果上新",
      "url": "https://www.baidu.com/s?wd=%E9%A6%96%E8%89%98%E9%A6%96%E6%AC%A1%E9%A6%96%E5%8F%B0%EF%BC%81%E5%A4%9A%E9%A2%86%E5%9F%9F%E7%A1%AC%E6%A0%B8%E6%88%90%E6%9E%9C%E4%B8%8A%E6%96%B0&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7618905 热度",
+     "heat": "7616391 热度",
      "summary": "近日，我国在深海钻探、超导单光子探测、商业航天等领域捷报频传，多项关键技术获突破。从深海探测到量子前沿，从商业航天到绿色航运，多个成果集中亮相，大国实力持续显现，期待更多前沿技术不断涌现！"
     },
     {
      "title": "杭州断桥上站满了追雪的人",
      "url": "https://www.baidu.com/s?wd=%E6%9D%AD%E5%B7%9E%E6%96%AD%E6%A1%A5%E4%B8%8A%E7%AB%99%E6%BB%A1%E4%BA%86%E8%BF%BD%E9%9B%AA%E7%9A%84%E4%BA%BA&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7523342 热度",
+     "heat": "7521303 热度",
      "summary": "19日下午，杭州西湖雪花纷飞，大量游客闻雪赶赴断桥打卡，有人收起伞感受飘雪，直呼“不期而遇的幸福”。受赏雪客流影响，下午3点左右断桥周边多条道路已出现拥堵。"
     },
     {
      "title": "考研英语",
      "url": "https://www.baidu.com/s?wd=%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7426547 热度",
+     "heat": "7428424 热度",
      "summary": "2027年研考引发吧友热议，有人感叹：“今年英二还是这么简单？”"
     },
     {
      "title": "日本扩军备武威胁世界",
      "url": "https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E6%89%A9%E5%86%9B%E5%A4%87%E6%AD%A6%E5%A8%81%E8%83%81%E4%B8%96%E7%95%8C&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7330587 热度",
+     "heat": "7330740 热度",
      "summary": "18日，日本政府召开内阁会议通过新版“安保三文件”，谋求强化远程攻击等军事能力，鼓吹发展军工产业刺激经济并在涉核问题上搞小动作。日本明治大学教授山田朗认为，文件体现出日本政府有意推动经济朝军事化方向发展，表明日本正朝着打造“总体战体制”方向"
-    },
-    {
-     "title": "朝鲜俄罗斯韩国同一天谴责日本",
-     "url": "https://www.baidu.com/s?wd=%E6%9C%9D%E9%B2%9C%E4%BF%84%E7%BD%97%E6%96%AF%E9%9F%A9%E5%9B%BD%E5%90%8C%E4%B8%80%E5%A4%A9%E8%B0%B4%E8%B4%A3%E6%97%A5%E6%9C%AC&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7237410 热度",
-     "summary": "12月18日，针对日本内阁会议通过三份安保相关文件，朝俄韩三国同日发声谴责。朝鲜指责日本企图谋求拥有核潜艇；俄罗斯表示日本正推进军事化，其在北海道部署远程导弹计划对俄构成直接威胁；韩国抗议该文件将“竹岛”表述为日本固有领土，并召见日本驻韩公"
     },
     {
      "title": "胖东来再发说明",
      "url": "https://www.baidu.com/s?wd=%E8%83%96%E4%B8%9C%E6%9D%A5%E5%86%8D%E5%8F%91%E8%AF%B4%E6%98%8E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7140390 热度",
+     "heat": "7239197 热度",
      "summary": "12月19日，胖东来再次发布“卡蓓诺洗发水”说明，回应前期调查结果为产品品牌和质量没有问题。商品下架主因是评估价格存在问题及品牌方营销模式问题。对于未形成最终处理标准，胖东来称需进行严谨调查与法律咨询以避免盲目处理，待了解清楚后再作方案。此"
     },
     {
-     "title": "中央巡查组要看材料 被告知领导不在",
-     "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%A4%AE%E5%B7%A1%E6%9F%A5%E7%BB%84%E8%A6%81%E7%9C%8B%E6%9D%90%E6%96%99+%E8%A2%AB%E5%91%8A%E7%9F%A5%E9%A2%86%E5%AF%BC%E4%B8%8D%E5%9C%A8&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7041129 热度",
-     "summary": "近日，中央安全生产考核巡查组在四川省遂宁市检查发现，个别企业存在涉嫌逃避检查、资料造假等乱象。此前，11月23日至12月3日巡查组在四川开展检查，发现一企业借放假逃避检查及燃气公司伪造告知书。当检查人员要查看该企业的材料时，工作人员回答：“"
+     "title": "朝鲜俄罗斯韩国同一天谴责日本",
+     "url": "https://www.baidu.com/s?wd=%E6%9C%9D%E9%B2%9C%E4%BF%84%E7%BD%97%E6%96%AF%E9%9F%A9%E5%9B%BD%E5%90%8C%E4%B8%80%E5%A4%A9%E8%B0%B4%E8%B4%A3%E6%97%A5%E6%9C%AC&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7143263 热度",
+     "summary": "12月18日，针对日本内阁会议通过三份安保相关文件，朝俄韩三国同日发声谴责。朝鲜指责日本企图谋求拥有核潜艇；俄罗斯表示日本正推进军事化，其在北海道部署远程导弹计划对俄构成直接威胁；韩国抗议该文件将“竹岛”表述为日本固有领土，并召见日本驻韩公"
     },
     {
      "title": "吃茄子能去除“老人味”吗",
      "url": "https://www.baidu.com/s?wd=%E5%90%83%E8%8C%84%E5%AD%90%E8%83%BD%E5%8E%BB%E9%99%A4%E2%80%9C%E8%80%81%E4%BA%BA%E5%91%B3%E2%80%9D%E5%90%97&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6949606 热度",
+     "heat": "7045365 热度",
      "summary": "日前，韩国一项研究发现茄子提取物能清除“老人味”主要成分2-壬烯醛约八成。此前，2001年日本研究证实“老人味”并非未洗净，而是40岁后皮肤脂质氧化产生2-壬烯醛。新研究指出茄子提取物有望用于外用护肤，但“吃茄子去味”无实验证实。专家建议勤"
-    },
-    {
-     "title": "茶卡盐湖边捡的盐能炒菜？不实",
-     "url": "https://www.baidu.com/s?wd=%E8%8C%B6%E5%8D%A1%E7%9B%90%E6%B9%96%E8%BE%B9%E6%8D%A1%E7%9A%84%E7%9B%90%E8%83%BD%E7%82%92%E8%8F%9C%EF%BC%9F%E4%B8%8D%E5%AE%9E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6855446 热度",
-     "summary": "日前，辟谣达人前往青海茶卡盐湖实地求真。此前网传“景区捡的盐能直接炒菜”“盐湖加了化学物质”。经求证：露天盐未经加工混杂尘土，达不到食品标准，不能食用。"
     },
     {
      "title": "多地鼓励一周休2.5天",
      "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%9C%B0%E9%BC%93%E5%8A%B1%E4%B8%80%E5%91%A8%E4%BC%912.5%E5%A4%A9&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6752016 热度",
+     "heat": "6945911 热度",
      "summary": "近年来，鼓励一周休2.5天或者“4.5天弹性工作制”，在越来越多的地方政府文件中被提及。整体来看，“每周休2.5天”或者“4.5天工作制”可进一步提高人们的生活品质、激发居民旅游消费热情。"
     },
     {
-     "title": "49.9万的人工心脏 医保报了34.9万",
-     "url": "https://www.baidu.com/s?wd=49.9%E4%B8%87%E7%9A%84%E4%BA%BA%E5%B7%A5%E5%BF%83%E8%84%8F+%E5%8C%BB%E4%BF%9D%E6%8A%A5%E4%BA%8634.9%E4%B8%87&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6663025 热度",
-     "summary": "12月19日，河南人工心脏医保新政首例受益患者位先生已能散步。此前12月1日该新政落地，位先生当日接受植入手术。其医疗总费用72万余元，经医保报销约41万，其中49.9万元人工心脏耗材报销34.9万。新政落地大幅减轻患者负担，使曾因高昂费用"
+     "title": "茶卡盐湖边捡的盐能炒菜？不实",
+     "url": "https://www.baidu.com/s?wd=%E8%8C%B6%E5%8D%A1%E7%9B%90%E6%B9%96%E8%BE%B9%E6%8D%A1%E7%9A%84%E7%9B%90%E8%83%BD%E7%82%92%E8%8F%9C%EF%BC%9F%E4%B8%8D%E5%AE%9E&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6848697 热度",
+     "summary": "日前，辟谣达人前往青海茶卡盐湖实地求真。此前网传“景区捡的盐能直接炒菜”“盐湖加了化学物质”。经求证：露天盐未经加工混杂尘土，达不到食品标准，不能食用。"
+    },
+    {
+     "title": "中央巡查组要看材料 被告知领导不在",
+     "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%A4%AE%E5%B7%A1%E6%9F%A5%E7%BB%84%E8%A6%81%E7%9C%8B%E6%9D%90%E6%96%99+%E8%A2%AB%E5%91%8A%E7%9F%A5%E9%A2%86%E5%AF%BC%E4%B8%8D%E5%9C%A8&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6760625 热度",
+     "summary": "近日，中央安全生产考核巡查组在四川省遂宁市检查发现，个别企业存在涉嫌逃避检查、资料造假等乱象。此前，11月23日至12月3日巡查组在四川开展检查，发现一企业借放假逃避检查及燃气公司伪造告知书。当检查人员要查看该企业的材料时，工作人员回答：“"
     },
     {
      "title": "男子嚼槟榔“割脸”后成立公益组织",
      "url": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E5%9A%BC%E6%A7%9F%E6%A6%94%E2%80%9C%E5%89%B2%E8%84%B8%E2%80%9D%E5%90%8E%E6%88%90%E7%AB%8B%E5%85%AC%E7%9B%8A%E7%BB%84%E7%BB%87&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6561697 热度",
+     "heat": "6657416 热度",
      "summary": "近日，一男子因嚼槟榔20多年患口腔癌“割脸”毁容后成立公益组织，每年要发上百条病友去世的信息，直言“很痛心很无奈”。此前，他从十五六岁起嚼槟榔，受生意圈子影响曾一天嚼上百颗。"
+    },
+    {
+     "title": "中央出手！整治外包用工乱象",
+     "url": "https://www.baidu.com/s?wd=%E4%B8%AD%E5%A4%AE%E5%87%BA%E6%89%8B%EF%BC%81%E6%95%B4%E6%B2%BB%E5%A4%96%E5%8C%85%E7%94%A8%E5%B7%A5%E4%B9%B1%E8%B1%A1&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6571973 热度",
+     "summary": "中央经济工作会议部署明年稳就业，首次明确提出加强外包领域治理。此前，外卖、快递等岗位外包问题集中，企业多借“假外包真派遣”套路致打工人待遇缩水、社保缺位。会议要求加强管理，打工人遇此情况应保留证据积极维权。"
     }
    ]
   },
@@ -600,21 +600,21 @@
    "prefix": "GT",
    "items": [
     {
-     "title": "brentford",
-     "url": "https://trends.google.com/trending/rss?geo=US",
-     "heat": "200+ 搜索",
-     "summary": "相关新闻："
-    },
-    {
      "title": "england vs south africa",
      "url": "https://trends.google.com/trending/rss?geo=US",
-     "heat": "200+ 搜索",
+     "heat": "500+ 搜索",
      "summary": "相关新闻："
     },
     {
      "title": "weather miami",
      "url": "https://trends.google.com/trending/rss?geo=US",
      "heat": "100+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "andrew hayes case",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "200+ 搜索",
      "summary": "相关新闻："
     },
     {
@@ -630,12 +630,6 @@
      "summary": "相关新闻："
     },
     {
-     "title": "andrew hayes case",
-     "url": "https://trends.google.com/trending/rss?geo=US",
-     "heat": "200+ 搜索",
-     "summary": "相关新闻："
-    },
-    {
      "title": "automatic military draft registration 2026",
      "url": "https://trends.google.com/trending/rss?geo=US",
      "heat": "5000+ 搜索",
@@ -645,6 +639,12 @@
      "title": "william kate leaving christmas lunch",
      "url": "https://trends.google.com/trending/rss?geo=US",
      "heat": "2000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "brentford vs newcastle",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "500+ 搜索",
      "summary": "相关新闻："
     },
     {
@@ -783,6 +783,18 @@
    "prefix": "IT",
    "items": [
     {
+     "title": "100 条蔚来加电风景线达成，蔚来 2027 年目标新增 1000 座换电站",
+     "url": "https://www.ithome.com/1/044/594.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 19 日现场消息，在今日举行的蔚来 NIO Day 2026 上，蔚来创始人、董事长、CEO 李斌宣布，100 条蔚来加电风景线达成。 据介绍，第 100 条蔚来加电风景线“G331 北国边境线”完整覆盖 G331 国道，东起辽宁丹东，西至新疆阿勒泰，全程 9,333 公里，沿线布局 46 座充换电"
+    },
+    {
+     "title": "网易云音乐完成鸿蒙全智能手表版本开发，已上线 AppGallery",
+     "url": "https://www.ithome.com/1/044/593.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 19 日消息，网易云音乐今日完成鸿蒙全智能手表版本开发，已上线全智能手表 App Gallery。 IT之家注意到，网易云音乐鸿蒙版于今年 9 月全面上线，功能体验更完整，核心听歌体验、社区互动体验全适配； 同时完成手机、折叠屏、平板多终端适配 ，用户可无缝体验跨端听歌。用户在华为应用市场搜索“网易"
+    },
+    {
      "title": "总部设中国上海，世界人工智能合作组织进入实体化运行新阶段",
      "url": "https://www.ithome.com/1/044/591.htm",
      "heat": "",
@@ -817,18 +829,6 @@
      "url": "https://www.ithome.com/1/044/564.htm",
      "heat": "",
      "summary": "IT之家 12 月 19 日消息，央视《今日说法》披露了一起粉丝圈网暴背后的“网络开盒”黑产链条。 在这一案例中，演员小雨（化名）因粉丝站队纷争被“开盒”，个人信息遭公开传播，涉案人员最终被全链条打击。 据央视介绍，小雨是某虚拟偶像团体成员，该团体全平台粉丝超过 100 万。2023 年起，粉丝间的攻击和谩骂让小雨成为"
-    },
-    {
-     "title": "神舟战神 S8 游戏本带回“i7-13700H + 16G + 500G + RTX 4060“规格，8399 元",
-     "url": "https://www.ithome.com/1/044/549.htm",
-     "heat": "",
-     "summary": "IT之家 12 月 19 日消息，神舟战神 S8 游戏本重新上架了一款搭载英特尔酷睿 i7-13700H 处理器 + 16GB 内存 + 500GB 固态硬盘 + RTX 4060 显卡的版本，定价为 8399 元。 京东 神舟（HASEE）战神 S8 13 代酷睿 i7 15.6 英寸游戏本笔记本电脑 (i7-137"
-    },
-    {
-     "title": "米哈游高明静谈 AI 创作：始终是辅助工具，无法取代人的灵感与判断",
-     "url": "https://www.ithome.com/1/044/548.htm",
-     "heat": "",
-     "summary": "IT之家 12 月 19 日消息，据扬子晚报，12 月 17 日，2026 年度游戏行业精选案例成果交流会在上海市西岸国际会展中心举行。 本次游戏论坛上，AI 一词出现的频率很高，谈及 AI 技术在游戏研发中的应用变化，米哈游公共事务总监高明静表示，前些年 AI 更多停留在概念层面与单点工具属性，如今已经深度融入内容生"
     }
    ]
   },
@@ -962,25 +962,25 @@
     {
      "title": "复联 5 口碑塌了，上映首日遭百万退票，预测总票房将砍半，你认为这是什么造成的？",
      "url": "https://www.zhihu.com/question/2117224982627591986",
-     "heat": "805 万热度",
+     "heat": "810 万热度",
      "summary": "12 月 17 日，《复仇者联盟 5》豆瓣评分降至 5.9 分。 此前被标注为「豆瓣 2026 最值得期待外语电影」第一名的《复仇者联盟 5》，上映当晚开分 6.3 分，已经创下复联系列院线片新低。 与此同时，其票房预期更是迎来了「跳楼价」。不到 2 天时间，总预测票房从 25 "
     },
     {
      "title": "博主称向甘肃灾区捐款 100 万元，实际仅捐 0.1 元，已被行政拘留，他还将承担哪些法律责任？",
      "url": "https://www.zhihu.com/question/2117004512871446450",
-     "heat": "509 万热度",
+     "heat": "510 万热度",
      "summary": "西安警方通报「网民发布向甘肃灾区捐款 100 万元截图，实际仅捐 0.1 元」：宋某某已被依法予以行政拘留"
     },
     {
      "title": "南京地铁机场线列车进站时发生弓网打火，乘客破窗逃生，故障可能由什么引起？遇到类似情况该不该破窗？",
      "url": "https://www.zhihu.com/question/2117255931318891964",
-     "heat": "315 万热度",
+     "heat": "279 万热度",
      "summary": "更新 12 月 18 日南京地铁通报：今天上午 8:44，南京地铁机场线禄口机场站突发设施设备故障，现场出现异响和烟雾。车内乘客使用应急锤敲碎列车和站台玻璃门，工作人员第一时间引导乘客有序疏散，事件未造成人员受伤。8:58 已恢复正常运营，故障具体原因正在排查。感谢您对南京地铁的"
     },
     {
      "title": "正常城市通勤，一个月 400-500 的油费，有必要换电车吗？",
      "url": "https://www.zhihu.com/question/2116853954965522362",
-     "heat": "273 万热度",
+     "heat": "256 万热度",
      "summary": "我现在开油车每日市区内通勤十几二十公里左右，每月油费 400-500 元。 家里还有一辆备用的 15 年的逸动，大概能卖个五六千左右，我想把它卖了，换一个二手的小五菱迷你，看懂车帝便宜的价格大概 1.5 万左右，每日城市通勤十几二十公里，不出远门完全够用。 这样每月能省下 400"
     },
     {
@@ -992,7 +992,7 @@
     {
      "title": "大多数 985 高校已本研倒挂，背后的原因是什么？高校的人才培养结构正发生怎样的变化？",
      "url": "https://www.zhihu.com/question/2117358192044926339",
-     "heat": "201 万热度",
+     "heat": "200 万热度",
      "summary": "升学读研，是我国高层次人才自主培养体系中的关键一环。 2027 年全国硕士研究生招生初试时间为 2026 年 12 月 19 日至 20 日。据统计，2027 年全国硕士研究生招生考试报名人数为 347 万。 近日，教育部印发《关于做好 2027 届全国普通高校毕业生就业工作的通"
     },
     {
@@ -1034,13 +1034,13 @@
     {
      "title": "Linus 怒批 Linux 纵容超长文件名，提议设文件名 1KB 上限，该方案落地难度有多大？",
      "url": "https://www.zhihu.com/question/2116337123406123530",
-     "heat": "168 万热度",
+     "heat": "169 万热度",
      "summary": "CSDN 整理 | 郑丽媛 出品 | CSDN（ID：CSDNnews） 你有没有想过，一个文件名究竟能有多长？255 个字符？还是 1000 个字符？如果有人偏偏给文件起了一个长到离谱的名字，操作系统又该怎么办？ 最近，Linux 之父 Linus Torvalds 就被这样的"
     },
     {
      "title": "如何评价 Anthropic 公司发布的编程语言 Rattle？",
      "url": "https://www.zhihu.com/question/2117419187467559323",
-     "heat": "160 万热度",
+     "heat": "161 万热度",
      "summary": "如题 项目地址"
     }
    ]
@@ -1126,16 +1126,10 @@
    "prefix": "SM",
    "items": [
     {
-     "title": "尊界V800断因定在结构设计：断在销轴孔、瞬时过载，材料没进排除清单",
-     "url": "https://post.smzdm.com/p/aggo9q43/",
+     "title": "冬至为啥大如年，北方人包饺子南方人搓汤圆，老苏州还得等一壶酒",
+     "url": "https://post.smzdm.com/p/a82wdx67/",
      "heat": "",
-     "summary": "汽车消费 · 12月19日，工信微报发布工业和信息化部、中央网信办、市场监管总局三部门联合调查组关于尊界V800制动踏板总成支架断裂问题的调查结论通报。这支调查组成立于2026年10月15日，通报把断裂位置定到支架..."
-    },
-    {
-     "title": "牙线棒别只会剔牙：十几万人在线学它做弓箭，盒子更值钱",
-     "url": "https://post.smzdm.com/p/a5r06ool/",
-     "heat": "",
-     "summary": "家用电器 · 最近刷\"牙线\"，刷得有点上头。教人用牙线棒做爱神之箭的视频，在小红书拿了14万多赞；热评第一是\"30岁的我坐在那玩牙线，被我妈打了\"，3600多人点赞。谁能想到，这个蹲在卫生间、常年只干剔牙一份活的东..."
+     "summary": "中国人过节，有个挺有意思的习惯。甭管这个节日最初是怎么来的，古时候发生过什么大事，到了老百姓嘴里，往往一句话就能交代清楚。“明儿冬至，晚上回来吃饺子。”尤其是在北方，哪怕平时对二十四节气没什么研究，也..."
     },
     {
      "title": "生男生女不随机？研究发现：一家族7代男孩是女孩2倍，原因找到了",
@@ -1144,46 +1138,52 @@
      "summary": "图书音像 · 生活中，有一种现象让不少人感到好奇：有的家庭接连生了三个儿子，有的家庭却一连生了几个女儿，甚至祖孙几代都是男孩多、女孩少。老一辈人常说，生男生女可能跟家族遗传有关，但过去不少人认为，这不过是概率问题，..."
     },
     {
-     "title": "《持械入宋》第12季被骂，林昭变油腻、王浩川拒婚，老粉急了",
-     "url": "https://post.smzdm.com/p/avgvk78m/",
+     "title": "干枯毛躁头发用什么发膜好？5 款实测，42 元和 89 元差在哪",
+     "url": "https://post.smzdm.com/p/a4q60px8/",
      "heat": "",
-     "summary": "文化娱乐 · 12月19日凌晨，《持械入宋》第12季在红果上线，一次放出142集。上线前预约破了715万，等了一个月的观众不少，结果上线第一天，吐槽先来了。有网友说林昭建模变了，声音变了，昭素感情线不受待见，林昭油..."
+     "summary": "个护化妆 · 先说结论：毛躁分两种，一种缺油、一种缺水，选错就一直毛。洗完别急着吹，先晾到干，再正常吹一次，哪种更毛就是哪种。5款日常价42到89元。我是普通直发，不是沙发。入秋后洗完一晾，额前那层全翘起来，像被人..."
     },
     {
-     "title": "再添佳绩！中国演员赵樱子在韩国收获多项荣誉，演艺经历再受关注",
-     "url": "https://post.smzdm.com/p/aomg6x36/",
+     "title": "尘埃落定！江淮召回2.5万辆尊界汽车！",
+     "url": "https://post.smzdm.com/p/a3mrz0o7/",
      "heat": "",
-     "summary": "图书音像 · 近日，中国演员赵樱子在韩国演艺活动中收获多项荣誉，相关消息让她的演艺经历再次进入公众视野。公开活动资料显示，赵樱子于2026年11月亮相亚洲模特盛典（AMF），获得亚洲明星奖。相关活动资料还提及亚洲最..."
+     "summary": "汽车消费 · 江淮汽车在12月19日发布公告，宣布召回部分尊界汽车。易车网的数据显示，尊界旗下几款车型2026年1月到11月的销量如下。尊界S800——8865辆；尊界V800——3417辆；尊界V680——444..."
     },
     {
-     "title": "好消息是开机广告取消了，但电视里最难躲的是购物台呀",
-     "url": "https://post.smzdm.com/p/awwmlz9m/",
+     "title": "尊界V800断因定在结构设计：断在销轴孔、瞬时过载，材料没进排除清单",
+     "url": "https://post.smzdm.com/p/aggo9q43/",
      "heat": "",
-     "summary": "家用电器 · 电视从 1 台按到 30 台，二十来个频道里有一半在卖东西，一个卖锅的能讲八分钟不换人。老人换台是一个一个按的，谁排在前面，谁就占了他一晚上的时间，天天一边的发布让老人注意不要被骗了，然后电视就这种广..."
+     "summary": "汽车消费 · 12月19日，工信微报发布工业和信息化部、中央网信办、市场监管总局三部门联合调查组关于尊界V800制动踏板总成支架断裂问题的调查结论通报。这支调查组成立于2026年10月15日，通报把断裂位置定到支架..."
     },
     {
-     "title": "今年12月甲亢哥二刷中国，被这几口吃的整得又跳又笑",
-     "url": "https://post.smzdm.com/p/al34zld0/",
+     "title": "冬天取暖别只看功率！整夜开空调，桌边用电暖器，3款按场景选",
+     "url": "https://post.smzdm.com/p/ae6o8v0m/",
      "heat": "",
-     "summary": "本地生活 · 刷到他吃西湖醋鱼原地后空翻那段，我正端着碗热汤。一个二十出头的小伙子，对着一盘鱼把主厨喊出来击掌拥抱，然后在甲板上翻了个跟头，嘴里用中文一字一顿往外蹦：“酸，甜，不辣，完美的菜。”顺着今年12月这趟中..."
-    },
-    {
-     "title": "Netflix这部无删减剧集，值得一看。",
-     "url": "https://post.smzdm.com/p/a6z5n0dz/",
-     "heat": "",
-     "summary": "图书音像 · 当年《怒呛人生》第一季火成什么样，不用我多说。两个路怒症把彼此的生活撕得稀烂，看完让人又爽又窒息。第二季换了一整套人马，故事也彻底重开，但那股“体面人撕下面具之后有多难看”的劲儿，一点没丢。先说阵容，..."
-    },
-    {
-     "title": "法拉利四天走两人，托尼亚利也离队了",
-     "url": "https://post.smzdm.com/p/a70gedll/",
-     "heat": "",
-     "summary": "周一领队辞职，周五赛道工程主管也走了。我刷到法拉利这条声明时，第一反应是看了眼日期：12月18日，离SF-27揭晓只剩两个月，指挥墙上先空出两个位置。法拉利的声明很短，只说托尼亚利已经结束与车队的合作..."
+     "summary": "家用电器 · 冬天一冷，很多人第一反应是买台大功率电暖器，觉得瓦数越大屋里越暖。真开一晚上看电表，才发现暖是暖了，电费也跟着涨。取暖这件事先别看功率，先看你到底要暖哪里、暖多久。整间屋子整夜暖，和书桌边暖两个小时，..."
     },
     {
      "title": "尊界通报坐实设计缺陷：懂车帝“平反”是网友解读，通报没评测试方法",
      "url": "https://post.smzdm.com/p/a4q60p68/",
      "heat": "",
      "summary": "汽车消费 · 12月19日，工业和信息化部、中央网信办、市场监管总局联合调查组公布尊界V800制动踏板支架断裂的调查结果：支架结构强度设计存在问题，是断裂原因；制造工艺、装配质量、系统适配、环境与老化等其他因素均被..."
+    },
+    {
+     "title": "一张RTX 5080卖到1.66万元！微星40周年纪念版预售被抢光",
+     "url": "https://post.smzdm.com/p/a6z5n05n/",
+     "heat": "",
+     "summary": "电脑数码 · 快科技12月19日消息，微星为庆祝成立40周年推出的GeForce RTX 5080 16G SUPRIM DRACO EPIC EDITION限量纪念版显卡，近日在日本市场开启预售。该显卡在日本的含..."
+    },
+    {
+     "title": "断网2周，大脑年轻10岁！研究发现：不玩手机后，身体出现3大变化",
+     "url": "https://post.smzdm.com/p/anv52393/",
+     "heat": "",
+     "summary": "你有没有发现，现在越来越难专心做一件事了？看书不到几分钟，就忍不住拿起手机；吃饭时要刷视频，睡觉前还要看一会儿消息；明明只是想查个资料，结果一刷短视频就停不下来。不少人觉得这是年纪大了，记忆力和注意力..."
+    },
+    {
+     "title": "Arena限免GPT-6.3 Astra：72小时免费直聊",
+     "url": "https://post.smzdm.com/p/al34zl7o/",
+     "heat": "",
+     "summary": "图书音像 · 想提前摸一摸GPT-6.3 Astra的水平，这三天有个免费窗口。Arena在12月17日官宣：GPT-6.3 Astra（Medium）进入Direct Mode限时免费直聊，12月18日10:00..."
     }
    ]
   }

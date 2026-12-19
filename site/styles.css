@@ -141,6 +141,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--paper-2); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; line-height: 1.55;
 }
 .who-text { margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.75; }
+.score-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 900px; margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.score-badge {
+  display: inline-flex; align-items: baseline; gap: 5px; flex: none;
+  padding: 5px 11px 6px; border-radius: 999px;
+  background: var(--ink); color: var(--paper-2);
+  font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: 0.03em;
+}
+.score-badge b { font-family: var(--mono); font-size: 15px; line-height: 1; color: var(--yellow); }
+.score-reason { color: var(--ink-2); font-size: 13.5px; line-height: 1.7; }
+.vote-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; }
+.score-note + .vote-row { margin-top: 12px; padding-top: 0; }
+.vote-ask { color: var(--ink-3); font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.6; }
+.vote-btn {
+  padding: 4px 12px 5px; border: 1.5px solid var(--line); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink-2);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 800; line-height: 1.45;
+  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.vote-btn:hover { border-color: var(--ink); color: var(--ink); }
+.vote-btn.is-active[data-vote="up"] { background: var(--green); border-color: var(--ink); color: var(--paper-2); }
+.vote-btn.is-active[data-vote="down"] { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.vote-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* ── Chapters ───────────────────────────────────────────── */
 .chapter { margin-top: 76px; padding-top: 22px; border-top: 1.5px solid var(--ink); scroll-margin-top: 84px; }
@@ -183,6 +205,7 @@ a.evidence-card:hover .ev-go { text-decoration: underline; text-underline-offset
 .mini-label { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--ink-2); font-size: 12.5px; font-weight: 800; letter-spacing: 0.08em; }
 .mini-label::before { content: ""; width: 14px; height: 2px; background: var(--accent); flex: none; }
 .money-card p { margin: 0; font-size: 17px; line-height: 1.8; }
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 
 /* product */
 .product-text { margin: 0; max-width: 900px; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.82; text-wrap: pretty; }
@@ -321,6 +344,8 @@ a.evidence-card:hover .ev-go { text-decoration: underline; text-underline-offset
 .pick-codes { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; white-space: nowrap; }
 .pick-name { margin: 0; font-size: clamp(23px, 2.4vw, 28px); line-height: 1.3; font-weight: 900; letter-spacing: -0.015em; overflow-wrap: anywhere; }
 .pick-what { margin: 0; font-size: 16.5px; line-height: 1.72; font-weight: 700; }
+.pick-scoreline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; }
+.pick-scoreline .score-reason { font-size: 12.5px; line-height: 1.65; }
 .pick-why { margin: 0; padding-left: 13px; border-left: 3px solid var(--kind-color, var(--accent)); }
 .pick-label { display: block; margin: 0 0 3px; font-family: var(--sans); font-size: 11.5px; font-weight: 800; letter-spacing: 0.07em; color: var(--ink-3); line-height: 1.55; }
 .pick-why p { margin: 0; font-size: 15.5px; line-height: 1.75; color: var(--ink-2); }
@@ -446,7 +471,7 @@ a.evidence-card:hover .ev-go { text-decoration: underline; text-underline-offset
   .pick-facts dd { font-size: 14px; }
   .pick-copy { padding: 12px 14px; font-size: 14.5px; }
   .lead-text { font-size: 20px; }
-  .evidence-grid, .money-grid, .notes-grid, .backup-grid { grid-template-columns: 1fr; }
+  .evidence-grid, .money-grid, .notes-grid, .backup-grid, .check-grid { grid-template-columns: 1fr; }
   .facts-grid { grid-template-columns: 1fr; }
   .fact--time { grid-column: auto; }
   .copy-panel { margin-top: 60px; padding: 26px 20px 28px; box-shadow: 6px 6px 0 var(--accent); }

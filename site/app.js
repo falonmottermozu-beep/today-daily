@@ -24,6 +24,9 @@
   var refreshing = false;
   var toastTimer = null;
   var activeKind = null;
+  var votes = {};
+  var votesHydrated = false;
+  var VOTES_KEY = "today-daily-votes";
   var KIND_ORDER = ["视频", "小工具", "服务", "小生意", "资料包", "玩法"];
 
   function esc(value) {
@@ -70,6 +73,102 @@
     }, 2600);
   }
 
+  function voteKey(date, name) {
+    return String(date || "") + "||" + String(name || "");
+  }
+
+  function saveLocalVotes() {
+    try {
+      window.localStorage.setItem(VOTES_KEY, JSON.stringify(votes));
+    } catch (err) { /* 隐私模式等情况下存不了，不影响看内容 */ }
+  }
+
+  function hydrateVotes() {
+    if (votesHydrated) return;
+    votesHydrated = true;
+    try {
+      var stored = JSON.parse(window.localStorage.getItem(VOTES_KEY) || "{}");
+      if (stored && typeof stored === "object") {
+        Object.keys(stored).forEach(function (k) {
+          if (stored[k] === "up" || stored[k] === "down") votes[k] = stored[k];
+        });
+      }
+    } catch (err) { /* ignore */ }
+    syncVoteUI();
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
+    fetch("/api/feedback", { method: "GET" })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok || !Array.isArray(data.votes)) return;
+        data.votes.forEach(function (v) {
+          if (v && v.name && (v.vote === "up" || v.vote === "down")) votes[voteKey(v.date, v.name)] = v.vote;
+        });
+        saveLocalVotes();
+        syncVoteUI();
+      })
+      .catch(function () { /* 静态托管没有 /api/feedback，用本机浏览器的记录就好 */ });
+  }
+
+  function syncVoteUI() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vote-key]"), function (btn) {
+      var on = votes[btn.getAttribute("data-vote-key")] === btn.getAttribute("data-vote");
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function voteRow(issue, item) {
+    issue = issue || {};
+    item = item || {};
+    var date = String(issue.date || "");
+    var name = String(item.name || "");
+    var kind = String(item.kind || "");
+    if (!name) return "";
+    var k = voteKey(date, name);
+    return (
+      '<div class="vote-row">' +
+        '<span class="vote-ask">这个点子行吗？</span>' +
+        '<button class="vote-btn vote-up" type="button" data-vote="up" data-vote-key="' + esc(k) +
+          '" data-vote-date="' + esc(date) + '" data-vote-name="' + esc(name) + '" data-vote-kind="' + esc(kind) +
+          '" aria-pressed="false" aria-label="行：' + esc(name) + '">行</button>' +
+        '<button class="vote-btn vote-down" type="button" data-vote="down" data-vote-key="' + esc(k) +
+          '" data-vote-date="' + esc(date) + '" data-vote-name="' + esc(name) + '" data-vote-kind="' + esc(kind) +
+          '" aria-pressed="false" aria-label="不行：' + esc(name) + '">不行</button>' +
+      "</div>"
+    );
+  }
+
+  function submitVote(btn) {
+    var date = btn.getAttribute("data-vote-date") || "";
+    var name = btn.getAttribute("data-vote-name") || "";
+    var kind = btn.getAttribute("data-vote-kind") || "";
+    var vote = btn.getAttribute("data-vote") || "";
+    if (!date || !name || (vote !== "up" && vote !== "down")) return;
+    votes[voteKey(date, name)] = vote;
+    saveLocalVotes();
+    syncVoteUI();
+    fetch("/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ date: date, name: name, kind: kind, vote: vote })
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () { return {}; }).then(function (data) {
+          return { status: resp.status, data: data || {} };
+        });
+      })
+      .then(function (result) {
+        if (result.status === 200 && result.data.ok) {
+          showToast(result.data.message || "记下了。下次挑点子会参考你的口味。");
+        } else {
+          showToast("已记在这台电脑的浏览器里。");
+        }
+      })
+      .catch(function () {
+        showToast("已记在这台电脑的浏览器里。");
+      });
+  }
+
   function issueVolume(issue) {
     var i = issues.indexOf(issue);
     var n = i < 0 ? 1 : issues.length - i;
@@ -91,6 +190,14 @@
   function kindTag(kind) {
     var k = String(kind || "其它").trim() || "其它";
     return '<span class="kind-tag kind-' + kindKey(k) + '">' + esc(k) + "</span>";
+  }
+
+  function scoreBadge(score, reason) {
+    if (score === null || score === undefined || score === "") return "";
+    var n = Number(score);
+    if (!isFinite(n)) return "";
+    return '<span class="score-badge">值得做指数 <b>' + esc(String(Math.round(n))) + "</b></span>" +
+      (reason ? '<span class="score-reason">' + esc(reason) + "</span>" : "");
   }
 
   function countKinds(items) {
@@ -151,6 +258,9 @@
     var no = index + 2;
     var noText = no < 10 ? "0" + no : String(no);
     var codes = Array.isArray(pick.signals) ? pick.signals.join(" · ") : "";
+    var scoreLine = scoreBadge(pick.score, pick.score_reason);
+    var competition = String(pick.competition || "").trim();
+    var validate = String(pick.validate || "").trim();
     return (
       '<article class="pick-card kind-' + kindKey(pick.kind) + '" id="pick-' + noText + '">' +
         '<div class="pick-head">' +
@@ -160,11 +270,15 @@
         "</div>" +
         '<h3 class="pick-name">' + esc(pick.name) + "</h3>" +
         '<p class="pick-what">' + esc(pick.what) + "</p>" +
+        (scoreLine ? '<p class="pick-scoreline">' + scoreLine + "</p>" : "") +
+        voteRow(currentIssue, pick) +
         '<div class="pick-why"><span class="pick-label">为什么是现在</span><p>' + esc(pick.why_now) + "</p></div>" +
         '<dl class="pick-facts">' +
           "<div><dt>给谁用</dt><dd>" + esc(pick.who) + "</dd></div>" +
           "<div><dt>钱从哪来</dt><dd>" + esc(pick.money) + "</dd></div>" +
           "<div><dt>要多久、谁来做</dt><dd>" + esc(pick.effort) + "</dd></div>" +
+          (competition ? "<div><dt>别人在做没</dt><dd>" + esc(competition) + "</dd></div>" : "") +
+          (validate ? "<div><dt>最快怎么验证</dt><dd>" + esc(validate) + "</dd></div>" : "") +
         "</dl>" +
         '<details class="pick-more">' +
           "<summary>看怎么做 · 来源</summary>" +
@@ -316,6 +430,15 @@
     var totalIdeas = 1 + (picks.length || (Array.isArray(issue.backups) ? issue.backups.length : 0));
     var isLatest = !DATA.latest || issue.date === DATA.latest;
     var kindStripHtml = buildKindStrip(issue);
+    var mainScoreHtml = scoreBadge(main.score, main.score_reason);
+    var competition = String(main.competitors || "").trim();
+    var validate = String(main.validate || "").trim();
+    var checkHtml = (competition || validate)
+      ? '<div class="check-grid">' +
+          (competition ? '<div class="money-card"><p class="mini-label">别人在做没</p><p>' + esc(competition) + "</p></div>" : "") +
+          (validate ? '<div class="money-card money-card--accent"><p class="mini-label">最快怎么验证</p><p>' + esc(validate) + "</p></div>" : "") +
+        "</div>"
+      : "";
 
     document.title = "今天干啥 · " + (main.name || "今天做啥") +
       (picks.length ? " 等 " + totalIdeas + " 件" : "") + " · " + (issue.date || "");
@@ -355,6 +478,8 @@
               '<span class="who-tag">给谁用</span>' +
               '<p class="who-text">' + esc(main.who) + "</p>" +
             "</div>" +
+            (mainScoreHtml ? '<div class="score-note">' + mainScoreHtml + "</div>" : "") +
+            voteRow(issue, main) +
           "</div>" +
         "</section>" +
 
@@ -366,6 +491,7 @@
           "</div>" +
           '<p class="lead-text">' + esc(main.why_now) + "</p>" +
           evidenceHtml +
+          checkHtml +
         "</section>" +
 
         '<section class="chapter" aria-labelledby="moneyTitle">' +
@@ -625,6 +751,11 @@
           doRefresh();
           return;
         }
+        var voteBtn = target.closest("[data-vote]");
+        if (voteBtn) {
+          submitVote(voteBtn);
+          return;
+        }
         var jump = target.closest("[data-kind-jump]");
         if (jump) {
           jumpToKind(jump.getAttribute("data-kind-jump"));
@@ -700,6 +831,7 @@
 
     renderIssue(initial);
     syncUrl(initial.date);
+    hydrateVotes();
 
     try {
       if (window.sessionStorage.getItem("today-refreshed")) {

@@ -39,7 +39,7 @@
 
 ## 发布包
 
-- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（95,996 字节 / 28 个文件；含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 18 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
+- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（95,998 字节 / 28 个文件；含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 18 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
 - `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）、`preview-analytics.png`（本机数据小报）。
 
 ## 这一份怎么来的

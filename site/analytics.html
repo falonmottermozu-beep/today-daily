@@ -88,7 +88,7 @@
       }
       if (!local) {
         statusEl.textContent = "线上静态站没有本机数据接口。要看数据小报，请用桌面快捷方式打开 127.0.0.1:8765。";
-        topEl.textContent = "—"; kindsEl.textContent = "—";
+        topEl.textContent = "—"; kindsEl.textContent = "—"; biliEl.textContent = "—";
         return;
       }
       fetch("/api/analytics").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

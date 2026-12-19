@@ -34,7 +34,7 @@
   - 任何一步失败：工作流会自动开一个 GitHub issue，标题 `⚠️ 今天干啥生成失败 · {date}`，正文带 run 链接。
   - 已实测：run 50483728883（首次生成）、50484594138（打分质量版生成）、50485551754、50486162728 与 50488657734（skip_generate 只部署）均 success。50488657734 上线了「小站隐私体检」18 件、六类各至少 3 个、18 个独立页和 B站关注入口；自动重试逻辑本身尚未在云端遇到真实失败；下一次定时：2026-12-20 07:30 Asia/Shanghai。
 - 本地这边：`python serve.py` 起 8765；`python launch.pyw` 给桌面快捷方式用（没服务先拉起来，再开浏览器）。
-- 说明：**每日自动目前只覆盖网页 / 数据 / 独立页**；B站视频仍要手动跑 `make_video.py`，没有自动上传；GitHub Pages 是纯静态的，「换一批」和行/不行口味记忆只在本地 8765 或浏览器 localStorage 里生效。
+- 说明：**云端每日自动覆盖网页 / 数据 / 独立页**；B站成片 + 草稿上传由本机计划任务 `TodayDailyVideoDraft` 每天 08:15 接着跑（见下面 B站一节）；GitHub Pages 是纯静态的，「换一批」和行/不行口味记忆只在本地 8765 或浏览器 localStorage 里生效。
 - 导流入口：首页页脚和每个独立页底部都有 `B站关注 ↗`，指向 `https://space.bilibili.com/3747586290748226`；`make_video.py` 生成的 `upload.md`（简介 + 置顶评论）已经带上当天独立页链接、网站地址和 B站关注链接。
 
 ## 发布包
@@ -87,7 +87,9 @@
 - 封面上传用 `video/2026-12-19/cover.png`（1146×717），另有 `cover-16x9.png`（1920×1080）。
 - 运行：`python make_video.py`（默认最新一期）或 `python make_video.py --date 2026-12-19`；`--tts-only` 只重做口播和文案。需要 `edge-tts` 联网、`playwright` + 系统 Chrome、`ffmpeg/ffprobe`、Pillow、numpy；音色 `zh-CN-YunxiNeural`、语速 `+8%`。
 - 已用 ffprobe 核对：h264 1920×1080 30fps + aac，93.245898 秒，3,890,166 字节；音量 mean −27.6 dB / max −4.7 dB；抽查 3 / 47 / 88 秒帧（frame_min3_3/47/88.jpg），字幕正常、不挡内容。
-- **没有自动上传 B站**：本机 B站插件 `bili-cli` 没有视频投稿命令；登录、封面和投稿由用户自己来，`upload.md` 里有现成文案。
+- **草稿箱自动上传（本机）**：用 `@deluxebear/bilibilicli@0.1.0`（Node 版 Playwright 依赖已装到 `tools/bilibilicli/package/node_modules`）+ 本机 `bili-cli` 的登录 cookie，**今天这条已经上传到 B站草稿箱（未公开）**：draft id `4293598`、cid `44589779076`，标题「小站隐私体检：你的弹窗真拒绝追踪了吗？｜每天一个能落地的点子」，分区 科技 → 软件应用（tid 230），封面和简介文案都带上了。
+- 每日自动化：Windows 计划任务 `TodayDailyVideoDraft` 每天 **08:15** 调 `pythonw.exe E:\DSH\opportunity-radar\run_video_draft.py`：`git pull --ff-only` 拉云端当天最新一期 → `make_video.py --date 今天` 出成片/封面/文案 → `bili_upload_draft.py` 把 `.bili-ai/credentials.json` 同步为 `~/.bilibilicli/profiles/default/auth.json` 后调用 `bilibilicli video draft` 存草稿。`state/bili-uploads.json` 记录每天是否已上传（一天只传一次；`--force` 才重传）。日志：`logs/video-draft-task.log`。**只进草稿箱，不自动公开发布**；发布前请在 B站创作中心 → 稿件管理 → 草稿箱 过目后点发布。
+- 手动补传：`python bili_upload_draft.py --date 2026-12-19`（或 `python run_video_draft.py` 手动跑整套）。电脑要开着 + 联网；若 B站登录 cookie 过期，需要重新登录 `bili-cli`，脚本会报上传失败。
 
 ## 手动命令
 
@@ -100,13 +102,15 @@ python radar.py --rerender   # 不调模型，用 raw + llm 缓存重新渲染
 python radar.py --digest-only # 只看抓到的信号
 python build_pages.py        # 只重建点子独立页 + sitemap + robots
 python make_video.py --date 2026-12-19   # 重做 B站视频
+python run_video_draft.py    # 手动跑整套：拉取 → 出片 → 上传 B站草稿箱
+python bili_upload_draft.py --date 2026-12-19   # 只把已有成片传草稿箱（已传过会跳过）
 python tools/gh_client.py ... # 本地 GitHub 调用 helper（tools/ 不进 git）
 ```
 
 - 需要 Python 3.11；`requirements.txt` 为 `requests>=2.31`；额外视频依赖按上面。
 - 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`、`POST /api/events`（埋点）、`GET /api/analytics?date=...`（汇总）。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
 - 每次生成会更新 `reports/{date}.md`、`reports/latest.md`、`state/issue-{date}.json`、`state/shown-{date}.json`、`state/history.json`、`site/data.js` / `site/data.json`，并自动重建 `site/ideas/`、`site/sitemap.xml`、`site/robots.txt`。
-- 云端由 GitHub Actions 的 `daily.yml` 负责，每天北京时间 07:30 一次；不再依赖 Windows 计划任务。
+- 云端网页由 GitHub Actions 的 `daily.yml` 负责，每天北京时间 07:30 一次；本机视频草稿由 Windows 计划任务 `TodayDailyVideoDraft` 每天 08:15 接着跑。
 
 ## 目录
 
@@ -118,11 +122,13 @@ opportunity-radar/
 ├── serve.py                  # 本地静态服务 + /api/refresh + /api/feedback
 ├── launch.pyw                # 桌面快捷方式入口：没服务就起 serve.py，再开浏览器
 ├── make_video.py             # B站视频：动态画面 + TTS 口播 + ASS 烧录字幕 + 轻 BGM + 封面/文案
+├── run_video_draft.py        # 本机每日任务：git pull → make_video → bili_upload_draft
+├── bili_upload_draft.py      # 上传成片到 B站草稿箱（不公开；state/bili-uploads.json 记录）
 ├── requirements.txt
 ├── .github/workflows/daily.yml  # 云端每日生成 + 提交 + Pages 部署 + 失败 issue
 ├── tools/                    # 本地辅助（Cf MCP / GitHub helper），不进 git
 ├── reports/{date}.md、latest.md
-├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json、events.json
+├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json、events.json、bili-uploads.json
 ├── site/                     # 「今天干啥」线上静态站
 │   ├── index.html、styles.css、app.js、data.js、data.json、favicon.svg
 │   ├── analytics.html        # 本机传播数据小报（noindex）
@@ -144,6 +150,7 @@ opportunity-radar/
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
 - 云端：run 50484594138（打分质量版生成）与 50488657734（只部署最新一轮）均 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200，Playwright 打开 title 为「今天干啥 · 小站隐私体检 等 18 件 · 2026-12-19」，6 个分类 tab、footer 的「B站关注 ↗」、主推独立页链接都有；18 个独立页 200，sitemap 19 loc。失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
 - B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,890,166 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-min3.log`。
+- B站草稿上传：`bilibilicli doctor` 确认账号 `吃Y-token的大肥鱼`（mid 3747586290748226）isLogin=true；`bilibilicli video draft` 返回 ok=true、草稿箱列表里已看到 draft id `4293598` / cid `44589779076`（标题、分区 230、8 个标签、封面 URL、422 字简介都在）。`run_video_draft.py` 端到端跑通（拉取→出片→发现今天已传则跳过）；Windows 计划任务 `TodayDailyVideoDraft` 已注册并手动触发：LastTaskResult=0，NextRunTime 2026-12-20 08:15。
 - 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`、`idea_desktop_top.png`、`idea_desktop_full.png`、`idea_mobile_top.png` 等。
 
 ## 已知边界
@@ -151,7 +158,7 @@ opportunity-radar/
 - 目前只有 1 期真实内容（2026-12-19）；往期功能之前用测试数据验证过，列表结构没变。
 - 云端 GitHub Pages 是静态托管：它没有本地 `/api`，所以「换一批」和口味落盘只在本地 8765 有效；线上「换一批」会提示连不上，投票只存浏览器 localStorage。
 - 传播数据（浏览 / 复制 / 独立页点击 / 投票 / 换一批）也只记在本地 8765 的 `state/events.json` 与 `state/feedback.json`；线上小报没有云端数据，要统计线上的访问得另外接统计服务或云函数（未做）。
-- 每日云端工作流只运行网页生成；B站视频仍要本机手动跑，云端不会自动生成/上传。
+- 云端工作流只运行网页生成；B站成片与草稿上传靠本机计划任务（08:15，电脑要开着）。只上传草稿箱，不自动发布；cookie 过期时需要重新登录。
 - 「换一批」当天反复点很多次后会复用当天已出过的候选（热榜里合适的点子有限）。
 - 快捷方式点了会调 `pythonw.exe launch.pyw`；若 8765 已有别的进程占用、或 Python 环境变动，需要手动重启 `serve.py`。
 - 旧技能导航站没有删，留在 `skill-nav/`；8765 首页已经是《今天干啥》。

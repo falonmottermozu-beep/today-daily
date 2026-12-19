@@ -6,6 +6,7 @@ dist/
 tools/
 video/
 state/events.json
+state/bili-uploads.json
 __pycache__/
 *.pyc
 preview-*.png

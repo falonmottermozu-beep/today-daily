@@ -31,6 +31,22 @@
   var EVENTS_KEY = "today-daily-events";
   var LOCAL_API = (window.location.protocol === "http:" || window.location.protocol === "https:") &&
     (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" || window.location.hostname === "::1");
+  var CLOUD_API_BASE = "https://today-daily-api.today-daily-falon.workers.dev";
+  var IS_CLOUD = !LOCAL_API && window.location.protocol === "https:";
+  var API_BASE = LOCAL_API ? "" : (IS_CLOUD ? CLOUD_API_BASE : null);
+  var VID_KEY = "today-daily-vid";
+
+  function visitorId() {
+    try {
+      var v = window.localStorage.getItem(VID_KEY);
+      if (!v) {
+        v = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID()
+          : ("v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+        window.localStorage.setItem(VID_KEY, v);
+      }
+      return v;
+    } catch (err) { return "anon"; }
+  }
 
   function trackEvent(type, extra) {
     var ev = { type: String(type || ""), date: currentIssue ? String(currentIssue.date || "") : "", at: new Date().toISOString() };
@@ -115,8 +131,8 @@
       }
     } catch (err) { /* ignore */ }
     syncVoteUI();
-    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
-    fetch("/api/feedback", { method: "GET" })
+    if (!API_BASE) return;
+    fetch(API_BASE + "/api/feedback", { method: "GET" })
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (data) {
         if (!data || !data.ok || !Array.isArray(data.votes)) return;
@@ -168,10 +184,14 @@
     saveLocalVotes();
     syncVoteUI();
     trackEvent("vote", { item: name, kind: kind, vote: vote });
-    fetch("/api/feedback", {
+    if (!API_BASE) {
+      showToast("已记在这台电脑的浏览器里。");
+      return;
+    }
+    fetch(API_BASE + "/api/feedback", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ date: date, name: name, kind: kind, vote: vote })
+      body: JSON.stringify({ date: date, name: name, kind: kind, vote: vote, vid: visitorId() })
     })
       .then(function (resp) {
         return resp.json().catch(function () { return {}; }).then(function (data) {
@@ -751,6 +771,58 @@
     });
   }
 
+  function reloadFresh() {
+    var force = (typeof window.fetch === "function")
+      ? window.fetch("data.js", { cache: "reload" })
+      : Promise.resolve();
+    force.catch(function () { /* 下一个 reload 自己会试 */ }).then(function () {
+      window.location.reload();
+    });
+  }
+
+  function pollCloudRefresh(runId, attempt) {
+    fetch(CLOUD_API_BASE + "/api/refresh/status?run_id=" + encodeURIComponent(runId || ""))
+      .then(function (resp) {
+        return resp.json().catch(function () { return {}; }).then(function (data) {
+          return { status: resp.status, data: data || {} };
+        });
+      })
+      .then(function (result) {
+        var data = result.data || {};
+        if (result.status === 200 && data.ok) {
+          if (data.status === "completed") {
+            if (data.conclusion === "success") {
+              try { window.sessionStorage.setItem("today-refreshed", "1"); } catch (err) {}
+              setRefreshBusy(false);
+              reloadFresh();
+              return;
+            }
+            setRefreshBusy(false);
+            showToast("这次没换成，等一会儿再点一下试试。");
+            return;
+          }
+          if (attempt < 120) {
+            window.setTimeout(function () { pollCloudRefresh(data.run_id || runId, attempt + 1); }, 3000);
+            return;
+          }
+        }
+        if (attempt < 120) {
+          window.setTimeout(function () { pollCloudRefresh(runId, attempt + 1); }, 3000);
+          return;
+        }
+        setRefreshBusy(false);
+        showToast("查不到换一批的进度，等会儿刷新看看。");
+      })
+      .catch(function () {
+        if (attempt < 120) {
+          window.setTimeout(function () { pollCloudRefresh(runId, attempt + 1); }, 3000);
+          return;
+        }
+        setRefreshBusy(false);
+        showToast("连不上换一批的进度，等会儿刷新看看。");
+      });
+  }
+
   function doRefresh() {
     if (refreshing) return;
     if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
@@ -758,18 +830,42 @@
       return;
     }
     setRefreshBusy(true);
-    fetch("/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+    if (!IS_CLOUD) {
+      fetch("/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+        .then(function (resp) {
+          return resp.json().catch(function () { return {}; }).then(function (data) {
+            return { status: resp.status, data: data };
+          });
+        })
+        .then(function (result) {
+          var data = result.data || {};
+          if (result.status === 200 && data.ok) {
+            trackEvent("refresh", {});
+            try { window.sessionStorage.setItem("today-refreshed", "1"); } catch (err) {}
+            window.location.reload();
+            return;
+          }
+          if (result.status === 409) showToast("正在换，稍等一会儿就好。");
+          else showToast(data.message || "这次没换成，稍后再点一下试试。");
+          setRefreshBusy(false);
+        })
+        .catch(function () {
+          showToast("连不上本地服务，没换成。请用桌面快捷方式重新打开。");
+          setRefreshBusy(false);
+        });
+      return;
+    }
+    fetch(CLOUD_API_BASE + "/api/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
       .then(function (resp) {
         return resp.json().catch(function () { return {}; }).then(function (data) {
-          return { status: resp.status, data: data };
+          return { status: resp.status, data: data || {} };
         });
       })
       .then(function (result) {
         var data = result.data || {};
         if (result.status === 200 && data.ok) {
           trackEvent("refresh", {});
-          try { window.sessionStorage.setItem("today-refreshed", "1"); } catch (err) {}
-          window.location.reload();
+          pollCloudRefresh(data.run_id || "", 0);
           return;
         }
         if (result.status === 409) showToast("正在换，稍等一会儿就好。");
@@ -777,7 +873,7 @@
         setRefreshBusy(false);
       })
       .catch(function () {
-        showToast("连不上本地服务，没换成。请用桌面快捷方式重新打开。");
+        showToast("连不上云端的换一批服务，稍后再试。");
         setRefreshBusy(false);
       });
   }

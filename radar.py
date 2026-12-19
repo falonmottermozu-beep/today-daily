@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent
 REPORT_DIR = ROOT / "reports"
 STATE_DIR = ROOT / "state"
 SITE_DIR = ROOT / "site"
+CLOUD_API_BASE = os.environ.get("TODAY_CLOUD_API", "https://today-daily-api.today-daily-falon.workers.dev").rstrip("/")
+CLOUD_FEEDBACK = os.environ.get("TODAY_CLOUD_FEEDBACK", "1") != "0"
 
 API_URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
@@ -134,16 +136,29 @@ def _load_history() -> dict:
 
 
 def _load_feedback() -> list:
-    """用户点过的 行/不行（state/feedback.json）。"""
+    """用户点过的 行/不行（本机 state/feedback.json + 云端 Worker 的投票）。"""
+    votes = []
     p = STATE_DIR / "feedback.json"
-    if not p.exists():
-        return []
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-        votes = data.get("votes") if isinstance(data, dict) else data
-        return [v for v in votes if isinstance(v, dict)] if isinstance(votes, list) else []
-    except Exception:
-        return []
+    if p.exists():
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+            local_votes = data.get("votes") if isinstance(data, dict) else data
+            if isinstance(local_votes, list):
+                votes.extend(v for v in local_votes if isinstance(v, dict))
+        except Exception:
+            pass
+    if CLOUD_FEEDBACK:
+        try:
+            resp = requests.get(CLOUD_API_BASE + "/api/feedback", timeout=20)
+            data = resp.json()
+            if resp.ok and isinstance(data, dict) and data.get("ok") and isinstance(data.get("votes"), list):
+                votes.extend(v for v in data["votes"] if isinstance(v, dict))
+            else:
+                print(f"  [feedback] 云端反馈没读到（HTTP {resp.status_code}），只用本机的。", flush=True)
+        except Exception as e:
+            print(f"  [feedback] 云端反馈读取失败：{type(e).__name__}: {str(e)[:120]}", flush=True)
+    votes.sort(key=lambda v: str(v.get("at") or ""))
+    return votes
 
 
 def _feedback_hint() -> str:

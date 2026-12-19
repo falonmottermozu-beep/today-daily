@@ -59,7 +59,26 @@ jobs:
           if [ -n "${INPUT_DATE:-}" ]; then DATE="$INPUT_DATE"; else DATE="$(TZ=Asia/Shanghai date +%F)"; fi
           echo "DATE=$DATE" >> "$GITHUB_ENV"
           mkdir -p logs
-          python radar.py --date "$DATE" 2>&1 | tee "logs/generate-$DATE.txt"
+          # 自动重试：热榜超时或模型 JSON 偶发截断时，最多再试 2 次（每次间隔 20s / 40s）。
+          ok=0
+          for attempt in 1 2 3; do
+            echo "::notice::generate attempt ${attempt}/3 for ${DATE}"
+            set +e
+            python radar.py --date "$DATE" 2>&1 | tee "logs/generate-${DATE}-attempt${attempt}.txt"
+            rc=${PIPESTATUS[0]}
+            set -e
+            if [ "${rc}" -eq 0 ]; then
+              ok=1
+              echo "::notice::generate succeeded on attempt ${attempt}"
+              break
+            fi
+            echo "::warning::generate attempt ${attempt} failed with exit code ${rc}"
+            if [ "${attempt}" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          if [ "${ok}" -ne 1 ]; then
+            echo "radar.py failed after 3 attempts"
+            exit 1
+          fi
 
       - name: Commit updated issue
         if: ${{ !inputs.skip_generate }}

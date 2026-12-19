@@ -7,8 +7,8 @@
 - 桌面快捷方式：**`D:\桌面\今天干啥.lnk`**（走 `pythonw.exe launch.pyw`：本地服务没起就先起，再打开网页）
 - 页面是纯静态站点：直接双击 `site/index.html` 也能看；但**「换一批」要本地服务**，`file://` 下点只会提示用桌面快捷方式打开。
 
-当前一期：**2026-12-19 · 主推「考研英语估分器」**（小工具，值得做指数 88），共 15 个点子 = 1 个主推 + 14 个其它。
-按形式分：视频 3、小工具 1（就是今天的主推，点这一类的 tab 会有提示）、服务 2、小生意 3、资料包 3、玩法 3。
+当前一期：**2026-12-19 · 主推「小站隐私体检」**（小工具，值得做指数 88），共 18 个点子 = 1 个主推 + 17 个其它。
+按形式分：视频 3、小工具 3（含主推）、服务 3、小生意 3、资料包 3、玩法 3——六类每类至少 3 个点子。
 今天抓了 15 个热榜源、180 条信号。
 
 ## 怎么用
@@ -29,15 +29,17 @@
 - 工作流：`.github/workflows/daily.yml`
   - `schedule: cron: '30 23 * * *'` = **北京时间每天 07:30**；也可手动 `workflow_dispatch`（可填 `date`）。
   - 流程：装 Python 3.11 + `requests` → `python radar.py --date ...` → 提交并推送 `daily: {date}` → 上传 `site/` 产物 → 部署 GitHub Pages。
+  - `Generate today's issue` 自动重试：最多 3 次，失败间隔 20 秒、40 秒；三次都不行才判失败并进入下一步的失败 issue。
   - `DEEPSEEK_API_KEY` 存在仓库 Actions secrets 里（用 GitHub public key + PyNaCl 加密写入）；页面/代码里不出现 key。
   - 任何一步失败：工作流会自动开一个 GitHub issue，标题 `⚠️ 今天干啥生成失败 · {date}`，正文带 run 链接。
-  - 已实测：run 50483728883（19:50:59 success）、run 50484594138（quality 版 success，commit 5701c13）。下一次定时：2026-12-20 07:30 Asia/Shanghai。
+  - 已实测：run 50483728883（首次生成）、50484594138（打分质量版生成）、50485551754 与 50486162728（skip_generate 只部署）均 success。自动重试逻辑本身尚未在云端遇到真实失败；下一次定时：2026-12-20 07:30 Asia/Shanghai。
 - 本地这边：`python serve.py` 起 8765；`python launch.pyw` 给桌面快捷方式用（没服务先拉起来，再开浏览器）。
 - 说明：**每日自动目前只覆盖网页 / 数据 / 独立页**；B站视频仍要手动跑 `make_video.py`，没有自动上传；GitHub Pages 是纯静态的，「换一批」和行/不行口味记忆只在本地 8765 或浏览器 localStorage 里生效。
+- 导流入口：首页页脚和每个独立页底部都有 `B站关注 ↗`，指向 `https://space.bilibili.com/3747586290748226`；`make_video.py` 生成的 `upload.md`（简介 + 置顶评论）已经带上当天独立页链接、网站地址和 B站关注链接。
 
 ## 发布包
 
-- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 15 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
+- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（95,602 字节 / 28 个文件；含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 18 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
 - `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）、`preview-analytics.png`（本机数据小报）。
 
 ## 这一份怎么来的
@@ -46,9 +48,9 @@
 - `radar.py`：DeepSeek（`deepseek-chat`）流水线：
   1. 从信号里初选候选（6 种形式各一份，视频必须真能拍）；
   2. **证据核对**：逐候选只留 0–2 条直接支撑的信号，顺手重写 `why_now`；实在没有信号的方向留空当灵感，主推必须有真实信号；
-  3. **主编打分 / 去重**：`curate_candidates` 给每个候选 0–100 “值得做指数”和理由，同需求/同人群只留最好，宁缺毋滥（每类最多 4 个、至少 1 个，总数 12–18）；模型失败时有按信号数粗排的兜底。
+  3. **主编打分 / 去重**：`curate_candidates` 给每个候选 0–100 “值得做指数”和理由，同需求/同人群只留最好；某类留下的不足 3 个时，从同类候补按信号数补到 3 个（页面按形式每类至少 3 个点子）。模型失败时有按信号数粗排的兜底。
   4. 定 1 个主推，写大白话字段、为什么是现在、谁掏钱、对手情况 `competitors`、最快怎么验证 `validate`，再写一段口语 brief；主推外的每个候选由 `write_picks` 写一段能粘给反重力的话（picks，各带 `competition`、`validate`、`score`、`score_reason`）。
-- 今天主推「考研英语估分器」的证据：ZH11 知乎热榜、BD7 百度热榜的考研英语相关话题。机会判断是 AI 对热榜信号的解读，商业数字（定价、市场规模）只是 AI 建议，不是市场调查；发布前请自己点开原帖看一眼。
+- 今天主推「小站隐私体检」的证据：HN15 Hacker News “Reject all” didn’t stop tracking on popular websites where the click worked（299 分、147 评论）。机会判断是 AI 对热榜信号的解读，商业数字（定价、市场规模）只是 AI 建议，不是市场调查；发布前请自己点开原帖看一眼。
 
 ### 「换一批」怎么做
 
@@ -80,11 +82,11 @@
 
 ## B站日更视频（今天这条已升级）
 
-- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**95.6 秒，4.0 MB**，H.264 + AAC 30fps，口播 8 段）
+- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**93.2 秒，3.7 MB**，H.264 + AAC 30fps，口播 8 段；今天主推「小站隐私体检」）
 - 画面：每页 **Ken Burns 缓慢推近** + **ASS 小句字幕已烧录**（底部深色描边，不压内容）+ **很轻的合成和弦背景音乐**（numpy 自合成，无版权素材，混在成片里）；另附 `2026-12-19.srt`（小句级时间轴）、`script.md`（口播稿）、`upload.md`（3 个标题候选 / 简介 / 标签 / 置顶评论 / 上传提示）。
 - 封面上传用 `video/2026-12-19/cover.png`（1146×717），另有 `cover-16x9.png`（1920×1080）。
 - 运行：`python make_video.py`（默认最新一期）或 `python make_video.py --date 2026-12-19`；`--tts-only` 只重做口播和文案。需要 `edge-tts` 联网、`playwright` + 系统 Chrome、`ffmpeg/ffprobe`、Pillow、numpy；音色 `zh-CN-YunxiNeural`、语速 `+8%`。
-- 已用 ffprobe 核对：h264 1920×1080 30fps + aac，95.607 秒，4,080,520 字节；音量 mean −27.5 dB / max −5.2 dB；抽查 2 / 6 / 20 / 40 / 60 / 85 秒帧，字幕正常、不挡内容。
+- 已用 ffprobe 核对：h264 1920×1080 30fps + aac，93.245898 秒，3,890,166 字节；音量 mean −27.6 dB / max −4.7 dB；抽查 3 / 47 / 88 秒帧（frame_min3_3/47/88.jpg），字幕正常、不挡内容。
 - **没有自动上传 B站**：本机 B站插件 `bili-cli` 没有视频投稿命令；登录、封面和投稿由用户自己来，`upload.md` 里有现成文案。
 
 ## 手动命令
@@ -124,7 +126,7 @@ opportunity-radar/
 ├── site/                     # 「今天干啥」线上静态站
 │   ├── index.html、styles.css、app.js、data.js、data.json、favicon.svg
 │   ├── analytics.html        # 本机传播数据小报（noindex）
-│   ├── idea.css、ideas/2026-12-19-01..15.html
+│   ├── idea.css、ideas/2026-12-19-01..18.html
 │   └── sitemap.xml、robots.txt
 ├── logs/                     # 生成 / 服务 / 换一批 / 视频 / 云端失败日志
 ├── video/2026-12-19/         # B站样片：mp4 / cover / srt / script / upload / slides / audio / parts
@@ -138,10 +140,10 @@ opportunity-radar/
 ## 验收记录（2026-12-19）
 
 - 语法：`python -m py_compile radar.py serve.py launch.pyw build_pages.py make_video.py` 通过；bundled node `--check site/app.js` 通过。
-- 界面：`test4.py` **35/35 passed**（分类 tab、默认视频、主推独占分类提示、展开、复制到剪贴板、手机 390 无溢出等；最新云数据 15 件）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（15 个独立页、title 唯一、canonical、JSON-LD、sitemap 16 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API）。
+- 界面：`test4.py` **34/34 passed**（分类 tab、默认视频、展开、复制到剪贴板、手机 390 无溢出等；最新本地数据 18 件、六类每类至少 3 个，主推独占分类提示分支不再触发）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（18 个独立页、title 唯一、canonical、JSON-LD、sitemap 19 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API）。
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
 - 云端：run 50484594138 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200 且 Playwright 打开 title 等正常；失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
-- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.02 + 7.20 + 12.14 + 13.25 + 16.94 + 10.27 + 11.76 + 15.05 秒，成片 95.607 秒、4,080,520 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-2035.log`、`logs/make-video-20261219-2040.log`。
+- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,890,166 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-min3.log`。
 - 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`、`idea_desktop_top.png`、`idea_desktop_full.png`、`idea_mobile_top.png` 等。
 
 ## 已知边界

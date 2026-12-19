@@ -450,7 +450,7 @@ SYS_CURATE = """你是《今天干啥》的挑剔主编。下面这些候选是�
 去重：
 - 同一个需求、同一个人群、同一个故事换个名字的，只留最好的那一个；
 - 删掉明显凑数的、同质化严重的、泛泛而谈的；
-- 每种形式（视频/小工具/服务/小生意/资料包/玩法）最多留 4 个、至少留 1 个，总数 12-18 个最好；宁可少，不要凑。
+- 每种形式（视频/小工具/服务/小生意/资料包/玩法）都要留 3-4 个（含之后可能当主推的那个），总数 18-24 个；先按质量和去重来挑，但不要把某一类删到只剩一两个；如果某类本来就够 3 个真实候选，就从中留 3 个最好的补上。
 - 视频类要真能拍的画面/脚本才算，泛泛的“做自媒体”低分或删掉。
 - 只能从候选里保留，名字必须照抄，不能改名，不能造新候选。
 
@@ -574,18 +574,23 @@ def curate_candidates(candidates: list) -> list:
                 used.add(nm)
             if len(result) < 6:
                 raise ValueError(f"只留下 {len(result)} 个候选")
+            # 每种形式至少有 3 个候选（主推 1 个 + 其它至少 2 个），不够就从
+            # 同一形式里被主编删掉的候补中按信号数补进来，且只补到 3 个为止。
             for k in _KINDS:
-                if any(_norm_kind(c.get("kind")) == k for c in result):
+                have = sum(1 for c in result if _norm_kind(c.get("kind")) == k)
+                if have >= 3:
                     continue
-                for c in orig:
-                    nm = _norm_name(c.get("name", ""))
-                    if _norm_kind(c.get("kind")) == k and nm not in used:
-                        cc = dict(c)
-                        cc["score"] = 60
-                        cc["score_reason"] = "作为这一形式的保底灵感"
-                        result.append(cc)
-                        used.add(nm)
-                        break
+                pool = sorted(
+                    (c for c in orig if _norm_kind(c.get("kind")) == k
+                     and _norm_name(c.get("name", "")) not in used),
+                    key=lambda x: -min(95, 55 + 8 * min(len(x.get("signals") or []), 3)),
+                )
+                for c in pool[: 3 - have]:
+                    cc = dict(c)
+                    cc["score"] = min(95, 55 + 8 * min(len(cc.get("signals") or []), 3))
+                    cc["score_reason"] = "同类补位：这一形式能留的太少，按信号数补入，还得再挑"
+                    result.append(cc)
+                    used.add(_norm_name(c.get("name", "")))
             result.sort(key=lambda c: -int(c.get("score") or 0))
             return result
         except Exception as e:  # noqa: BLE001
@@ -692,24 +697,30 @@ def generate(date: str, digest_only: bool = False):
     if feedback_note:
         user1 += "\n\n" + feedback_note
     # 24 个候选现在还要写 competition/validate，输出更长：5000 会被截断成非法 JSON。
-    t1 = call_llm([{"role": "system", "content": SYS_PICK}, {"role": "user", "content": user1}],
-                  temperature=0.7, max_tokens=8000)
-    try:
-        cand = _parse_json(t1)
-    except Exception as e:  # noqa: BLE001
-        # 被截断或偶发坏 JSON：再给一次机会，并让它只输出 JSON。
-        print(f"[{date}] 初选 JSON 解析失败（{e}），再试一次……", flush=True)
-        t1 = call_llm([
-            {"role": "system", "content": SYS_PICK},
-            {"role": "user", "content": user1 + "\n\n只输出合法 JSON 对象；不要省略字段，不要输出解释文字。"},
-        ], temperature=0.5, max_tokens=8000)
-        cand = _parse_json(t1)
-    candidates = cand.get("candidates") or []
-    if not isinstance(candidates, list) or len(candidates) < 12:
-        raise RuntimeError("候选数量不对：" + t1[:300])
-    candidates = _clean_candidates(candidates, index)
+    # JSON 坏了、或被清理掉重复名字后少于 12 个，都再让模型出一次。
+    candidates = []
+    for pick_try in range(3):
+        t1 = call_llm([{"role": "system", "content": SYS_PICK}, {"role": "user", "content": user1}],
+                      temperature=0.7 if pick_try == 0 else 0.5, max_tokens=8000)
+        try:
+            cand = _parse_json(t1)
+        except Exception as e:  # noqa: BLE001
+            print(f"[{date}] 初选 JSON 解析失败（{e}），再试一次……", flush=True)
+            user1 += "\n\n只输出合法 JSON 对象；不要省略字段，不要输出解释文字。"
+            continue
+        raw_candidates = cand.get("candidates") or []
+        if not isinstance(raw_candidates, list) or len(raw_candidates) < 12:
+            print(f"[{date}] 初选只给了 {len(raw_candidates) if isinstance(raw_candidates, list) else '?'} 个候选，再试一次……", flush=True)
+            user1 += "\n\n上次候选不够。请重新完整输出 24 个候选的 JSON（6 种形式各 4 个）。"
+            continue
+        candidates = _clean_candidates(raw_candidates, index)
+        if len(candidates) >= 12:
+            break
+        print(f"[{date}] 清理掉重名后只剩 {len(candidates)} 个候选，再试一次……", flush=True)
+        user1 += (f"\n\n上一轮清理重名后只剩 {len(candidates)} 个不重复候选（少于 12 个）。"
+                  "请重新输出 24 个候选（6 种形式各 4 个），名字必须互不相同，不要重复。")
     if len(candidates) < 12:
-        raise RuntimeError("清理后候选不足 12 个")
+        raise RuntimeError("初选三轮都少于 12 个有效候选")
     print(f"[{date}] 初选得到 {len(candidates)} 个候选：" +
           " / ".join(str(c.get("name", "")) for c in candidates), flush=True)
     print(f"[{date}] 让模型核对每个候选的信号是否对得上……", flush=True)

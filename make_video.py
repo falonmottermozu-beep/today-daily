@@ -36,6 +36,8 @@ OUTBASE = ROOT / "video"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 VOICE = "zh-CN-YunxiNeural"
 RATE = "+8%"
+SITE_URL = "https://falonmottermozu-beep.github.io/today-daily/"
+BILI_URL = "https://space.bilibili.com/3747586290748226"
 
 
 # ------------------------------------------------------------------ 工具
@@ -578,13 +580,18 @@ def write_texts(date: str, issue: dict, segs: list[dict], outdir: Path) -> None:
         "",
         "我是「今天干啥」，每天给你推荐一个今天就能动手的点子。",
         "",
+        f"👉 今天这个点子的完整拆解和可直接复制的需求单：{SITE_URL}ideas/{date}-01.html",
+        f"👉 网站每天 07:30 更新：{SITE_URL}",
+        f"👉 关注我，明天继续：{BILI_URL}",
+        "",
         "## 标签",
         "",
         tags,
         "",
-        "## 置顶评论（可选）",
+        "## 置顶评论（建议直接置顶）",
         "",
-        "你今天最想我明天测评哪一类？评论里说。",
+        f"今天这个点子的详细拆解、来源和能直接复制的需求单都在这里：{SITE_URL}ideas/{date}-01.html",
+        "你最想我明天测评哪一类？评论里说。关注我，每天 07:30 见。",
         "",
     ]
     (outdir / "upload.md").write_text("\n".join(up), encoding="utf-8")

@@ -18,6 +18,7 @@ IDEAS_DIR = SITE_DIR / "ideas"
 SITE_ORIGIN = os.environ.get(
     "SITE_ORIGIN", "https://falonmottermozu-beep.github.io/today-daily"
 ).rstrip("/")
+BILI_URL = os.environ.get("BILI_PROFILE_URL", "https://space.bilibili.com/3747586290748226")
 
 KIND_KEY = {
     "视频": "content",
@@ -252,7 +253,8 @@ def render_idea(issue: dict, no: int, item: dict, is_main: bool) -> str:
         f'<blockquote class="idea-brief" id="ideaBrief">{esc(brief)}</blockquote>'
         '<button class="idea-copy-btn" id="copyIdea" type="button">复制这段话，粘给反重力</button>'
         "</section>\n"
-        '<p class="idea-back"><a href="../index.html?date=' + esc(date) + f'">← 回到 {esc(date)} 这一份，看全部 {total} 个点子</a></p>\n'
+        '<p class="idea-back"><a href="../index.html?date=' + esc(date) + f'">← 回到 {esc(date)} 这一份，看全部 {total} 个点子</a>'
+        f' · <a href="{esc(BILI_URL)}" target="_blank" rel="noopener">在 B 站关注「今天干啥」↗</a></p>\n'
         '<p class="idea-disclaimer">上面这些判断是 AI 综合热榜信号给出的看法，热度数字和事实以原始链接为准，没有逐条核实。做之前先点开原帖看一眼。</p>\n'
         "</article>\n</main>\n"
         + COPY_SCRIPT

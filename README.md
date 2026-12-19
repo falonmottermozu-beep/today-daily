@@ -32,7 +32,7 @@
   - `Generate today's issue` 自动重试：最多 3 次，失败间隔 20 秒、40 秒；三次都不行才判失败并进入下一步的失败 issue。
   - `DEEPSEEK_API_KEY` 存在仓库 Actions secrets 里（用 GitHub public key + PyNaCl 加密写入）；页面/代码里不出现 key。
   - 任何一步失败：工作流会自动开一个 GitHub issue，标题 `⚠️ 今天干啥生成失败 · {date}`，正文带 run 链接。
-  - 已实测：run 50483728883（首次生成）、50484594138（打分质量版生成）、50485551754 与 50486162728（skip_generate 只部署）均 success。自动重试逻辑本身尚未在云端遇到真实失败；下一次定时：2026-12-20 07:30 Asia/Shanghai。
+  - 已实测：run 50483728883（首次生成）、50484594138（打分质量版生成）、50485551754、50486162728 与 50488657734（skip_generate 只部署）均 success。50488657734 上线了「小站隐私体检」18 件、六类各至少 3 个、18 个独立页和 B站关注入口；自动重试逻辑本身尚未在云端遇到真实失败；下一次定时：2026-12-20 07:30 Asia/Shanghai。
 - 本地这边：`python serve.py` 起 8765；`python launch.pyw` 给桌面快捷方式用（没服务先拉起来，再开浏览器）。
 - 说明：**每日自动目前只覆盖网页 / 数据 / 独立页**；B站视频仍要手动跑 `make_video.py`，没有自动上传；GitHub Pages 是纯静态的，「换一批」和行/不行口味记忆只在本地 8765 或浏览器 localStorage 里生效。
 - 导流入口：首页页脚和每个独立页底部都有 `B站关注 ↗`，指向 `https://space.bilibili.com/3747586290748226`；`make_video.py` 生成的 `upload.md`（简介 + 置顶评论）已经带上当天独立页链接、网站地址和 B站关注链接。
@@ -142,7 +142,7 @@ opportunity-radar/
 - 语法：`python -m py_compile radar.py serve.py launch.pyw build_pages.py make_video.py` 通过；bundled node `--check site/app.js` 通过。
 - 界面：`test4.py` **34/34 passed**（分类 tab、默认视频、展开、复制到剪贴板、手机 390 无溢出等；最新本地数据 18 件、六类每类至少 3 个，主推独占分类提示分支不再触发）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（18 个独立页、title 唯一、canonical、JSON-LD、sitemap 19 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API）。
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
-- 云端：run 50484594138 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200 且 Playwright 打开 title 等正常；失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
+- 云端：run 50484594138（打分质量版生成）与 50488657734（只部署最新一轮）均 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200，Playwright 打开 title 为「今天干啥 · 小站隐私体检 等 18 件 · 2026-12-19」，6 个分类 tab、footer 的「B站关注 ↗」、主推独立页链接都有；18 个独立页 200，sitemap 19 loc。失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
 - B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,890,166 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-min3.log`。
 - 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`、`idea_desktop_top.png`、`idea_desktop_full.png`、`idea_mobile_top.png` 等。
 

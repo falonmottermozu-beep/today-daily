@@ -131,7 +131,7 @@
       }
     } catch (err) { /* ignore */ }
     syncVoteUI();
-    if (!API_BASE) return;
+    if (API_BASE == null) return;
     fetch(API_BASE + "/api/feedback", { method: "GET" })
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (data) {
@@ -184,7 +184,7 @@
     saveLocalVotes();
     syncVoteUI();
     trackEvent("vote", { item: name, kind: kind, vote: vote });
-    if (!API_BASE) {
+    if (API_BASE == null) {
       showToast("已记在这台电脑的浏览器里。");
       return;
     }

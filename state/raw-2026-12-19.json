@@ -13,51 +13,51 @@
     {
      "title": "Gemini Helium",
      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-     "heat": "743 分 · 609 评论",
+     "heat": "745 分 · 610 评论",
      "summary": "Hacker News · by _hmj",
-     "_rank": 743
+     "_rank": 745
     },
     {
      "title": "Anthropic's Rattle Language",
      "url": "https://github.com/anthropics/rattle",
-     "heat": "718 分 · 402 评论",
+     "heat": "719 分 · 402 评论",
      "summary": "Hacker News · by guybedo",
-     "_rank": 718
+     "_rank": 719
     },
     {
      "title": "Muse Glimmer 1.5",
      "url": "https://dev.meta.ai/models/muse-glimmer",
-     "heat": "621 分 · 182 评论",
+     "heat": "622 分 · 182 评论",
      "summary": "Hacker News · by giancarlostoro",
-     "_rank": 621
+     "_rank": 622
     },
     {
      "title": "Expanding our safeguards on AI research",
      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-     "heat": "598 分 · 620 评论",
+     "heat": "599 分 · 621 评论",
      "summary": "Hacker News · by surprisetalk",
-     "_rank": 598
+     "_rank": 599
     },
     {
      "title": "GTA VI Now Playable at 30 FPS on Linux",
      "url": "https://portwatch-vi.xyz/",
-     "heat": "540 分 · 458 评论",
+     "heat": "543 分 · 459 评论",
      "summary": "Hacker News · by notfried",
-     "_rank": 540
+     "_rank": 543
     },
     {
      "title": "Three bugs in Anthropic's verified Rattle parser",
      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-     "heat": "509 分 · 129 评论",
+     "heat": "510 分 · 129 评论",
      "summary": "Hacker News · by modulovalue",
-     "_rank": 509
+     "_rank": 510
     },
     {
      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
      "url": "https://news.ycombinator.com/item?id=50962809",
-     "heat": "483 分 · 118 评论",
+     "heat": "487 分 · 120 评论",
      "summary": "Hacker News · by 0-day",
-     "_rank": 483
+     "_rank": 487
     },
     {
      "title": "GPT‑Live‑1.2 with full-duplex video",
@@ -76,9 +76,9 @@
     {
      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
      "url": "https://github.com/V3sr/chonk.cpp",
-     "heat": "350 分 · 103 评论",
+     "heat": "353 分 · 105 评论",
      "summary": "Hacker News · by V3sr",
-     "_rank": 350
+     "_rank": 353
     },
     {
      "title": "Bongo Cat",
@@ -90,23 +90,30 @@
     {
      "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
      "url": "https://github.com/emberian/swarmholler",
-     "heat": "322 分 · 26 评论",
+     "heat": "324 分 · 26 评论",
      "summary": "Hacker News · by rendx",
-     "_rank": 322
+     "_rank": 324
     },
     {
      "title": "“Reject all” didn’t stop tracking on popular websites where the click worked",
      "url": "https://opendingo.com/research/2026-11-popular-websites",
-     "heat": "322 分 · 156 评论",
+     "heat": "322 分 · 158 评论",
      "summary": "Hacker News · by ravipatib",
      "_rank": 322
     },
     {
      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-     "heat": "314 分 · 174 评论",
+     "heat": "314 分 · 177 评论",
      "summary": "Hacker News · by cwaffles",
      "_rank": 314
+    },
+    {
+     "title": "Ask HN: How can one help improve open models?",
+     "url": "https://news.ycombinator.com/item?id=50960937",
+     "heat": "311 分 · 107 评论",
+     "summary": "Hacker News · by qwertyforce",
+     "_rank": 311
     },
     {
      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
@@ -116,32 +123,25 @@
      "_rank": 310
     },
     {
-     "title": "Ask HN: How can one help improve open models?",
-     "url": "https://news.ycombinator.com/item?id=50960937",
-     "heat": "310 分 · 107 评论",
-     "summary": "Hacker News · by qwertyforce",
-     "_rank": 310
-    },
-    {
-     "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-     "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
-     "heat": "219 分 · 46 评论",
-     "summary": "Hacker News · by xnx",
-     "_rank": 219
-    },
-    {
      "title": "Gitlab.com now supports post-quantum SSH keys",
      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
-     "heat": "160 分 · 20 评论",
+     "heat": "161 分 · 21 评论",
      "summary": "Hacker News · by kuahyeow",
-     "_rank": 160
+     "_rank": 161
     },
     {
      "title": "The Missing IBM Slides",
      "url": "https://mylesmarino.com/posts/ibm",
-     "heat": "107 分 · 8 评论",
+     "heat": "107 分 · 9 评论",
      "summary": "Hacker News · by tjwds",
      "_rank": 107
+    },
+    {
+     "title": "1970s Houseplants",
+     "url": "https://www.goretro.com/2015/09/its-jungle-in-there-invasion-of-1970s.html",
+     "heat": "100 分 · 41 评论",
+     "summary": "Hacker News · by techteach00",
+     "_rank": 100
     }
    ]
   },
@@ -158,9 +158,9 @@
     {
      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
      "url": "https://github.com/V3sr/chonk.cpp",
-     "heat": "350 分 · 103 评论",
+     "heat": "353 分 · 105 评论",
      "summary": "HN Show · by V3sr",
-     "_rank": 350
+     "_rank": 353
     },
     {
      "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
@@ -315,6 +315,30 @@
    "prefix": "PH",
    "items": [
     {
+     "title": "polystatus.dev",
+     "url": "https://www.producthunt.com/products/polylane",
+     "heat": "",
+     "summary": "fmerian · A free status page for your site in seconds"
+    },
+    {
+     "title": "Helix GTM",
+     "url": "https://www.producthunt.com/products/helix-gtm",
+     "heat": "",
+     "summary": "Jonno Riekwel · Each GTM task as an AI tool"
+    },
+    {
+     "title": "Muse Realtime Voice",
+     "url": "https://www.producthunt.com/products/meta-ai",
+     "heat": "",
+     "summary": "Rohan Chaubey · Meta's real-time voice model with 200+ preset voices"
+    },
+    {
+     "title": "Agentrail",
+     "url": "https://www.producthunt.com/products/agentrail-2",
+     "heat": "",
+     "summary": "Jonno Riekwel · Analytics, Evals & Gateway for AI Agent Users"
+    },
+    {
      "title": "Ginnel",
      "url": "https://www.producthunt.com/products/ginnel",
      "heat": "",
@@ -333,24 +357,6 @@
      "summary": "Ashwani Gupta · Redact secrets before you paste into AI, offline on your Mac"
     },
     {
-     "title": "Agentrail",
-     "url": "https://www.producthunt.com/products/agentrail-2",
-     "heat": "",
-     "summary": "Jonno Riekwel · Analytics, Evals & Gateway for AI Agent Users"
-    },
-    {
-     "title": "Muse Realtime Voice",
-     "url": "https://www.producthunt.com/products/meta-ai",
-     "heat": "",
-     "summary": "Rohan Chaubey · Meta's real-time voice model with 200+ preset voices"
-    },
-    {
-     "title": "Helix GTM",
-     "url": "https://www.producthunt.com/products/helix-gtm",
-     "heat": "",
-     "summary": "Jonno Riekwel · Each GTM task as an AI tool"
-    },
-    {
      "title": "Botato",
      "url": "https://www.producthunt.com/products/botato-2",
      "heat": "",
@@ -367,12 +373,6 @@
      "url": "https://www.producthunt.com/products/elevenlabs",
      "heat": "",
      "summary": "Surya · Swap your voice but keep your emotion and timing"
-    },
-    {
-     "title": "polystatus.dev",
-     "url": "https://www.producthunt.com/products/polylane",
-     "heat": "",
-     "summary": "fmerian · A free status page for your site in seconds"
     },
     {
      "title": "Perplexity for Engineering",
@@ -412,7 +412,7 @@
     {
      "title": "《叙世沙》首曝概念PV｜沙中世界",
      "url": "https://www.bilibili.com/video/BV1YmUKzLEyc",
-     "heat": "213.8万播放",
+     "heat": "214.5万播放",
      "summary": "UP主 叙世沙 · 分区 手机游戏 · 陛下，请宽恕我。 我曾令一切风化为沙， 如今，尚未落定的命运，已随王冠来到您的手中。 请您亲手杀了我—— 开启这战火与纷争的长夜。 ◇ - - - - - - "
     },
     {
@@ -424,79 +424,79 @@
     {
      "title": "【独家】《凡人修仙传之慕兰之战》第29集【总第205集】",
      "url": "https://www.bilibili.com/video/BV1GFUizfE5s",
-     "heat": "372.9万播放",
+     "heat": "373.7万播放",
      "summary": "UP主 哔哩哔哩国创 · 分区 国产动画 · 每周六中午11:00，bilibili独家呈现"
     },
     {
      "title": "破个案子，真用得着这么大一座城吗？",
      "url": "https://www.bilibili.com/video/BV15bUazWE78",
-     "heat": "108.2万播放",
+     "heat": "108.3万播放",
      "summary": "UP主 你的影月月 · 分区 单机游戏 · "
     },
     {
      "title": "要我来当侦探吗？",
      "url": "https://www.bilibili.com/video/BV15eUezZEN6",
-     "heat": "64.5万播放",
+     "heat": "65.0万播放",
      "summary": "UP主 中国BOY超级大猩猩 · 分区 单机游戏 · "
     },
     {
      "title": "我做了一个裸眼3D体感游戏，对战DeepSeek大肥鱼！",
      "url": "https://www.bilibili.com/video/BV16QU8zfEDL",
-     "heat": "132.4万播放",
+     "heat": "133.1万播放",
      "summary": "UP主 epcdiy · 分区 数码 · 原作·脚本·监督·游戏VibeCoding epcdiy（github搜同名） 角色建模： DeepSeek-chan VRM 1.0 @tegnike git"
     },
     {
      "title": "真的，白银之城，我和解了",
      "url": "https://www.bilibili.com/video/BV1XVUYzpEVY",
-     "heat": "43.4万播放",
+     "heat": "43.6万播放",
      "summary": "UP主 果蝇轰 · 分区 手机游戏 · 作为二游，我认为白银之城的主线品质是绝对上乘的，有着难得一见的细腻和情感表达，剧作其实也相当工整。 个人线和探案剧情一个十分简单清爽，一个看点十足，完全超出了我"
     },
     {
      "title": "“这回忆的漩涡 快要吞没我.”|《海屿你（凑企鹅版）》1.02x",
      "url": "https://www.bilibili.com/video/BV1sVmDzpEmz",
-     "heat": "60.1万播放",
+     "heat": "60.2万播放",
      "summary": "UP主 一支yuuu · 分区 音乐综合 · 🎵 正在播放：《海屿你（凑企鹅版）》1.02x 🎤歌手：牧老师 *【如有侵权，告知会立即删除】"
     },
     {
      "title": "大家好，我是m0NESY，今天我终于入驻B站啦！",
      "url": "https://www.bilibili.com/video/BV1wVUazeEgV",
-     "heat": "46.8万播放",
+     "heat": "47.2万播放",
      "summary": "UP主 realm0NESY · 分区 电子竞技 · 咦!来了是吧!"
     },
     {
      "title": "【纪录片】守护解放西·传承季 第5集 青春“修正”时",
      "url": "https://www.bilibili.com/video/BV17jU8z9EDo",
-     "heat": "125.3万播放",
+     "heat": "125.4万播放",
      "summary": "UP主 哔哩哔哩纪录片 · 分区 社会·美食·旅行 · 本期四个故事：1男孩街头摆摊独播被抓后装病；2、10岁男孩报警称被大人殴打警察调查还原真相；3、两男童偷盗被父母扭送派出所求助警察“吓唬”；4、亚文化青年街头抛"
     },
     {
      "title": "比起对手，我更想成为你的伙伴",
      "url": "https://www.bilibili.com/video/BV1wRUaziE5z",
-     "heat": "93.4万播放",
+     "heat": "94.0万播放",
      "summary": "UP主 蓝色星原旅谣 · 分区 手机游戏 · 身为合作伙伴，理应互相了解。 嗯...准备好了，出发吧。 ✦《蓝色星原：旅谣》下载地址：https://www.biligame.com/detail/?id="
     },
     {
      "title": "“雨爱，但是冻雨”",
      "url": "https://www.bilibili.com/video/BV1kcUvzuEuW",
-     "heat": "424.3万播放",
+     "heat": "424.9万播放",
      "summary": "UP主 十五的月亮廿九圆 · 分区 日常 · 又到了可以冰冰冰的时候，视频无后期调音，音量后期放大8倍，依旧夜深人静的时候录的视频，光线太暗开了个手电筒"
     },
     {
      "title": "承太郎 vs DIO 这将是你见过最爽的开罗决战！【年度动画巡礼】",
      "url": "https://www.bilibili.com/video/BV1cfUezrEzt",
-     "heat": "156.3万播放",
+     "heat": "156.6万播放",
      "summary": "UP主 在下老酷 · 分区 MAD·AMV · 这期真给我做爽了，弥补了我小时候感觉最终决战不够爽的遗憾"
     },
     {
      "title": "不通关……就永远无法逃离这场噩梦……",
      "url": "https://www.bilibili.com/video/BV17SUvziE6f",
-     "heat": "56.6万播放",
+     "heat": "56.7万播放",
      "summary": "UP主 老番茄 · 分区 单机游戏 · 游戏：勇敢者之试炼 如果喜欢看我们玩多人游戏，能不能给这个视频点个赞！！我一定尽快更新！！"
     },
     {
      "title": "《绝区零》耀嘉音EP | 十万次心跳",
      "url": "https://www.bilibili.com/video/BV1mSUez2Epe",
-     "heat": "58.7万播放",
+     "heat": "58.9万播放",
      "summary": "UP主 绝区零 · 分区 手机游戏 · 十万次心跳的声音替我铭记 挚爱你 十万次刻意去回避 为何一转眼又再别离 ▼ 制作名单 制作人：杨武韬 演唱：于梓贝 作词：于梓贝 作曲：杨武韬 / 于梓贝 编曲"
     }
    ]
@@ -507,91 +507,91 @@
     {
      "title": "习近平再次同这些领导人握手交流",
      "url": "https://www.baidu.com/s?wd=%E4%B9%A0%E8%BF%91%E5%B9%B3%E5%86%8D%E6%AC%A1%E5%90%8C%E8%BF%99%E4%BA%9B%E9%A2%86%E5%AF%BC%E4%BA%BA%E6%8F%A1%E6%89%8B%E4%BA%A4%E6%B5%81&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7904094 热度",
+     "heat": "7904222 热度",
      "summary": "从深圳到迈阿密，习近平主席再次同这些领导人握手交流。在迈阿密G20峰会期间，习主席同各国领导人广泛接触，深化了友谊、增进了信任，收获了共识、推动了合作。"
     },
     {
      "title": "日本发生8级或以上大地震概率提高",
      "url": "https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E5%8F%91%E7%94%9F8%E7%BA%A7%E6%88%96%E4%BB%A5%E4%B8%8A%E5%A4%A7%E5%9C%B0%E9%9C%87%E6%A6%82%E7%8E%87%E6%8F%90%E9%AB%98&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7808957 热度",
+     "heat": "7808397 热度",
      "summary": "日本时间12月18日21时55分左右，日本北海道东方冲附近海域发生里氏7.2级地震。日本气象厅称未来一周内本州岛三陆冲等海域发生8级及以上大地震概率相对提高。我领馆紧急提醒，中国公民高度警惕地震及次生灾害，密切关注防灾信息，遵循避难指令并储"
     },
     {
      "title": "天气转折要出现了",
      "url": "https://www.baidu.com/s?wd=%E5%A4%A9%E6%B0%94%E8%BD%AC%E6%8A%98%E8%A6%81%E5%87%BA%E7%8E%B0%E4%BA%86&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7711853 热度",
+     "heat": "7713370 热度",
      "summary": "天气转折来了！南方大范围雨雪将减弱，雨雪稀少模式将持续至23日。20日起，最低气温还将大范围创今年下半年来新低，随后气温回升，寒意有所减轻。"
     },
     {
      "title": "为世界经济开辟更广阔的发展空间",
      "url": "https://www.baidu.com/s?wd=%E4%B8%BA%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E5%BC%80%E8%BE%9F%E6%9B%B4%E5%B9%BF%E9%98%94%E7%9A%84%E5%8F%91%E5%B1%95%E7%A9%BA%E9%97%B4&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7616087 热度",
+     "heat": "7617348 热度",
      "summary": "当地时间12月14日至15日，习近平主席在美国迈阿密出席二十国集团领导人第二十一次峰会并发表重要讲话，围绕“增长和去监管”“能源富足”“创新”议题阐释中国理念和主张，引发国际社会广泛关注。习近平主席精准把脉世界经济的增长之困、治理之滞，推动"
     },
     {
      "title": "杭州断桥上站满了追雪的人",
      "url": "https://www.baidu.com/s?wd=%E6%9D%AD%E5%B7%9E%E6%96%AD%E6%A1%A5%E4%B8%8A%E7%AB%99%E6%BB%A1%E4%BA%86%E8%BF%BD%E9%9B%AA%E7%9A%84%E4%BA%BA&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7522823 热度",
+     "heat": "7523212 热度",
      "summary": "19日下午，杭州西湖雪花纷飞，大量游客闻雪赶赴断桥打卡，有人收起伞感受飘雪，直呼“不期而遇的幸福”。受赏雪客流影响，下午3点左右断桥周边多条道路已出现拥堵。"
-    },
-    {
-     "title": "导演魏东去世 享年58岁",
-     "url": "https://www.baidu.com/s?wd=%E5%AF%BC%E6%BC%94%E9%AD%8F%E4%B8%9C%E5%8E%BB%E4%B8%96+%E4%BA%AB%E5%B9%B458%E5%B2%81&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7423975 热度",
-     "summary": "12月18日，中广联电视剧导演委员会发布讣告，原福建人民艺术剧院演员、导演魏东于12月17日去世，享年58岁。此前，魏东曾在《八路军》等影视作品中饰演重要角色，2008年转入导演领域，在《人间正道是沧桑》中担任副导演。"
     },
     {
      "title": "东北姑娘在杭州被冷哭",
      "url": "https://www.baidu.com/s?wd=%E4%B8%9C%E5%8C%97%E5%A7%91%E5%A8%98%E5%9C%A8%E6%9D%AD%E5%B7%9E%E8%A2%AB%E5%86%B7%E5%93%AD&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7327761 热度",
+     "heat": "7424242 热度",
      "summary": "近日，杭州飘雪，来自吉林延边的东北姑娘表示在杭州被冷哭。此前她以为杭州很暖和，未料杭州从短袖到寒冬仅12天。她感叹在东北零下28度都没这么冷，直言杭州零上气温让人意外，但表示心目中的西湖依然完美。"
+    },
+    {
+     "title": "导演魏东去世 享年58岁",
+     "url": "https://www.baidu.com/s?wd=%E5%AF%BC%E6%BC%94%E9%AD%8F%E4%B8%9C%E5%8E%BB%E4%B8%96+%E4%BA%AB%E5%B9%B458%E5%B2%81&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7333215 热度",
+     "summary": "12月18日，中广联电视剧导演委员会发布讣告，原福建人民艺术剧院演员、导演魏东于12月17日去世，享年58岁。此前，魏东曾在《八路军》等影视作品中饰演重要角色，2008年转入导演领域，在《人间正道是沧桑》中担任副导演。"
     },
     {
      "title": "男子醉酒落水 仰面漂在河上打起呼噜",
      "url": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E9%86%89%E9%85%92%E8%90%BD%E6%B0%B4+%E4%BB%B0%E9%9D%A2%E6%BC%82%E5%9C%A8%E6%B2%B3%E4%B8%8A%E6%89%93%E8%B5%B7%E5%91%BC%E5%99%9C&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7233330 热度",
+     "heat": "7237561 热度",
      "summary": "12月13日深夜，宁波海曙区一男子醉酒失足落水后，仰面漂浮在河面上打呼噜沉睡，民警俞俊杰跃入接近0℃的冰河中，在岸上人员配合下将其成功救上岸。目前，男子身体已无大碍。"
     },
     {
      "title": "多地鼓励一周休2.5天",
      "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%9C%B0%E9%BC%93%E5%8A%B1%E4%B8%80%E5%91%A8%E4%BC%912.5%E5%A4%A9&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7139702 热度",
+     "heat": "7141244 热度",
      "summary": "近年来，鼓励一周休2.5天或者“4.5天弹性工作制”，在越来越多的地方政府文件中被提及。整体来看，“每周休2.5天”或者“4.5天工作制”可进一步提高人们的生活品质、激发居民旅游消费热情。"
     },
     {
      "title": "一张身份证竟有“两张脸”",
      "url": "https://www.baidu.com/s?wd=%E4%B8%80%E5%BC%A0%E8%BA%AB%E4%BB%BD%E8%AF%81%E7%AB%9F%E6%9C%89%E2%80%9C%E4%B8%A4%E5%BC%A0%E8%84%B8%E2%80%9D&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "7046797 热度",
+     "heat": "7045675 热度",
      "summary": "11月9日，江苏省无锡市滨湖区法院以贷款诈骗罪等判处丁某有期徒刑二年三个月，并处罚金6万元。此前，丁某于2016年冒用男友前女友邓女士的身份，在吉林省白城市办理了印有自己照片的假身份证。随后，丁某利用该假证在无锡等地办理信用卡、网贷并骗取贷"
     },
     {
      "title": "考研英语",
      "url": "https://www.baidu.com/s?wd=%E8%80%83%E7%A0%94%E8%8B%B1%E8%AF%AD&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6946459 热度",
+     "heat": "6947776 热度",
      "summary": "2027年研考引发吧友热议，有人感叹：“今年英二还是这么简单？”"
     },
     {
      "title": "茶卡盐湖边捡的盐能炒菜？不实",
      "url": "https://www.baidu.com/s?wd=%E8%8C%B6%E5%8D%A1%E7%9B%90%E6%B9%96%E8%BE%B9%E6%8D%A1%E7%9A%84%E7%9B%90%E8%83%BD%E7%82%92%E8%8F%9C%EF%BC%9F%E4%B8%8D%E5%AE%9E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6853035 热度",
+     "heat": "6851431 热度",
      "summary": "日前，辟谣达人前往青海茶卡盐湖实地求真。此前网传“景区捡的盐能直接炒菜”“盐湖加了化学物质”。经求证：露天盐未经加工混杂尘土，达不到食品标准，不能食用。"
     },
     {
      "title": "又一位《中国好声音》歌手去世年仅40岁",
      "url": "https://www.baidu.com/s?wd=%E5%8F%88%E4%B8%80%E4%BD%8D%E3%80%8A%E4%B8%AD%E5%9B%BD%E5%A5%BD%E5%A3%B0%E9%9F%B3%E3%80%8B%E6%AD%8C%E6%89%8B%E5%8E%BB%E4%B8%96%E5%B9%B4%E4%BB%8540%E5%B2%81&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6751551 热度",
+     "heat": "6753542 热度",
      "summary": "12月19日，歌手伍佳丽的妹妹发讣告称，姐姐于2026年12月19日在医学院附二院病逝，享年40岁。此前，伍佳丽曾参加歌唱节目获杨坤转身，患癌后于2025年底离婚，生前因生病无收入曾做生意维持生活。"
     },
     {
      "title": "日本约80人代表团明起访华",
      "url": "https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E7%BA%A680%E4%BA%BA%E4%BB%A3%E8%A1%A8%E5%9B%A2%E6%98%8E%E8%B5%B7%E8%AE%BF%E5%8D%8E&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6663896 热度",
+     "heat": "6663892 热度",
      "summary": "12月19日报道，日本关西经济界约80人代表团将于12月20日至22日访问北京，由松本正义等人共同担任团长。此前中日关系因相关言论跌入低谷，日本经济界试图在政治之外寻找对话突破口，希望经济界仍能像以往一样开展活动。"
     },
     {
      "title": "10岁女孩偷拿家里12700元买苹果手机",
      "url": "https://www.baidu.com/s?wd=10%E5%B2%81%E5%A5%B3%E5%AD%A9%E5%81%B7%E6%8B%BF%E5%AE%B6%E9%87%8C12700%E5%85%83%E4%B9%B0%E8%8B%B9%E6%9E%9C%E6%89%8B%E6%9C%BA&sa=fyb_news&rsv_dl=fyb_news",
-     "heat": "6568261 热度",
+     "heat": "6560139 热度",
      "summary": "12月8日，雍女士发现10岁女儿偷拿家中12700元购买苹果手机，退款遭拒。此前12月7日，女儿在商场购机，商家因有自称孩子“小姨”的女子陪同故拒退。雍女士查监控并询问得知，该女子系女儿在路边找的路人。律师表示，家长拒绝追认，该买卖合同无效"
     }
    ]
@@ -667,7 +667,7 @@
     {
      "title": "[求助] 先接受保底 Offer，还是继续等机会",
      "url": "https://www.v2ex.com/t/1265894",
-     "heat": "47 回复",
+     "heat": "48 回复",
      "summary": "节点 职场话题 · 被裁三个多月了，最近拿到一个 Offer，反复纠结了好几天，想听听大家的意见~ **个人情况：** - 30 岁不到，硕士，4 年不到的开发经验。 - 有国内互联网和外企工作经历，"
     },
     {
@@ -707,16 +707,16 @@
      "summary": "节点 分享创造 · 快去尝鲜,有修改意见也可以留言 https://v2-theme.yuy1n.io/t/liquid-glass"
     },
     {
+     "title": "尊界 V800 S800 等召回",
+     "url": "https://www.v2ex.com/t/1265929",
+     "heat": "19 回复",
+     "summary": "节点 汽车 · 今天周末都没人关注尊界 V800 S800 等车全部召回吗 我记得事情刚出的时候还找了检测机构检测说符合国标高于国标"
+    },
+    {
      "title": "购买美区礼品卡不用的时候不要兑换在 apple 账号中，因为账号被封，钱就没了",
      "url": "https://www.v2ex.com/t/1265865",
      "heat": "19 回复",
      "summary": "节点 分享发现 · 前几周要搞 claude 订阅，买了美区静态住宅 ip，又买了 50 刀礼品卡，想着开 claude 和 gpt，gemini 都要用钱，所以多买点，接着就兑换到账号里了。 后面开"
-    },
-    {
-     "title": "尊界 V800 S800 等召回",
-     "url": "https://www.v2ex.com/t/1265929",
-     "heat": "18 回复",
-     "summary": "节点 汽车 · 今天周末都没人关注尊界 V800 S800 等车全部召回吗 我记得事情刚出的时候还找了检测机构检测说符合国标高于国标"
     },
     {
      "title": "有人使用苹果 ID 来支付 Claude 订阅的吗？你们目前都怎么充值的？",
@@ -783,6 +783,24 @@
    "prefix": "IT",
    "items": [
     {
+     "title": "小米 REDMI Note18 Pro 规格曝光：6.83 英寸 OLED 直屏，12 月 22 日发布",
+     "url": "https://www.ithome.com/1/044/607.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 19 日消息，博主 @熊猫很禿然 今日曝光 REDMI Note18 Pro 手机的部分规格，将于 12 月 22 日发布。 6.83 英寸 1.5K+120Hz OLED 直屏 天玑 7300e Ultra 处理器 9350mAh 电池 +45W 快充 IT之家注意到，REDMI Note 18 "
+    },
+    {
+     "title": "科大讯飞推出 AI 鼠标 AM60：磁吸录音 + 数字激光演示器，到手 657 元",
+     "url": "https://www.ithome.com/1/044/606.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 19 日消息，科大讯飞推出录音鼠标 AM60，定价为 697 元，现已开始预售， 预售到手价 657 元 。 这款鼠标厚 12.5mm，重约 59g，采用环形镂空设计；该产品定位“一机三用”，将 AI 鼠标、数字激光演示器与 AI 录音笔整合为一体，面向移动办公、会议记录与汇报演示场景。 这款产品支"
+    },
+    {
+     "title": "《双人成行 2》确认支持中文配音，2028 年登陆多平台",
+     "url": "https://www.ithome.com/1/044/605.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 19 日消息，游戏开发商 Hazelight Studios 于 12 月 18 日公布了新作《双人成行 2》的语言支持详情，确认本作支持中文配音。 官方表格共列出 18 种语言。全配音 + 字幕共 10 种：英语、法语、意大利语、德语、西班牙语（西班牙）、西班牙语（拉丁美洲）、巴西葡萄牙语、日语、"
+    },
+    {
      "title": "泰坦军团 34 英寸 21:9 1440P 150Hz 显示器 C34A1Q Plus 开售，到手 999 元",
      "url": "https://www.ithome.com/1/044/604.htm",
      "heat": "",
@@ -811,24 +829,6 @@
      "url": "https://www.ithome.com/1/044/599.htm",
      "heat": "",
      "summary": "IT之家 12 月 19 日消息，据博主 @体验more 今日曝光荣耀平板 X10 Note 规格，新品预计 12 月 25 日开售。 7.5 英寸 1080p 120Hz LCD 屏，16:9 比例 骁龙 4 Gen4， 45W 快充 +9000mAh 电池 前 5MP，后 50MP，177*101*7.9mm，27"
-    },
-    {
-     "title": "全新 ET5T 亮相蔚来 NIO Day 2026：升格中大型旅行轿车，采用 900V 架构、三激光雷达智驾",
-     "url": "https://www.ithome.com/1/044/598.htm",
-     "heat": "",
-     "summary": "IT之家 12 月 19 日现场消息，全新 ET5T 今日在武汉举办的 NIO Day 2026 上正式亮相。相比现款车型，新车从车身尺寸到平台架构均发生了级别上的变化，定位由中型旅行车跃升为中大型旅行车。 全新 ET5T 将提供长续航豪华版、高性能签名版、等高线特别版三个版型，今晚 21:00 开启预订。 尺寸是此次"
-    },
-    {
-     "title": "复旦大学把电池做成“面条”：吃下去就能给体内医疗设备供电，成果登 Science",
-     "url": "https://www.ithome.com/1/044/596.htm",
-     "heat": "",
-     "summary": "IT之家 12 月 19 日消息，复旦大学彭慧胜院士、孙雪梅教授团队提出了一种“以吃供电”（eat-to-power）的全新体内供电策略，开发出一种柔性、可吞服、可降解的锌–金“电池面条”（B-noodle）。相关成果于 12 月 17 日发表在 Science 上。 这种电池直径仅为 1 mm，长度为 5 cm，每天"
-    },
-    {
-     "title": "北京人形发布最新款轮式人形机器人天轶 3.0，平均无故障工作时间达千小时级",
-     "url": "https://www.ithome.com/1/044/595.htm",
-     "heat": "",
-     "summary": "IT之家 12 月 19 日消息，12 月 19 日，以 “ 万物生 ” 为主题的北京人形全球生态伙伴大会暨品牌焕新发布在北京北人亦创国际会展中心开幕，最新款轮式人形机器人天轶 3.0 发布。 产品定位上，天轶 3.0 面向工业制造、物流仓储、电力运检、科研实验等真实产业场景，主打高可靠性、强操作能力、低部署门槛与规模"
     }
    ]
   },
@@ -956,19 +956,19 @@
     {
      "title": "路易吉因枪杀美医保巨头 CEO 被判 35 年监禁，如何解读这一判决？",
      "url": "https://www.zhihu.com/question/2117518434930128048",
-     "heat": "1093 万热度",
+     "heat": "1077 万热度",
      "summary": "当地时间 12 月 18 日获悉，因杀害美医保巨头美国联合健康保险首席执行官布赖恩·汤普森，现年 28 岁的路易吉·曼吉奥内被美国联邦法院判处 35 年零 5 个月监禁。这一刑期超过联邦量刑指南规定的范围，但低于检方要求的终身监禁。 曼吉奥内于今年 8 月就联邦层面的跟踪致人死亡"
     },
     {
      "title": "博主称向甘肃灾区捐款 100 万元，实际仅捐 0.1 元，已被行政拘留，他还将承担哪些法律责任？",
      "url": "https://www.zhihu.com/question/2117004512871446450",
-     "heat": "575 万热度",
+     "heat": "574 万热度",
      "summary": "西安警方通报「网民发布向甘肃灾区捐款 100 万元截图，实际仅捐 0.1 元」：宋某某已被依法予以行政拘留"
     },
     {
      "title": "复联 5 口碑塌了，上映首日遭百万退票，预测总票房将砍半，你认为这是什么造成的？",
      "url": "https://www.zhihu.com/question/2117224982627591986",
-     "heat": "476 万热度",
+     "heat": "472 万热度",
      "summary": "12 月 17 日，《复仇者联盟 5》豆瓣评分降至 5.9 分。 此前被标注为「豆瓣 2026 最值得期待外语电影」第一名的《复仇者联盟 5》，上映当晚开分 6.3 分，已经创下复联系列院线片新低。 与此同时，其票房预期更是迎来了「跳楼价」。不到 2 天时间，总预测票房从 25 "
     },
     {
@@ -986,31 +986,31 @@
     {
      "title": "为什么有些人存款已经有 50 万了，买一杯 20 元的奶茶还是要犹豫半天？",
      "url": "https://www.zhihu.com/question/2113663642373837377",
-     "heat": "220 万热度",
+     "heat": "221 万热度",
      "summary": ""
     },
     {
      "title": "怎么看 DeepSeek 回应用 Claude Code 跑分，称绝不会像某些模型一样只适配自家产品？",
      "url": "https://www.zhihu.com/question/2117543860473684943",
-     "heat": "176 万热度",
+     "heat": "178 万热度",
      "summary": "12 月 18 日，DeepSeek 产品团队成员 Tianyi Cui 回应了一个有意思的问题，明明 DeepSeek 已经推出了自己的 DeepSeek Harness（DSH），为什么最新发布的 V4.1 Flash 1214 却使用竞争对手 Anthropic 的 Cla"
     },
     {
      "title": "「004 型航母」会成为全球史上最大战舰吗？",
      "url": "https://www.zhihu.com/question/2007777533496677142",
-     "heat": "149 万热度",
+     "heat": "157 万热度",
      "summary": "大陆所有武器技术超越美国，就这一两年的事？ 台军前舰长黄征辉曾断言，大陆第四艘航母「004 型航母」将成为全球史上最大战舰，超过美军福特号航母的 10 万吨，且大概率将采用核动力系统。 美军可能只剩 2 款武器有优势，分别是核动力潜艇与战略轰炸机，但如果解放军新型 096 型核潜"
     },
     {
      "title": "给古代军队每人每天一瓶 550 毫升的矿泉水、一罐红牛、一桶泡面，三选一哪项能对军队的加成更大？",
      "url": "https://www.zhihu.com/question/2095250067158463978",
-     "heat": "128 万热度",
+     "heat": "132 万热度",
      "summary": "为传送性质，在原有基础上增加，不需要随身携带，全军选项统一 矿泉水瓶，红牛罐，泡面桶可以作为副产品可保留重复使用 泡面就是最常规的红烧牛肉面级的泡面"
     },
     {
      "title": "小学生把「我重生了」写进作文，怎样看待这一现象？短剧对未成年人的生活可能有怎样的影响？",
      "url": "https://www.zhihu.com/question/2116960411773882659",
-     "heat": "118 万热度",
+     "heat": "119 万热度",
      "summary": "「我重生了，重生在了我十八岁那年…」这不是网络小说的开头，而是眼下一些小学生作文的第一句。 当短剧以 8.51 亿用户、日均观看超 2 小时的规模席卷成人世界，它正沿着更隐蔽的路径渗入未成年人：有 10 岁学生趁监管空档通宵追更到凌晨五点，有 4 岁女童在 AI 短剧里被露骨台词"
     },
     {
@@ -1126,64 +1126,64 @@
    "prefix": "SM",
    "items": [
     {
-     "title": "DLC带我们回了趟浣熊市：《生化9》\"流程短\"的账，卡普空打算这么平",
-     "url": "https://post.smzdm.com/p/apqwer87/",
-     "heat": "",
-     "summary": "游戏 · DLC带我们回了趟浣熊市：《生化9》\"流程短\"的账，卡普空打算这么平《生化危机：安魂曲》的剧情DLC预告里，直升机舱门拉开，克里斯·雷德菲尔德露面的一瞬间，评论区比浣熊街的丧尸还挤。北京时间12月11..."
-    },
-    {
-     "title": "海绵发臭，84泡白醋煮都压不住？试的人说：最狠的也才撑5天",
-     "url": "https://post.smzdm.com/p/aomg6qkr/",
-     "heat": "",
-     "summary": "日用百货 · 那海绵昨晚明明挤了洗洁精冲透，今天早上拿起来，又一股酸馊味。冬天还格外明显：水温一低，油在海绵上凝住冲不净，屋里干得又慢。先说结论：这个味不是洗掉的，是晾干晾没的。烫煮泡这些恢复办法，有人一种种试下来..."
-    },
-    {
-     "title": "华为最平整阔折叠！Pura X Max 2或搭载Mate X8同款技术",
-     "url": "https://post.smzdm.com/p/ak8or364/",
-     "heat": "",
-     "summary": "电脑数码 · 快科技12月19日消息，博主定焦数码透露，华为下一代阔折叠旗舰Pura X Max 2的内屏折痕并不明显，屏幕平整度表现出色。该博主推测，华为Pura X Max 2可能采用了Mate X8同款折痕优..."
-    },
-    {
-     "title": "蔚来武汉家宴露露过期约一年，体验官道歉承诺就医，饮料来源仍无说法",
-     "url": "https://post.smzdm.com/p/arzl7r8q/",
-     "heat": "",
-     "summary": "文化娱乐 · 事件本身已被多方爆料交叉证实。2026年NIODay武汉站期间，车主家宴的餐桌上出现过期的露露核桃露。蔚来官方公告显示，本届NIODay于12月19日在武汉光谷国际网球中心举行；按多位博主的说法，家宴..."
-    },
-    {
-     "title": "智能之上：知乎2026电Club新知技术大会聚焦AI与未来出行",
-     "url": "https://post.smzdm.com/p/al34z958/",
-     "heat": "",
-     "summary": "汽车消费 · 12月19日，知乎2026电Club新知技术大会在深圳开幕。作为一年一度的新能源汽车行业技术盛会，本届大会以“智能之上”为主题，汇聚众多行业权威专家、一线从业者、汽车与AI领域答主，聚焦AI与智能出行..."
-    },
-    {
-     "title": "鱼生的肝吸虫白酒芥末杀不死，广东平均感染率16.42%",
-     "url": "https://post.smzdm.com/p/axk68dww/",
-     "heat": "",
-     "summary": "食品生鲜 · 一盘鱼生真正的风险，是藏在淡水鱼肉里、肉眼看不见的肝吸虫囊蚴。高度白酒、芥末、陈醋都杀不死它。第二次全国重要寄生虫病现状调查（2001～2004年）显示，全国华支睾吸虫平均感染率2.4%，爱吃生腌的广..."
-    },
-    {
      "title": "迄今最强国产旅行车！全新蔚来ET5T正式发布：电池租用17.08万起",
      "url": "https://post.smzdm.com/p/al34z9ep/",
      "heat": "",
      "summary": "汽车消费 · 快科技12月19日消息，蔚来NIO Day 2026今晚在武汉举行，蔚来创始人、董事长、CEO李斌登台介绍全新一代ET5T，并宣布新车正式开启预订。全新ET5T从中型升级为中大型旅行轿车，推出长续航豪..."
     },
     {
-     "title": "全新ET5T空悬与后驱获多家媒体坐实，价格今晚21点公布",
-     "url": "https://post.smzdm.com/p/ak8or348/",
+     "title": "小米刚发布这 1799 元新机，看完想吐槽...",
+     "url": "https://post.smzdm.com/p/aqrkdmkp/",
      "heat": "",
-     "summary": "汽车消费 · 12月18日媒体实拍解禁、12月19日蔚来日发布，全新ET5T这四个升级点的确认程度并不一样。空气悬架、后驱单电机版拿到了多家媒体现场实测印证，7种车色5种内饰是发布会官方口径，NWM3.0高速高架三..."
+     "summary": "电脑数码 · 就在今天，小米推出了一款新平板—— REDMI Pad 3。外观相较前代变化不大。首先正面依旧是一块 11 英寸的 2.5K LCD 屏，支持 90Hz 刷新率，峰值亮度 600 尼特，屏幕黑边有点宽..."
     },
     {
-     "title": "理光GR4数码相机GRIV标准版APS-C画幅街拍相机",
-     "url": "https://post.smzdm.com/p/avgvkxmp/",
+     "title": "国行 Apple 智能上线：系统该更就更，但这三种人我劝你先别开 AI",
+     "url": "https://post.smzdm.com/p/a5r06pvx/",
      "heat": "",
-     "summary": "电脑数码 · 先看它有多小。机身大约109×61×33毫米，黑色磨砂外壳，往外套口袋里一塞就出门，重量也没到让人嫌累的程度。它做的事很简单：让相机一直在身上，而不是留在家里。镜头是18.3mm定焦，等效二十八毫米，..."
+     "summary": "电脑数码 · 国行 Apple 智能上线：系统该更就更，但这三种人我劝你先别开 AI适用：iOS 27.3 / iPadOS 27.3 / macOS 27.3 正式版用户 · 国行 Apple 智能首批功能 · ..."
+    },
+    {
+     "title": "蔚来家宴端出过期一年的露露，用户企业也得先过保质期这一关",
+     "url": "https://post.smzdm.com/p/a03vmxmz/",
+     "heat": "",
+     "summary": "汽车消费 · 12月18日晚上，NIO Day 2026的前夜，蔚来在武汉办全球车友家宴。李斌、秦力洪都到了场。随后，车主群里一张罐底喷码的照片传了出来，桌上那罐露露核桃露生产日期是2024年12月3日，保质期12..."
+    },
+    {
+     "title": "iOS 27.3 先别急着更：Apple 智能国行是来了，可你要的新 Siri 在\"不可用\"清单里",
+     "url": "https://post.smzdm.com/p/awwmld5m/",
+     "heat": "",
+     "summary": "电脑数码 · iOS 27.3 先别急着更：Apple 智能国行是来了，可你要的新 Siri 在\"不可用\"清单里适用：国行 iPhone / iPad / Mac · iOS 27.3 正式版 · 截至 2026-..."
+    },
+    {
+     "title": "格雷嘉34.98万不是官降：指导价没动，10月玛莎拉蒂在华仅卖17辆",
+     "url": "https://post.smzdm.com/p/a4q60427/",
+     "heat": "",
+     "summary": "汽车消费 · 34.98万是门店报价，不是官方降价。玛莎拉蒂没有发过下调格雷嘉（Grecale）官方指导价公告——指导价仍是65.08万至103.88万，这个区间是财联社2025年7月援引官方信息给出的，界面新闻去..."
+    },
+    {
+     "title": "花漾甜心100ml卖709，送礼能下手吗",
+     "url": "https://post.smzdm.com/p/ae6o8qez/",
+     "heat": "",
+     "summary": "个护化妆 · 圣诞没几天了，送女朋友香水这事，卡在七八百预算上的人应该不少。花漾甜心，迪奥小姐那瓶粉盖子、瓶口系蝴蝶结的，大概率在你购物车里躺过。我今天把站内价翻了一遍：100ml 有个帖，12 月 16 号苏宁国..."
+    },
+    {
+     "title": "欧加系2027小屏爆料只到产品线，没机型名，官方均未确认",
+     "url": "https://post.smzdm.com/p/awwmldek/",
+     "heat": "",
+     "summary": "电脑数码 · 6.32英寸小屏、6.35英寸阔屏这些关于欧加系2027年新机的说法，全部出自数码博主数码闲聊站12月19日上午的一条微博，后续所有转帖，包括本次话题引源的那条，都是对同一句话的搬运。爆料只给到测试屏..."
     },
     {
      "title": "湿冷暴击！衣食住行4件事，科学防寒护住一身\"阳气\"",
      "url": "https://post.smzdm.com/p/am9oloxk/",
      "heat": "",
      "summary": "这几天出门，是不是有种冷往骨头缝里钻的感觉？气温明明没到 0℃，却比北方零下十度还难熬。这不是你矫情，是湿冷在\"施魔法\"。中国气象局解释过：水的导热系数是 0.5815 W/(m·K)，静止干燥空气只..."
+    },
+    {
+     "title": "内存涨得日本厂商把\"用过的内存\"装进新机：三款最低约合7461元",
+     "url": "https://post.smzdm.com/p/apqwerl7/",
+     "heat": "",
+     "summary": "电脑数码 · 一家日本游戏整机厂，把\"用过的内存\"装进新机明着卖了。12月19日IT之家报道，因内存价格太高，日本游戏PC品牌LEVEL∞推出与电竞俱乐部ZETA DIVISION的联名主机，搭载\"认证再生内存\"。..."
     }
    ]
   }

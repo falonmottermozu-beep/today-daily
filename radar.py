@@ -342,6 +342,66 @@ def audit_candidates(candidates: list, index: dict) -> list:
     return audited
 
 
+def top_up_candidates(candidates: list, index: dict, digest: str, date: str,
+                      min_per_kind: int = 3) -> list:
+    """补足每类的最低候选数。
+
+    模型有时不会严格按“每种形式各 4 个”输出（例如某类只给 2 个）。在主编
+    去重、shown 过滤之前先补到每类至少 min_per_kind 个，后面的同形式补位
+    才有货可用，不会因为池子本身短缺而少一类。
+    """
+    out = list(candidates)
+    for round_no in range(2):
+        counts = {k: sum(1 for c in out if _norm_kind(c.get("kind")) == k) for k in _KINDS}
+        missing = {k: min_per_kind - n for k, n in counts.items() if n < min_per_kind}
+        if not missing:
+            return out
+        have_names = "、".join(str(c.get("name", "")) for c in out)
+        need_text = "、".join(f"{k} 还缺 {n} 个" for k, n in missing.items())
+        ask = (
+            f"日期：{date}\n\n今天的信号：\n{digest}\n\n"
+            f"已经有这些候选名字（不要重复，也不要换皮重复它们的方向）：{have_names}\n\n"
+            f"现在只补缺：{need_text}。请只输出这些补位候选（总共 {sum(missing.values())} 个），"
+            "kind 必须是上面列出的形式，signals 只能用今天的信号编号（宁缺毋滥，可留空）。\n"
+            "格式同系统提示：{\"candidates\":[...]}；每个候选的 name/kind/what/why_now/signals/"
+            "who/money/effort/mvp/competition/validate 字段都要写全。只输出 JSON。"
+        )
+        messages = [{"role": "system", "content": SYS_PICK}, {"role": "user", "content": ask}]
+        try:
+            out_obj = _parse_json(call_llm(messages, temperature=0.6, max_tokens=5000))
+            raw = out_obj.get("candidates") or []
+        except Exception as e:  # noqa: BLE001
+            print(f"  [topup] 第 {round_no + 1} 次补位 JSON 没成：{e}", flush=True)
+            continue
+        fresh = _clean_candidates(raw, index)
+        existing = {_norm_name(c.get("name", "")) for c in out}
+        accepted = []
+        for c in fresh:
+            k = _norm_kind(c.get("kind"))
+            nm = _norm_name(c.get("name", ""))
+            if k not in missing or nm in existing:
+                continue
+            accepted.append(c)
+            existing.add(nm)
+            missing[k] -= 1
+            if missing[k] <= 0:
+                missing.pop(k, None)
+            if not missing:
+                break
+        if not accepted:
+            print(f"  [topup] 第 {round_no + 1} 次没补到需要的分类", flush=True)
+            continue
+        audited = audit_candidates(accepted, index)
+        out.extend(audited)
+        print(f"  [topup] 第 {round_no + 1} 次补了 {len(audited)} 个：" +
+              " / ".join(f"{_norm_kind(c.get('kind'))}·{c.get('name', '')}" for c in audited), flush=True)
+    counts = {k: sum(1 for c in out if _norm_kind(c.get("kind")) == k) for k in _KINDS}
+    short = [f"{k} {n}" for k, n in counts.items() if n < min_per_kind]
+    if short:
+        print(f"  [topup] 补位后仍不足：{' / '.join(short)}", flush=True)
+    return out
+
+
 # ------------------------------------------------------------------ 提示词
 SYS_PICK = """你每天帮一个普通人找“今天就能动手干的小机会、能火的方向、能赚钱的小生意”。他手里只有自己，可能再加一两个帮手，没有大团队。热点可能指向一个小工具、一篇内容、一条视频、一项服务、一门小生意、一份资料包，或者一种新玩法。不要只盯着 AI 和软件工具。
 
@@ -740,12 +800,13 @@ def generate(date: str, digest_only: bool = False):
           " / ".join(str(c.get("name", "")) for c in candidates), flush=True)
     print(f"[{date}] 让模型核对每个候选的信号是否对得上……", flush=True)
     candidates = audit_candidates(candidates, index)
+    candidates = top_up_candidates(candidates, index, digest, date)
     counts = {k: sum(1 for c in candidates if _norm_kind(c.get("kind")) == k) for k in _KINDS}
     print(f"[{date}] 按形式分布：" +
           " / ".join(f"{k} {n}" for k, n in counts.items()), flush=True)
-    missing = [k for k, n in counts.items() if n == 0]
+    missing = [k for k, n in counts.items() if n < 3]
     if missing:
-        print(f"[{date}] 注意：这次初选缺了这些形式：{'、'.join(missing)}", flush=True)
+        print(f"[{date}] 注意：这些形式候选不足 3 个：{'、'.join(missing)}", flush=True)
     if shown["names"] or shown["codes"]:
         seen_names = {_norm_name(n) for n in shown["names"]}
         used_codes = set(shown["codes"])

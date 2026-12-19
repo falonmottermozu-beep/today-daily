@@ -690,9 +690,19 @@ def generate(date: str, digest_only: bool = False):
     feedback_note = _feedback_hint()
     if feedback_note:
         user1 += "\n\n" + feedback_note
+    # 24 个候选现在还要写 competition/validate，输出更长：5000 会被截断成非法 JSON。
     t1 = call_llm([{"role": "system", "content": SYS_PICK}, {"role": "user", "content": user1}],
-                  temperature=0.7, max_tokens=5000)
-    cand = _parse_json(t1)
+                  temperature=0.7, max_tokens=8000)
+    try:
+        cand = _parse_json(t1)
+    except Exception as e:  # noqa: BLE001
+        # 被截断或偶发坏 JSON：再给一次机会，并让它只输出 JSON。
+        print(f"[{date}] 初选 JSON 解析失败（{e}），再试一次……", flush=True)
+        t1 = call_llm([
+            {"role": "system", "content": SYS_PICK},
+            {"role": "user", "content": user1 + "\n\n只输出合法 JSON 对象；不要省略字段，不要输出解释文字。"},
+        ], temperature=0.5, max_tokens=8000)
+        cand = _parse_json(t1)
     candidates = cand.get("candidates") or []
     if not isinstance(candidates, list) or len(candidates) < 12:
         raise RuntimeError("候选数量不对：" + t1[:300])

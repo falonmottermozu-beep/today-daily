@@ -149,7 +149,7 @@ COPY_SCRIPT = """<script>
   if (!btn || !src) return;
   function done(ok) {
     var old = btn.textContent;
-    btn.textContent = ok ? '已复制 ✓ 去粘贴给反重力' : '没复制上，手动选中试试';
+    btn.textContent = ok ? '已复制 ✓ 去粘贴给AI' : '没复制上，手动选中试试';
     btn.classList.toggle('is-copied', !!ok);
     window.setTimeout(function () { btn.textContent = old; btn.classList.remove('is-copied'); }, 2400);
   }
@@ -249,9 +249,9 @@ def render_idea(issue: dict, no: int, item: dict, is_main: bool) -> str:
         + "\n"
         '<section class="idea-copy" aria-labelledby="ideaCopyTitle">'
         '<p class="idea-eyebrow">PRONTO · 直接复制</p>'
-        '<h2 id="ideaCopyTitle">可以这样跟反重力说</h2>'
+        '<h2 id="ideaCopyTitle">可以这样跟AI说</h2>'
         f'<blockquote class="idea-brief" id="ideaBrief">{esc(brief)}</blockquote>'
-        '<button class="idea-copy-btn" id="copyIdea" type="button">复制这段话，粘给反重力</button>'
+        '<button class="idea-copy-btn" id="copyIdea" type="button">复制这段话，粘给AI</button>'
         "</section>\n"
         '<p class="idea-back"><a href="../index.html?date=' + esc(date) + f'">← 回到 {esc(date)} 这一份，看全部 {total} 个点子</a>'
         f' · <a href="{esc(BILI_URL)}" target="_blank" rel="noopener">在 B 站关注「今天干啥」↗</a></p>\n'

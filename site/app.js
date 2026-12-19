@@ -339,13 +339,13 @@
           "<summary>看怎么做 · 来源</summary>" +
           '<div class="pick-more-body">' +
             '<p class="pick-label">先做成啥样</p><p class="pick-mvp">' + esc(pick.mvp) + "</p>" +
-            '<p class="pick-label">可以这样跟反重力说</p><p class="pick-brief">' + esc(pick.brief) + "</p>" +
+            '<p class="pick-label">可以这样跟AI说</p><p class="pick-brief">' + esc(pick.brief) + "</p>" +
             buildPickEvidence(pick) +
           "</div>" +
         "</details>" +
         '<button class="pick-copy" type="button" data-copy-pick="' + index + '">' +
           '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
-          '<span class="pick-copy-label">复制这段，粘给反重力</span>' +
+          '<span class="pick-copy-label">复制这段，粘给AI</span>' +
         "</button>" +
       "</article>"
     );
@@ -371,7 +371,7 @@
           '<h2 id="moreTitle">按形式挑 · 还有 ' + picks.length + " 个点子</h2>" +
           '<span class="chapter-en">MORE IDEAS</span>' +
         "</div>" +
-        '<p class="picks-lead">不想做上面那个？点一个形式，看看这一类今天还能干啥。每张卡里都有具体做法、来源，和一段能直接粘给反重力的话。</p>' +
+        '<p class="picks-lead">不想做上面那个？点一个形式，看看这一类今天还能干啥。每张卡里都有具体做法、来源，和一段能直接粘给AI的话。</p>' +
         buildCatTabs(issue) +
         '<p class="cat-summary" id="catSummary"></p>' +
         '<div class="picks-grid" id="pickGrid"></div>' +
@@ -628,13 +628,13 @@
         '<section class="copy-panel" id="copyPanel" aria-labelledby="copyTitle">' +
           '<div class="copy-head">' +
             '<span class="chapter-num">06</span>' +
-            '<h2 id="copyTitle">这一段，直接粘给反重力</h2>' +
+            '<h2 id="copyTitle">这一段，直接粘给AI</h2>' +
           "</div>" +
-          '<p class="copy-lead">下面是一整段现成的话。点一下复制，打开反重力的对话框，粘贴、发送就行。</p>' +
+          '<p class="copy-lead">下面是一整段现成的话。点一下复制，打开 AI 的对话框，粘贴、发送就行。</p>' +
           '<blockquote class="brief-quote" id="briefText">' + esc(main.brief) + "</blockquote>" +
           '<button class="copy-btn" id="copyBrief" type="button" aria-describedby="copyTip">' +
             '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
-            '<span class="copy-btn-label">复制这段话，粘给反重力</span>' +
+            '<span class="copy-btn-label">复制这段话，粘给AI</span>' +
           "</button>" +
           '<p class="copy-tip" id="copyTip">也可以手动选中文案复制。公司做完，你只管验收、发布。</p>' +
         "</section>" +
@@ -722,12 +722,12 @@
   }
 
   function feedbackCopy(btn, label, defaultLabel, ok, item) {
-    if (ok) showToast("已复制。打开反重力，粘贴发送就行。");
+    if (ok) showToast("已复制。打开你常用的 AI 对话框，粘贴发送就行。");
     else showToast("没复制上。上面的字可以手动选中复制。");
     if (!btn || !label || !ok) return;
     trackEvent("copy", { item: item || "" });
     btn.classList.add("is-copied");
-    label.textContent = "已复制 ✓ 去粘贴给反重力";
+    label.textContent = "已复制 ✓ 去粘贴给AI";
     if (copyTimers) {
       var old = copyTimers.get(btn);
       if (old) window.clearTimeout(old);
@@ -756,7 +756,7 @@
     var text = currentIssue && currentIssue.main ? String(currentIssue.main.brief || "") : "";
     var btn = $("copyBrief");
     var label = btn ? btn.querySelector(".copy-btn-label") : null;
-    copyTextWithFeedback(text, btn, label, "复制这段话，粘给反重力", currentIssue && currentIssue.main ? currentIssue.main.name : "");
+    copyTextWithFeedback(text, btn, label, "复制这段话，粘给AI", currentIssue && currentIssue.main ? currentIssue.main.name : "");
   }
 
   function setRefreshBusy(busy) {
@@ -910,7 +910,7 @@
           var list = currentIssue && Array.isArray(currentIssue.picks) ? currentIssue.picks : [];
           var pick = list[idx];
           if (!pick) return;
-          copyTextWithFeedback(String(pick.brief || ""), pickBtn, pickBtn.querySelector(".pick-copy-label"), "复制这段，粘给反重力", pick.name || "");
+          copyTextWithFeedback(String(pick.brief || ""), pickBtn, pickBtn.querySelector(".pick-copy-label"), "复制这段，粘给AI", pick.name || "");
         }
       });
     }

@@ -36,7 +36,7 @@ CLOUD_FEEDBACK = os.environ.get("TODAY_CLOUD_FEEDBACK", "1") != "0"
 API_URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 
-# 这些词不该出现在“复制给反重力”的口语 brief 里
+# 这些词不该出现在“复制给AI”的口语 brief 里
 _BANNED_IN_BRIEF = ("DSH", "GPT", "总控", "分工", "审查", "验收", "预算", "交付物")
 
 _MAIN_FIELDS = (
@@ -450,7 +450,7 @@ SYS_AUDIT = """你是严格的“证据核对员”。下面每个候选都带�
 {"checks":[{"name":"候选名（照抄）","keep":["PH1"],"why_now":"只基于保留下来的信号，用1-2句大白话说明为什么是现在"},{"name":"另一个候选","keep":[],"why_now":""}]}
 每条候选都要出现，顺序一致；keep 可以是空数组。只输出 JSON。"""
 
-SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥》。读者不是程序员，不懂 AI 术语。你写的每个字都要让他一眼看懂：今天做这个，为什么现在能火，钱从哪来，做成什么样，要花多少、多久；最后给他一段能原样粘给“反重力”（他的 AI 助手）的话。
+SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥》。读者不是程序员，不懂 AI 术语。你写的每个字都要让他一眼看懂：今天做这个，为什么现在能火，钱从哪来，做成什么样，要花多少、多久；最后给他一段能原样粘给 AI 助手的话。
 
 从今天的候选里定 1 个主推。主推必须从 signals 非空的候选里选（没有信号的候选只能当灵感，不能当主推）。主推选：今天信号最硬、最容易做出能发布的东西、最可能有人要、最可能赚到钱或火起来的那个。其余候选会按形式整理成其它灵感，你不用改写它们；仍照格式写 2 个备选即可。
 
@@ -475,7 +475,7 @@ SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥�
    "first_step":"如果现在就开始，第一步先干啥：1 句大白话",
    "competitors":"别人在做没：从候选/信号里看到的同类就点名；没看到就老实写‘还没看到直接对手，要再查’，别编",
    "validate":"最快怎么验证：1 天内能做的一步，比如先发一条内容看有没有人问、先挂个链接/收个定金、先给 3 个目标用户看",
-   "brief":"一段要原样粘给反重力的话"
+   "brief":"一段要原样粘给AI的话"
  },
  "backups":[
    {"name":"备选名","line":"一句大白话：做什么 + 为什么值得看（不超过 50 字）"},
@@ -488,11 +488,11 @@ SYS_WRITE = """你把今天的候选写成一份给老板看的《今天干啥�
 - 只使用候选和信号里有的信息。不知道的数字（用户数、收入、市场规模、竞品名字）不要编；可以说“看起来/可能/没查到具体数字”。why_now 只复述候选 why_now 和 signals 里明确写出的事实，不要从别处补料、不要写候选没提的来源。
 - competitors 和 validate 要单独写，不能只重复前面的话：查不到对手就直说“还没看到直接对手，要再查”；第一步验证要具体到今天/明天就能做的一件小事。
 - 说人话：少用术语，不用“赋能、闭环、抓手、护城河、颠覆”这种空词。句子短，直接。
-- 不要提团队分工：不要写“让 DSH 做/GPT 审查/谁来干”之类的话（brief 里更不能写）。老板已经和反重力谈好了。
+- 不要提团队分工：不要写“让 DSH 做/GPT 审查/谁来干”之类的话（brief 里更不能写）。老板已经和AI谈好了。
 
 brief 的写法（最重要）：
 - 像老板平时发微信：口语、短句、直接。一段，2-4 句，80-130 字。
-- 开头直接叫名字：“反重力，帮我做一个……”。
+- 开头直接叫名字：“AI，帮我做一个……”。
 - 说清楚：做什么东西、大概什么样、先做哪块；可以带半句背景（为什么现在）；结尾像“做好给我看，我来发布。”
 - 不要出现这些词：DSH、GPT、总控、分工、审查、验收、预算、交付物。
 - 不要列清单、不用标题/编号/字段名/括号占位。
@@ -502,10 +502,10 @@ brief 的写法（最重要）：
 
 
 SYS_PICKS = """你要给《今天干啥》的“今天还有这些也能干”写口语邀请。
-下面每个候选都已经过了证据核对。主推已经另选，不要重复主推。你要给每个候选写一小段可以直接粘给反重力的话（brief）。
+下面每个候选都已经过了证据核对。主推已经另选，不要重复主推。你要给每个候选写一小段可以直接粘给AI的话（brief）。
 
 写法：
-- 开头直接叫名字：反重力，帮我做…… / 帮我写…… / 帮我开个…… / 帮我整理……，跟着这个点子的形式来，不要都写“做一个工具”。
+- 开头直接叫名字：AI，帮我做…… / 帮我写…… / 帮我开个…… / 帮我整理……，跟着这个点子的形式来，不要都写“做一个工具”。
 - 像老板发微信：口语、短句、一段，2-4 句；说清做什么、先做哪块或做成什么样，可以带半句为什么是现在；结尾像“做好给我看，我来发布。”
 - 60-120 字左右，不列清单，不用标题/编号/字段名/括号占位。
 - 不要出现这些词：DSH、GPT、总控、分工、审查、验收、预算、交付物。
@@ -577,8 +577,8 @@ def _finalize(final: dict, candidates: list) -> dict:
     m = final["main"]
     for f in _MAIN_FIELDS:
         m[f] = str(m[f]).strip()
-    if "反重力" not in m["brief"]:
-        m["brief"] = "反重力，" + m["brief"].strip()
+    if not m["brief"].lstrip().startswith("AI"):
+        m["brief"] = "AI，" + m["brief"].lstrip()
     cand = _match_candidate(candidates, m.get("name", ""))
     # 以候选的真实信号为准（模型有时会改写）
     m["signals"] = list(cand.get("signals") or [])[:3]
@@ -603,9 +603,9 @@ def _valid_pick_brief(brief: str) -> bool:
 def _fallback_pick_brief(cand: dict) -> str:
     name = str(cand.get("name") or "").strip()
     what = str(cand.get("what") or "").strip().rstrip("。")
-    s = f"反重力，帮我做「{name}」。{what}。先做个最小版本，做好给我看，我来发布。"
+    s = f"AI，帮我做「{name}」。{what}。先做个最小版本，做好给我看，我来发布。"
     if not _valid_pick_brief(s):
-        s = f"反重力，帮我做一个「{name}」。先做个最小版本，做好给我看，我来发布。"
+        s = f"AI，帮我做一个「{name}」。先做个最小版本，做好给我看，我来发布。"
     return s
 
 
@@ -681,7 +681,7 @@ def curate_candidates(candidates: list) -> list:
 
 
 def write_picks(candidates: list, main_name: str, date: str) -> list:
-    """给主推之外的所有候选各写一段可直接粘给反重力的 brief。"""
+    """给主推之外的所有候选各写一段可直接粘给AI的 brief。"""
     main_norm = _norm_name(main_name)
     others = [c for c in candidates if _norm_name(c.get("name", "")) != main_norm][:30]
     if not others:
@@ -702,8 +702,8 @@ def write_picks(candidates: list, main_name: str, date: str) -> list:
                 if not c:
                     continue
                 br = str(item.get("brief") or "").strip()
-                if "反重力" not in br:
-                    br = "反重力，" + br
+                if not br.startswith("AI"):
+                    br = "AI，" + br
                 if _valid_pick_brief(br):
                     got[_norm_name(c.get("name", ""))] = br
             if len(got) == len(others):
@@ -1031,7 +1031,7 @@ def render(date: str, final: dict, payload: dict, total: int) -> str:
         f"- **要什么**：{str(m.get('tools', '')).strip()}",
         f"- **最大的坑**：{str(m.get('risk', '')).strip()}",
         f"- **第一步**：{str(m.get('first_step', '')).strip()}", "",
-        "## 复制这一段，粘给反重力", "",
+        "## 复制这一段，粘给AI", "",
         "```text", str(m.get("brief", "")).strip(), "```", "",
     ]
     picks = final.get("picks") or []

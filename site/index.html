@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="今天干啥：每天两分钟，看今天能干的点子。按视频、小工具、服务、小生意、资料包、玩法分好类，说人话，带来源，还有一段能直接复制给反重力的话。不满意可以换一批。">
+<title>今天干啥</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#issueRoot">跳到今天的内容</a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="./index.html" aria-label="今天干啥 首页">
+      <img class="brand-mark" src="favicon.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <span class="brand-name">今天干啥</span>
+        <span class="brand-sub">每天两分钟 · 找点能干的</span>
+      </span>
+    </a>
+    <div class="masthead-side">
+      <span class="head-date" id="headDate"></span>
+      <button class="archive-open" id="archiveOpen" type="button" aria-haspopup="dialog">
+        往期 <span class="archive-count" id="archiveCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div id="issueRoot" class="issue-root"></div>
+  <noscript><div class="empty-state">这页要开 JavaScript 才能看。请把 JavaScript 打开，或者换个浏览器再试。</div></noscript>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot-in">
+    <div class="site-foot-brand"><img src="favicon.svg" width="24" height="24" alt=""><strong>今天干啥</strong></div>
+    <p class="site-foot-note">每天一份 · 说人话 · 带来源</p>
+  </div>
+</footer>
+
+<dialog class="archive" id="archiveDialog" aria-labelledby="archiveTitle">
+  <div class="archive-head">
+    <div>
+      <div class="archive-kicker">ARCHIVE · 往期</div>
+      <h2 class="archive-title" id="archiveTitle">前面都干过啥</h2>
+    </div>
+    <button class="dialog-x" type="button" data-close aria-label="关闭往期">×</button>
+  </div>
+  <div class="archive-list" id="archiveList"></div>
+  <p class="archive-note" id="archiveNote">每天一份，攒下来的都在这。</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

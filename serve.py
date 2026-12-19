@@ -1,0 +1,165 @@
+# -*- coding: utf-8 -*-
+"""今天干啥 · 本地小服务
+
+1. 把 site/ 当成静态网站提供（默认 http://127.0.0.1:8765/）
+2. 提供 POST /api/refresh，网页上的“都不满意？换一批”按钮会调用它，
+   它在后台重新跑一遍 radar.py，换一批今天的新点子。
+
+用法：python serve.py [--port 8765]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import threading
+import time
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+SITE = ROOT / "site"
+LOGS = ROOT / "logs"
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+_refresh_lock = threading.Lock()
+_state = {"busy": False, "date": "", "started": 0.0, "finished": 0.0, "ok": None}
+
+
+class Handler(SimpleHTTPRequestHandler):
+    server_version = "TodayDaily/1.0"
+
+    def log_message(self, fmt, *args):
+        try:
+            LOGS.mkdir(exist_ok=True)
+            line = time.strftime("%Y-%m-%d %H:%M:%S ") + (fmt % args) + "\n"
+            with (LOGS / "server-access.log").open("a", encoding="utf-8") as f:
+                f.write(line)
+        except Exception:
+            pass
+
+    def end_headers(self):
+        # 换一批之后要保证浏览器拿到新的 data.js / data.json，不要用旧缓存。
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def _json(self, code: int, obj: dict):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/api/health":
+            self._json(200, {"ok": True, "service": "today-daily", "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+            return
+        if path == "/api/refresh/status":
+            self._json(200, {"ok": True, "busy": bool(_state["busy"]), "date": _state["date"],
+                             "started": _state["started"], "finished": _state["finished"],
+                             "lastOk": _state["ok"]})
+            return
+        return super().do_GET()
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if path != "/api/refresh":
+            self._json(404, {"ok": False, "message": "没有这个接口"})
+            return
+
+        origin = self.headers.get("Origin") or ""
+        if origin:
+            host = (urlparse(origin).hostname or "").lower()
+            if host not in ("127.0.0.1", "localhost", "::1"):
+                self._json(403, {"ok": False, "message": "只接受本机网页的请求"})
+                return
+
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(min(length, 65536)) if length else b""
+        date = ""
+        if raw:
+            try:
+                date = str(json.loads(raw.decode("utf-8")).get("date") or "").strip()
+            except Exception:
+                date = ""
+        if not date:
+            date = dt.date.today().isoformat()
+        if not DATE_RE.match(date):
+            self._json(400, {"ok": False, "message": "日期格式不对"})
+            return
+
+        if not _refresh_lock.acquire(blocking=False):
+            self._json(409, {"ok": False, "busy": True, "message": "正在换，稍等一会儿就好。"})
+            return
+        _state.update(busy=True, date=date, started=time.time(), finished=0.0, ok=None)
+        started = time.time()
+        try:
+            LOGS.mkdir(exist_ok=True)
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            log_path = LOGS / f"refresh-{date}-{stamp}.log"
+            try:
+                with log_path.open("w", encoding="utf-8") as lf:
+                    proc = subprocess.run(
+                        [sys.executable, str(ROOT / "radar.py"), "--date", date],
+                        cwd=str(ROOT), stdout=lf, stderr=subprocess.STDOUT, timeout=600,
+                    )
+            except subprocess.TimeoutExpired:
+                _state["ok"] = False
+                self._json(504, {"ok": False, "message": "这次翻得太久超时了，再点一次试试。"})
+                return
+            log_text = ""
+            try:
+                log_text = log_path.read_text(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
+            if proc.returncode == 0:
+                _state["ok"] = True
+                self._json(200, {"ok": True, "date": date,
+                                 "message": "换好了，给你换了一批新点子。",
+                                 "seconds": round(time.time() - started, 1)})
+            else:
+                _state["ok"] = False
+                self._json(500, {"ok": False,
+                                 "message": "这次没换成，可能热榜没抓全或模型歇了一下，再点一次试试。",
+                                 "detail": log_text[-1500:]})
+        except Exception as e:  # noqa: BLE001
+            _state["ok"] = False
+            self._json(500, {"ok": False, "message": "服务器出了点岔子，再点一次试试。", "detail": str(e)[:500]})
+        finally:
+            _state["busy"] = False
+            _state["finished"] = time.time()
+            _refresh_lock.release()
+
+
+def main():
+    ap = argparse.ArgumentParser(description="今天干啥 · 本地预览与换一批")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--host", default="127.0.0.1")
+    args = ap.parse_args()
+    try:
+        server = ThreadingHTTPServer((args.host, args.port), partial(Handler, directory=str(SITE)))
+    except OSError as e:
+        print(f"端口 {args.port} 起不来（可能已经开着一个）：{e}", flush=True)
+        raise SystemExit(1)
+    server.daemon_threads = True
+    print(f"今天干啥：http://{args.host}:{args.port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,15 @@
+# Local caches / working artefacts (not needed by GitHub Actions or Pages)
+.cache/
+skill-nav/
+logs/
+dist/
+tools/
+video/
+__pycache__/
+*.pyc
+preview-*.png
+frame_*.jpg
+
+# keeps secrets / machine-specific configs out of git
+.env
+.env.*

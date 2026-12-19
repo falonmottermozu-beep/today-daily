@@ -39,7 +39,7 @@
 
 ## 发布包
 
-- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（95,602 字节 / 28 个文件；含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 18 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
+- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（95,996 字节 / 28 个文件；含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`analytics.html`、`idea.css`、`ideas/` 18 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
 - `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）、`preview-analytics.png`（本机数据小报）。
 
 ## 这一份怎么来的
@@ -79,6 +79,7 @@
 - 首页会自动记动作并 `POST /api/events`：`view`（打开页面/切往期）、`copy`（复制主推或某个点子的口令，带 `item` 名字）、`idea_click`（点独立页链接）、`refresh`（换一批成功）、`vote`（行/不行，带 `vote`）。同时写一份浏览器 localStorage（最多 300 条）。
 - `GET /api/analytics?date=YYYY-MM-DD` 汇总 `views / copies / ideaClicks / refreshes / votesUp / votesDown / byKindVotes / topItems`；`analytics.html`（noindex）显示 4 张卡、被复制/点开的点子排行、按形式投票。
 - 事件写在本机 `state/events.json`（最多 5000 条，已在 `.gitignore`）；只有本地 8765 记录，GitHub Pages 纯静态没有 `/api`，线上打开小报只显示说明。
+- B站数据：`python bili_stats.py` 用现有 `.bili-ai` 登录只读拉一次创作中心数据，写 `state/bili-stats.json`；小报的「B站那边怎么样？」区显示总粉丝 / 总播放 / 稿件数 / 获赞 + 每条已发布稿件的播放和「平均看到 %」+ 近一周播放 / 点赞 / 评论 / 分享 / 新增粉丝。`平均看到` 是 B站后台 `playanalysis.rate ÷ 100`，口径是平均播放进度，不是看完人数占比；平台数据是结算值、晚一天。
 
 ## B站日更视频（今天这条已升级）
 
@@ -101,6 +102,7 @@ python radar.py --date 2026-12-19
 python radar.py --rerender   # 不调模型，用 raw + llm 缓存重新渲染
 python radar.py --digest-only # 只看抓到的信号
 python build_pages.py        # 只重建点子独立页 + sitemap + robots
+python bili_stats.py         # 拉 B站创作中心数据，更新小报里的 B站区
 python make_video.py --date 2026-12-19   # 重做 B站视频
 python run_video_draft.py    # 手动跑整套：拉取 → 出片 → 上传 B站草稿箱
 python bili_upload_draft.py --date 2026-12-19   # 只把已有成片传草稿箱（已传过会跳过）
@@ -108,7 +110,7 @@ python tools/gh_client.py ... # 本地 GitHub 调用 helper（tools/ 不进 git�
 ```
 
 - 需要 Python 3.11；`requirements.txt` 为 `requests>=2.31`；额外视频依赖按上面。
-- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`、`POST /api/events`（埋点）、`GET /api/analytics?date=...`（汇总）。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
+- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`、`POST /api/events`（埋点）、`GET /api/analytics?date=...`（汇总，含 `bili` 字段）。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
 - 每次生成会更新 `reports/{date}.md`、`reports/latest.md`、`state/issue-{date}.json`、`state/shown-{date}.json`、`state/history.json`、`site/data.js` / `site/data.json`，并自动重建 `site/ideas/`、`site/sitemap.xml`、`site/robots.txt`。
 - 云端网页由 GitHub Actions 的 `daily.yml` 负责，每天北京时间 07:30 一次；本机视频草稿由 Windows 计划任务 `TodayDailyVideoDraft` 每天 08:15 接着跑。
 
@@ -124,11 +126,12 @@ opportunity-radar/
 ├── make_video.py             # B站视频：动态画面 + TTS 口播 + ASS 烧录字幕 + 轻 BGM + 封面/文案
 ├── run_video_draft.py        # 本机每日任务：git pull → make_video → bili_upload_draft
 ├── bili_upload_draft.py      # 上传成片到 B站草稿箱（不公开；state/bili-uploads.json 记录）
+├── bili_stats.py             # 只读拉 B站创作中心数据（粉丝/播放/平均看到），写 state/bili-stats.json
 ├── requirements.txt
 ├── .github/workflows/daily.yml  # 云端每日生成 + 提交 + Pages 部署 + 失败 issue
 ├── tools/                    # 本地辅助（Cf MCP / GitHub helper），不进 git
 ├── reports/{date}.md、latest.md
-├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json、events.json、bili-uploads.json
+├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json、events.json、bili-uploads.json、bili-stats.json
 ├── site/                     # 「今天干啥」线上静态站
 │   ├── index.html、styles.css、app.js、data.js、data.json、favicon.svg
 │   ├── analytics.html        # 本机传播数据小报（noindex）
@@ -146,7 +149,8 @@ opportunity-radar/
 ## 验收记录（2026-12-19）
 
 - 语法：`python -m py_compile radar.py serve.py launch.pyw build_pages.py make_video.py` 通过；bundled node `--check site/app.js` 通过。
-- 界面：`test4.py` **34/34 passed**（分类 tab、默认视频、展开、复制到剪贴板、手机 390 无溢出等；最新本地数据 18 件、六类每类至少 3 个，主推独占分类提示分支不再触发）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（18 个独立页、title 唯一、canonical、JSON-LD、sitemap 19 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API）。
+- 界面：`test4.py` **34/34 passed**（分类 tab、默认视频、展开、复制到剪贴板、手机 390 无溢出等；最新本地数据 18 件、六类每类至少 3 个，主推独占分类提示分支不再触发）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（18 个独立页、title 唯一、canonical、JSON-LD、sitemap 19 loc、robots、复制、手机）；`test_analytics.py` **33/33 passed**（首页 view/copy/idea_click/vote/refresh 埋点、analytics 汇总、小报渲染、手机、非法输入 400、file:// 不发 API；加 B站区后复跑仍 33/33）。
+- B站数据小报：`python bili_stats.py` 实测写入 `state/bili-stats.json`：粉丝 2、稿件 4、总播放 51、累计获赞 9；4 条已发布稿件的「平均看到」29.6% / 26.2% / 42.9% / 42.8%；近一周（结算日 20261218）播放 0 / 点赞 7 / 评论 0 / 分享 0 / 新增粉丝 1；小报桌面 + 手机截图目检正常（`.cache/verify/analytics_bili_final.png`）。
 - 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
 - 云端：run 50484594138（打分质量版生成）与 50488657734（只部署最新一轮）均 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200，Playwright 打开 title 为「今天干啥 · 小站隐私体检 等 18 件 · 2026-12-19」，6 个分类 tab、footer 的「B站关注 ↗」、主推独立页链接都有；18 个独立页 200，sitemap 19 loc。失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
 - B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.29 + 7.46 + 12.17 + 11.78 + 16.51 + 9.86 + 12.46 + 13.70 秒，成片 93.245898 秒、3,890,166 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-min3.log`。
@@ -158,6 +162,7 @@ opportunity-radar/
 - 目前只有 1 期真实内容（2026-12-19）；往期功能之前用测试数据验证过，列表结构没变。
 - 云端 GitHub Pages 是静态托管：它没有本地 `/api`，所以「换一批」和口味落盘只在本地 8765 有效；线上「换一批」会提示连不上，投票只存浏览器 localStorage。
 - 传播数据（浏览 / 复制 / 独立页点击 / 投票 / 换一批）也只记在本地 8765 的 `state/events.json` 与 `state/feedback.json`；线上小报没有云端数据，要统计线上的访问得另外接统计服务或云函数（未做）。
+- B站创作中心数据为平台结算值（`log_date` 晚一天），「平均看到」是平均播放进度，不是完播人数占比；只读本人账号，且需要手动跑 `python bili_stats.py` 刷新 `state/bili-stats.json` 后重启/已有 `serve.py` 直接读文件即可。
 - 云端工作流只运行网页生成；B站成片与草稿上传靠本机计划任务（08:15，电脑要开着）。只上传草稿箱，不自动发布；cookie 过期时需要重新登录。
 - 「换一批」当天反复点很多次后会复用当天已出过的候选（热榜里合适的点子有限）。
 - 快捷方式点了会调 `pythonw.exe launch.pyw`；若 8765 已有别的进程占用、或 Python 环境变动，需要手动重启 `serve.py`。

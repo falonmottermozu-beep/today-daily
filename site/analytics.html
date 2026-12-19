@@ -50,6 +50,10 @@
     <div id="anStatus" class="an-status">正在读本机数据…</div>
     <div id="anCards" class="an-cards"></div>
     <section class="an-sec">
+      <h2>B站那边怎么样？</h2>
+      <div id="anBili" class="an-empty">还没有 B 站数据。先在本机跑一次 python bili_stats.py。</div>
+    </section>
+    <section class="an-sec">
       <h2>被复制 / 被点开的点子</h2>
       <div id="anTop" class="an-empty">还没有数据。</div>
     </section>
@@ -64,6 +68,7 @@
       "use strict";
       var statusEl = document.getElementById("anStatus");
       var cardsEl = document.getElementById("anCards");
+      var biliEl = document.getElementById("anBili");
       var topEl = document.getElementById("anTop");
       var kindsEl = document.getElementById("anKinds");
       var local = (location.protocol === "http:" || location.protocol === "https:") &&
@@ -93,6 +98,28 @@
         cardsEl.appendChild(card("被复制", d.copies, "复制口令次数", true));
         cardsEl.appendChild(card("点子页点击", d.ideaClicks, "点独立页链接次数", false));
         cardsEl.appendChild(card("投票", d.votesUp + " / " + d.votesDown, "行 / 不行", false));
+        if (d.bili && d.bili.updated) {
+          biliEl.textContent = "";
+          var bc = d.bili.compare || {}, bf = d.bili.fans || {}, bn = d.bili.num || {};
+          var bv = Array.isArray(d.bili.videos) ? d.bili.videos : [];
+          biliEl.appendChild(el("p", "an-status", "B站创作中心 · 截至 " + d.bili.updated + " · 只读本人账号"));
+          var bg = el("div", "an-cards");
+          bg.appendChild(card("B站粉丝", bf.all_fans != null ? bf.all_fans : bc.fans, "总粉丝", false));
+          bg.appendChild(card("B站总播放", bc.play, "所有稿件 · 累计", true));
+          bg.appendChild(card("B站稿件", bc.avs, "已发布", false));
+          bg.appendChild(card("B站获赞", bc.like, "累计", false));
+          biliEl.appendChild(bg);
+          if (bv.length) {
+            var bl = el("ol", "an-list");
+            bv.slice(0, 6).forEach(function (v) {
+              bl.appendChild(el("li", null, (v.title || "未命名") + " — " + v.view + " 播放 · 平均看到 " + (v.avg_seen_pct != null ? v.avg_seen_pct : "?") + "%"));
+            });
+            biliEl.appendChild(bl);
+          }
+          biliEl.appendChild(el("p", "an-note", "近一周（B站后台，结算日 " + (bn.log_date || "—") + "）：播放 " + (bn.play != null ? bn.play : "?") + " · 点赞 " + (bn.like != null ? bn.like : "?") + " · 评论 " + (bn.comment != null ? bn.comment : "?") + " · 分享 " + (bn.share != null ? bn.share : "?") + " · 新增粉丝 " + (bf.follow_last != null ? bf.follow_last : "?") + "。"));
+        } else {
+          biliEl.textContent = "还没有 B 站数据。先在本机跑一次 python bili_stats.py。";
+        }
         var top = Array.isArray(d.topItems) ? d.topItems : [];
         topEl.textContent = "";
         if (top.length) {

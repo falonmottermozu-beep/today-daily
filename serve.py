@@ -261,8 +261,19 @@ def _events_summary(date: str = "") -> dict:
         "byType": dict(by_type),
         "byKindVotes": dict(kind_votes),
         "topItems": [{"name": n, "count": c} for n, c in items.most_common(8)],
+        "bili": _load_bili_stats(),
         "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
+
+
+def _load_bili_stats():
+    """读 bili_stats.py 落盘的 B 站数据；还没拉过就返回 None。"""
+    path = ROOT / "state" / "bili-stats.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
 
 
 def main():

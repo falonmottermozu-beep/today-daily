@@ -78,6 +78,9 @@ def main() -> int:
         log("make_video 失败，不上传")
         return 1
     rc = run([py, str(ROOT / "bili_upload_draft.py"), "--date", date], timeout=1200)
+    if rc == 0:
+        rc_stats = run([py, str(ROOT / "bili_stats.py"), "--quiet"], timeout=180)
+        log("B站创作中心数据已刷新" if rc_stats == 0 else "B站创作中心数据刷新失败（不影响今天的草稿）")
     log("完成" if rc == 0 else "上传失败")
     return rc
 

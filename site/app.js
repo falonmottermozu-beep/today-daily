@@ -209,6 +209,15 @@
     return counts;
   }
 
+  // 分类里也要算上主推：不然主推那一类（例如唯一的“小工具”）会从分类栏消失。
+  function allIdeaCounts(issue) {
+    var picks = Array.isArray(issue.picks) ? issue.picks : [];
+    var counts = countKinds(picks);
+    var mk = issue.main ? String(issue.main.kind || "").trim() : "";
+    if (mk) counts[mk] = (counts[mk] || 0) + 1;
+    return counts;
+  }
+
   function orderedKindLabels(counts) {
     var order = KIND_ORDER.filter(function (k) { return counts[k]; });
     Object.keys(counts).forEach(function (k) {
@@ -217,10 +226,14 @@
     return order;
   }
 
+  function ideaSlug(date, no) {
+    return "ideas/" + date + "-" + (no < 10 ? "0" + no : String(no)) + ".html";
+  }
+
   function buildKindStrip(issue) {
     var picks = Array.isArray(issue.picks) ? issue.picks : [];
     if (!picks.length) return "";
-    var counts = countKinds(picks);
+    var counts = allIdeaCounts(issue);
     var tags = orderedKindLabels(counts).map(function (label) {
       return '<button class="kind-tag kind-jump kind-' + kindKey(label) + '" type="button" data-kind-jump="' + esc(label) + '">' + esc(label) +
         '<b class="kind-mult">×' + counts[label] + "</b></button>";
@@ -270,6 +283,7 @@
         "</div>" +
         '<h3 class="pick-name">' + esc(pick.name) + "</h3>" +
         '<p class="pick-what">' + esc(pick.what) + "</p>" +
+        '<p class="pick-page"><a class="idea-link" href="' + esc(ideaSlug(currentIssue.date, no)) + '">有独立页 · 可搜可转 ↗</a></p>' +
         (scoreLine ? '<p class="pick-scoreline">' + scoreLine + "</p>" : "") +
         voteRow(currentIssue, pick) +
         '<div class="pick-why"><span class="pick-label">为什么是现在</span><p>' + esc(pick.why_now) + "</p></div>" +
@@ -298,7 +312,7 @@
 
   function buildCatTabs(issue) {
     var picks = Array.isArray(issue.picks) ? issue.picks : [];
-    var counts = countKinds(picks);
+    var counts = allIdeaCounts(issue);
     var tabs = orderedKindLabels(counts).map(function (label) {
       return '<button class="cat-tab kind-' + kindKey(label) + '" type="button" role="tab" data-kind-tab="' + esc(label) + '" aria-selected="false">' +
         esc(label) + '<span class="cat-n">' + counts[label] + "</span></button>";
@@ -328,7 +342,7 @@
     if (!currentIssue) return;
     var picks = Array.isArray(currentIssue.picks) ? currentIssue.picks : [];
     if (!picks.length) return;
-    var counts = countKinds(picks);
+    var counts = allIdeaCounts(currentIssue);
     var kinds = orderedKindLabels(counts);
     if (!kind || kinds.indexOf(kind) < 0) kind = kinds[0];
     activeKind = kind;
@@ -338,6 +352,10 @@
     picks.forEach(function (pick, index) {
       if (String((pick && pick.kind) || "") === kind) html += pickCardHTML(pick, index);
     });
+    if (!html && currentIssue.main && String(currentIssue.main.kind || "") === kind) {
+      html = '<div class="picks-empty picks-main-only"><strong>这一类今天最值得做的，就是上面的主推「' +
+        esc(currentIssue.main.name) + '」。</strong><br><a href="#top">回顶部看完整拆解 ↑</a></div>';
+    }
     grid.innerHTML = html || '<p class="picks-empty">这一类今天暂时没有点子，换个形式看看。</p>';
     Array.prototype.forEach.call(document.querySelectorAll("[data-kind-tab]"), function (tab) {
       var on = tab.getAttribute("data-kind-tab") === kind;
@@ -480,6 +498,7 @@
             "</div>" +
             (mainScoreHtml ? '<div class="score-note">' + mainScoreHtml + "</div>" : "") +
             voteRow(issue, main) +
+            '<p class="hero-page"><a class="idea-link" href="' + esc(ideaSlug(issue.date, 1)) + '">这个点子有独立页 · 可搜可转 ↗</a></p>' +
           "</div>" +
         "</section>" +
 

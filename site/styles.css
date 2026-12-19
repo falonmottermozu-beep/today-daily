@@ -332,6 +332,8 @@ a.evidence-card:hover .ev-go { text-decoration: underline; text-underline-offset
 .cat-n { margin-left: 2px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; opacity: 0.72; }
 .cat-summary { margin: 0 0 16px; color: var(--ink-3); font-size: 12.5px; font-weight: 700; line-height: 1.6; letter-spacing: 0.02em; }
 .picks-empty { grid-column: 1 / -1; margin: 0; padding: 26px 20px; border: 1.5px dashed var(--line); border-radius: 4px; color: var(--ink-3); text-align: center; }
+.picks-main-only strong { color: var(--ink); font-size: 15px; line-height: 1.7; }
+.picks-main-only a { display: inline-block; margin-top: 8px; color: var(--accent); font-weight: 800; text-underline-offset: 3px; }
 .picks-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .pick-card {
   display: flex; flex-direction: column; gap: 11px;
@@ -498,4 +500,24 @@ a.evidence-card:hover .ev-go { text-decoration: underline; text-underline-offset
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
+}
+
+/* 每个点子的独立可搜页入口 */
+.pick-page { margin: 9px 0 0; }
+.hero-page { margin: 14px 0 0; }
+.idea-link {
+  display: inline-block;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+.idea-link:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 680px) {
+  .idea-link { font-size: 10.5px; }
+  .pick-page { margin-top: 8px; }
 }

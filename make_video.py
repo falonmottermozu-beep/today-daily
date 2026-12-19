@@ -9,7 +9,7 @@
 
 产物（video/<date>/）：
     <date>.mp4         成片（1920x1080，约 1-2 分钟）
-    <date>.srt         字幕（可上传到 B 站）
+    <date>.srt         字幕文件（画面里也已经烧录了小句字幕）
     cover.png          封面（B 站推荐 1146x717）
     cover-16x9.png     16:9 封面
     script.md          口播稿
@@ -323,7 +323,10 @@ async def tts_all(segs: list[dict], audio_dir: Path) -> None:
     import edge_tts
     for seg in segs:
         out = audio_dir / f"seg-{seg['n']:02d}.mp3"
-        if out.exists() and out.stat().st_size > 500:
+        key = audio_dir / f"seg-{seg['n']:02d}.txt"
+        say = str(seg["say"]).strip()
+        cached = key.exists() and key.read_text(encoding="utf-8").strip() == say
+        if out.exists() and out.stat().st_size > 500 and cached:
             seg["dur"] = dur_of(out)
             continue
         last = None
@@ -332,6 +335,7 @@ async def tts_all(segs: list[dict], audio_dir: Path) -> None:
                 c = edge_tts.Communicate(seg["say"], VOICE, rate=RATE)
                 await c.save(str(out))
                 seg["dur"] = dur_of(out)
+                key.write_text(say, encoding="utf-8")
                 last = None
                 break
             except Exception as e:  # noqa: BLE001
@@ -342,28 +346,172 @@ async def tts_all(segs: list[dict], audio_dir: Path) -> None:
         print(f"  [tts] {seg['n']:02d} {seg['dur']:.2f}s", flush=True)
 
 
+def split_cues(text: str, max_len: int = 22) -> list[str]:
+    """把一段口播切成适合上屏的小句（保留标点，按长度兜底）。"""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    if not text:
+        return [""]
+    pieces = re.findall(r"[^，。！？；：、,.!?;:]+[，。！？；：、,.!?;:]?", text)
+    cues: list[str] = []
+    cur = ""
+    for piece in pieces:
+        piece = piece.strip()
+        while piece and len(piece) > max_len:
+            if cur:
+                cues.append(cur)
+                cur = ""
+            cues.append(piece[:max_len])
+            piece = piece[max_len:]
+        if not piece:
+            continue
+        if cur and len(cur) + len(piece) > max_len:
+            cues.append(cur)
+            cur = piece
+        else:
+            cur += piece
+    if cur:
+        cues.append(cur)
+    return cues or [text]
+
+
+def seg_cues(seg: dict) -> list[tuple[float, float, str]]:
+    """按字数比例给一段口播的小句分时间，返回 [(起, 止, 文本), ...]。"""
+    d = float(seg.get("dur") or 0.0)
+    parts = split_cues(seg.get("say", ""))
+    weights = [max(1, len(re.sub(r"[，。！？；：、,.!?;:\s]", "", p))) for p in parts]
+    total = sum(weights) or 1
+    out: list[tuple[float, float, str]] = []
+    t = 0.0
+    for i, (part, weight) in enumerate(zip(parts, weights)):
+        nxt = d if i == len(parts) - 1 else t + d * weight / total
+        out.append((t, nxt, part))
+        t = nxt
+    return out
+
+
+def fmt_ass_ts(sec: float) -> str:
+    cs = max(0, int(round(float(sec) * 100)))
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    s, cs = divmod(cs, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def write_seg_ass(seg: dict, path: Path) -> None:
+    """为一段口播写 ASS 字幕（1920×1080，底部居中，深色描边）。"""
+    def clean(t: str) -> str:
+        return str(t).replace("\\", "＼").replace("{", "｛").replace("}", "｝").replace("\n", " ")
+
+    lines = [
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        "PlayResX: 1920",
+        "PlayResY: 1080",
+        "WrapStyle: 2",
+        "ScaledBorderAndShadow: yes",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        "Style: Cap,Microsoft YaHei,52,&H00F8F4EA,&H00F8F4EA,&H0012181B,&H80000000,-1,0,0,0,100,100,0,0,1,4,0,2,140,140,108,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ]
+    for start, end, text in seg_cues(seg):
+        lines.append(
+            "Dialogue: 0,{},{},Cap,,0,0,0,,{}".format(fmt_ass_ts(start), fmt_ass_ts(end), clean(text))
+        )
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def make_bgm(duration: float, path: Path) -> None:
+    """用 numpy 合成一条很轻的和弦铺底，免版权素材、不依赖外部音乐文件。"""
+    import wave
+    import numpy as np
+
+    sr = 44100
+    total = max(1.0, float(duration))
+    n = int(round(total * sr))
+    mix = np.zeros(n + 4 * sr, dtype=np.float64)
+    chords = [
+        [130.81, 196.00, 246.94, 329.63],   # Cmaj7
+        [110.00, 164.81, 196.00, 261.63],   # Am7
+        [87.31, 130.81, 174.61, 220.00],    # Fmaj7
+        [98.00, 146.83, 196.00, 246.94],    # G
+    ]
+    step = 4.0
+    length = 5.2
+    for i in range(int(np.ceil(total / step)) + 1):
+        start = i * step
+        if start >= total:
+            break
+        lt = np.arange(int(length * sr)) / sr
+        env = np.minimum(1.0, lt / 1.1) * np.minimum(1.0, np.maximum(0.0, (length - lt) / 1.5))
+        env = np.sin(env * np.pi / 2) ** 2
+        sig = np.zeros_like(lt)
+        for f in chords[i % 4]:
+            sig += 0.50 * np.sin(2 * np.pi * f * lt)
+            sig += 0.16 * np.sin(2 * np.pi * 2 * f * lt)
+            sig += 0.08 * np.sin(2 * np.pi * 3 * f * lt)
+        sig *= env * 0.07
+        a = int(start * sr)
+        b = min(len(mix), a + len(sig))
+        mix[a:b] += sig[: b - a]
+    mix = mix[:n]
+    t = np.arange(n) / sr
+    fade = np.minimum(1.0, t / 1.0) * np.minimum(1.0, np.maximum(0.0, total - t) / 2.5)
+    mix *= fade
+    arr = np.int16(np.clip(mix, -1, 1) * 32767)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(np.repeat(arr, 2).tobytes())
+
+
 def build_video(segs: list[dict], slides_dir: Path, audio_dir: Path, out: Path, parts_dir: Path) -> None:
+    outdir = parts_dir.parent
     parts = []
     for seg in segs:
         i = seg["n"]
         d = float(seg["dur"])
         part = parts_dir / f"part-{i:02d}.mp4"
+        write_seg_ass(seg, parts_dir / f"sub-{i:02d}.ass")
+        # 画面缓慢推近（Ken Burns）+ 把这一段的字幕烧进画面
+        vf = (
+            "scale=3840:2160:flags=lanczos,"
+            "zoompan=z='min(zoom+0.00035,1.045)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,"
+            f"subtitles=filename=parts/sub-{i:02d}.ass"
+        )
         cmd = [
             FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
             "-loop", "1", "-framerate", "30", "-i", str(slides_dir / f"slide-{i:02d}.png"),
             "-i", str(audio_dir / f"seg-{i:02d}.mp3"),
             "-t", f"{d:.3f}",
-            "-vf", "scale=1920:1080",
-            "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+            "-vf", vf,
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
             "-r", "30", "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
             "-shortest", "-movflags", "+faststart", str(part),
         ]
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, cwd=str(outdir))
         parts.append(part)
     lst = parts_dir / "concat.txt"
     lst.write_text("\n".join("file '%s'" % p.resolve().as_posix() for p in parts) + "\n", encoding="utf-8")
+    raw = parts_dir / "_concat.mp4"
     subprocess.run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(out)], check=True)
+                    "-i", str(lst), "-c", "copy", "-movflags", "+faststart", str(raw)], check=True)
+    bgm = parts_dir / "bgm.wav"
+    make_bgm(sum(float(s["dur"]) for s in segs), bgm)
+    subprocess.run([
+        FFMPEG, "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(raw), "-i", str(bgm),
+        "-filter_complex",
+        "[1:a]volume=0.18[bg];[0:a][bg]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]",
+        "-map", "0:v:0", "-map", "[a]", "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",
+        "-movflags", "+faststart", str(out),
+    ], check=True)
+    raw.unlink(missing_ok=True)
 
 
 def fmt_ts(sec: float) -> str:
@@ -385,18 +533,15 @@ def write_texts(date: str, issue: dict, segs: list[dict], outdir: Path) -> None:
         lines.append("")
     (outdir / "script.md").write_text("\n".join(lines), encoding="utf-8")
 
-    # SRT
+    # SRT（小句级时间轴，和画面里烧录的 ASS 字幕同源）
     t = 0.0
     srt = []
+    cue_no = 0
     for s in segs:
-        d = float(s["dur"])
-        start, end = t, t + d
-        t += d
-        # 字幕一行别太长：按 22 字左右断行
-        txt = s["say"]
-        parts = re.findall(r".{1,24}[，。！？；：、]?", txt)
-        txt = "\n".join(parts) if len(parts) > 1 else txt
-        srt += [str(s["n"]), f"{fmt_ts(start)} --> {fmt_ts(end)}", txt, ""]
+        for cs, ce, text in seg_cues(s):
+            cue_no += 1
+            srt += [str(cue_no), f"{fmt_ts(t + cs)} --> {fmt_ts(t + ce)}", text, ""]
+        t += float(s["dur"])
     (outdir / f"{date}.srt").write_text("\n".join(srt), encoding="utf-8")
 
     # 上传文案
@@ -410,8 +555,9 @@ def write_texts(date: str, issue: dict, segs: list[dict], outdir: Path) -> None:
         f"# B站发布文案 · {date}",
         "",
         f"- 视频：`{date}.mp4`（1920x1080）",
+        "- 画面：每页缓慢推近的动效 + 小句字幕已烧录 + 很轻的和弦背景音乐",
         "- 封面：`cover.png`（B站推荐 1146x717）；备用 `cover-16x9.png`",
-        f"- 字幕：`{date}.srt`",
+        f"- 字幕：画面里已经烧录了字幕；另附 `{date}.srt` 备用",
         "- 口播稿：`script.md`",
         "",
         "## 标题（三选一）",

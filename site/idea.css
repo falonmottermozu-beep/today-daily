@@ -1,0 +1,93 @@
+/* 今天干啥 · 单个点子的独立页 */
+:root {
+  --paper: #F3EDDE;
+  --paper-2: #FBF7EE;
+  --paper-3: #E8E0CC;
+  --ink: #1B1812;
+  --ink-2: #4D4638;
+  --ink-3: #7C705E;
+  --line: #C8BDA4;
+  --accent: #D2471F;
+  --yellow: #F5C84B;
+  --sans: Inter, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 100% 0%, rgba(245, 200, 75, .32), transparent 65%),
+    var(--paper);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+
+.idea-top {
+  display: flex; align-items: center; gap: 12px;
+  max-width: 1040px; margin: 0 auto; padding: 22px 24px;
+  font-size: 14px;
+}
+.idea-brand { display: inline-flex; align-items: center; gap: 9px; font-size: 20px; font-weight: 900; text-decoration: none; letter-spacing: -.02em; }
+.idea-mark { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--ink); color: var(--yellow); font-size: 19px; font-weight: 900; line-height: 1; }
+.idea-top-sub { color: var(--ink-3); font-size: 13px; }
+.idea-home { margin-left: auto; font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 1px; }
+
+.idea-wrap { max-width: 920px; margin: 0 auto; padding: 28px 24px 80px; }
+.idea-crumb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--ink-3); font-family: var(--mono); font-size: 11px; letter-spacing: .05em; margin-bottom: 36px; }
+.idea-crumb a { color: var(--ink-2); text-decoration: none; border-bottom: 1px dotted var(--line); }
+.idea-article { --kc: var(--accent); --kb: #FBE4D9; }
+.idea-article.k-content { --kc: #C63D1A; --kb: #FBE4D9; }
+.idea-article.k-tool { --kc: #2563EB; --kb: #DCE8FF; }
+.idea-article.k-service { --kc: #0B7A57; --kb: #D9F2E7; }
+.idea-article.k-business { --kc: #5B3FD1; --kb: #EAE2FF; }
+.idea-article.k-pack { --kc: #9A6B04; --kb: #FBEFC7; }
+.idea-article.k-play { --kc: #B32C64; --kb: #FBE0EC; }
+
+.idea-head { margin-bottom: 10px; }
+.idea-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--ink-3); }
+.idea-kind { display: inline-block; padding: 5px 13px; border: 1.5px solid var(--kc); border-radius: 999px; background: var(--kb); color: var(--kc); font-family: var(--sans); font-size: 13px; font-weight: 800; letter-spacing: .03em; }
+.idea-no { color: var(--kc); font-weight: 700; }
+.idea-head h1 { margin: 26px 0 20px; font-size: clamp(44px, 8vw, 92px); line-height: 1.06; letter-spacing: -.045em; font-weight: 900; text-wrap: balance; overflow-wrap: anywhere; }
+.idea-head h1::after { content: ""; display: block; width: 70px; height: 5px; background: var(--kc); margin-top: 24px; }
+.idea-lead { margin: 0; max-width: 800px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; line-height: 1.55; letter-spacing: -.01em; }
+.idea-score { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0 0; }
+.idea-score-num { display: inline-block; padding: 6px 14px; border-radius: 6px; background: var(--ink); color: var(--yellow); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; white-space: nowrap; }
+.idea-score-reason { flex: 1 1 320px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+
+.idea-sec { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 22px; }
+.idea-sec h2 { margin: 0 0 14px; font-size: 23px; font-weight: 900; letter-spacing: -.02em; }
+.idea-sec p { margin: 0 0 14px; font-size: 18px; line-height: 1.85; color: var(--ink-2); }
+.idea-sec p:last-child { margin-bottom: 0; }
+.idea-label { display: inline-block; margin-right: 10px; color: var(--kc); font-size: .76em; letter-spacing: .06em; font-weight: 800; white-space: nowrap; }
+.idea-muted { color: var(--ink-3); font-size: 15px !important; }
+.idea-ev { list-style: none; padding: 0; margin: 16px 0 0; border-left: 3px solid var(--kc); }
+.idea-ev li { padding: 10px 15px; border-bottom: 1px dashed var(--line); font-size: 15px; line-height: 1.7; }
+.idea-ev li:last-child { border-bottom: 0; }
+.idea-ev a { color: var(--ink); font-weight: 700; }
+.idea-heat { margin-left: 9px; color: var(--accent); font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+
+.idea-copy { margin-top: 48px; background: var(--ink); color: var(--paper-2); border-radius: 6px; padding: 26px 26px 30px; box-shadow: 7px 7px 0 var(--accent); }
+.idea-eyebrow { margin: 0 0 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--yellow); }
+.idea-copy h2 { margin: 0 0 18px; font-size: 25px; font-weight: 900; color: var(--paper-2); letter-spacing: -.02em; }
+.idea-brief { margin: 0 0 20px; padding: 0 0 0 18px; border-left: 4px solid var(--yellow); font-family: Georgia, "Songti SC", SimSun, serif; font-size: 22px; line-height: 1.85; color: var(--paper-2); }
+.idea-copy-btn { display: block; width: 100%; padding: 16px 10px; border: 0; border-radius: 4px; background: var(--yellow); color: var(--ink); font-family: var(--sans); font-size: 16px; font-weight: 800; cursor: pointer; }
+.idea-copy-btn:hover { background: #FFD66B; }
+.idea-copy-btn.is-copied { background: #9FE0C1; }
+.idea-back { margin: 30px 0 0; font-size: 15px; font-weight: 700; }
+.idea-disclaimer { margin: 28px 0 0; font-size: 12px; line-height: 1.8; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 680px) {
+  .idea-top { padding: 16px 16px; gap: 8px; }
+  .idea-top-sub { display: none; }
+  .idea-wrap { padding: 18px 16px 60px; }
+  .idea-crumb { margin-bottom: 24px; }
+  .idea-head h1 { margin-top: 18px; }
+  .idea-sec { margin-top: 32px; padding-top: 18px; }
+  .idea-sec p { font-size: 16.5px; line-height: 1.8; }
+  .idea-copy { padding: 22px 18px 24px; }
+  .idea-brief { font-size: 19px; line-height: 1.8; padding-left: 14px; }
+}

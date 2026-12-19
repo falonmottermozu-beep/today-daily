@@ -10,6 +10,11 @@ on:
         description: "Issue date YYYY-MM-DD (empty = today in Asia/Shanghai)"
         required: false
         default: ""
+      skip_generate:
+        description: "Skip radar generation and only deploy the committed site/ (for UI/content fixes)"
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: daily-today-daily
@@ -44,6 +49,7 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Generate today's issue
+        if: ${{ !inputs.skip_generate }}
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TZ: Asia/Shanghai
@@ -56,6 +62,7 @@ jobs:
           python radar.py --date "$DATE" 2>&1 | tee "logs/generate-$DATE.txt"
 
       - name: Commit updated issue
+        if: ${{ !inputs.skip_generate }}
         run: |
           set -euo pipefail
           git config user.name "today-daily-bot"

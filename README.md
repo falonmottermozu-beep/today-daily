@@ -1,123 +1,147 @@
 # 今天干啥
 
-每天一批大白话机会：**今天做啥、为什么现在能火、钱从哪来、做成啥样、要花多少多久**，还有一段能直接复制给反重力的话。
+每天一批大白话机会：**今天做啥、为什么现在能火、钱从哪来、做成啥样、要花多少多久**，每个点子有来源、有“值得做指数”，还有一段能直接复制给反重力的话。
 
-- 本地地址：**http://127.0.0.1:8765/**
+- 线上（每天自动更新）：**https://falonmottermozu-beep.github.io/today-daily/**
+- 本地（能「换一批」+ 行/不行反馈）：**http://127.0.0.1:8765/**
 - 桌面快捷方式：**`D:\桌面\今天干啥.lnk`**（走 `pythonw.exe launch.pyw`：本地服务没起就先起，再打开网页）
 - 页面是纯静态站点：直接双击 `site/index.html` 也能看；但**「换一批」要本地服务**，`file://` 下点只会提示用桌面快捷方式打开。
 
-当前一期：**2026-12-19 · 主推「考研英语二估分器」**，共 18 个点子 = 1 个主推 + 17 个其它。
-按形式分：视频 4、小工具 1（今天的主推也属于小工具，在上方）、服务 3、小生意 3、资料包 3、玩法 3。
+当前一期：**2026-12-19 · 主推「考研英语估分器」**（小工具，值得做指数 88），共 15 个点子 = 1 个主推 + 14 个其它。
+按形式分：视频 3、小工具 1（就是今天的主推，点这一类的 tab 会有提示）、服务 2、小生意 3、资料包 3、玩法 3。
+今天抓了 15 个热榜源、180 条信号。
 
 ## 怎么用
 
 1. 打开页面从上往下看：今天最推荐什么、为什么是现在、谁会掏钱、做成什么样、要多久。
 2. 觉得能干，点深色区块里的「复制这段话，粘给反重力」；其它点子卡片上是「复制这段，粘给反重力」。
 3. 打开反重力的对话框，粘贴、发送；公司做完你来验收、发布。
-4. 想换方向：点顶部的 **「按形式逛」** 标签或「还有 N 个点子」里的 **分类 tab**（视频 / 小工具 / 服务 / 小生意 / 资料包 / 玩法），看这一类的多条构思。卡片里点「看怎么做 · 来源」能展开做法和出处。
+4. 想换方向：点顶部的 **「按形式逛」** 标签或「按形式挑 · 还有 N 个点子」里的 **分类 tab**（视频 / 小工具 / 服务 / 小生意 / 资料包 / 玩法），看这一类的多条构思。卡片里点「看怎么做 · 来源」能展开做法和出处。
 5. 今天这批都不满意：点 **「都不满意？换一批」**。会重新翻热榜、重选，约半分钟，好后页面自动刷新并提示「换好了，今天给你换了一批新点子」。
 6. 往期在右上角「往期」；地址栏 `?date=YYYY-MM-DD` 可直达某一天。
+7. 每个点子都有独立页面（`site/ideas/`，页面上是「有独立页 · 可搜可转 ↗」），可以单独转发，也能被搜索引擎收录。
+8. 每个主推 / 其它点子上都有 **「这个点子行吗？ 行 / 不行」**；本地服务会记到 `state/feedback.json`，生成下一批时会作为口语化偏好参考（同等条件下多给点过“行”的形式、避开点过“不行”的）。
 
-## 发布
+## 每天自动更新（云端，电脑不开也跑）
 
-`dist/today-daily-2026-12-19.zip` 里是 `site/` 的 6 个文件：`index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`。解压上传到任意静态托管即可，目前**没有部署到公网**。
+- 仓库：`https://github.com/falonmottermozu-beep/today-daily`（公开）；线上：`https://falonmottermozu-beep.github.io/today-daily/`
+- 工作流：`.github/workflows/daily.yml`
+  - `schedule: cron: '30 23 * * *'` = **北京时间每天 07:30**；也可手动 `workflow_dispatch`（可填 `date`）。
+  - 流程：装 Python 3.11 + `requests` → `python radar.py --date ...` → 提交并推送 `daily: {date}` → 上传 `site/` 产物 → 部署 GitHub Pages。
+  - `DEEPSEEK_API_KEY` 存在仓库 Actions secrets 里（用 GitHub public key + PyNaCl 加密写入）；页面/代码里不出现 key。
+  - 任何一步失败：工作流会自动开一个 GitHub issue，标题 `⚠️ 今天干啥生成失败 · {date}`，正文带 run 链接。
+  - 已实测：run 50483728883（19:50:59 success）、run 50484594138（quality 版 success，commit 5701c13）。下一次定时：2026-12-20 07:30 Asia/Shanghai。
+- 本地这边：`python serve.py` 起 8765；`python launch.pyw` 给桌面快捷方式用（没服务先拉起来，再开浏览器）。
+- 说明：**每日自动目前只覆盖网页 / 数据 / 独立页**；B站视频仍要手动跑 `make_video.py`，没有自动上传；GitHub Pages 是纯静态的，「换一批」和行/不行口味记忆只在本地 8765 或浏览器 localStorage 里生效。
 
-> 注意：纯静态托管没有本地服务，「换一批」按钮不能用（其余浏览、分类、复制都能用）。
+## 发布包
 
-预览图：`preview-desktop.png`（首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）。
+- `dist/today-daily-2026-12-19.zip`：最新 `site/` 的打包（含 `index.html`、`styles.css`、`app.js`、`data.js`、`data.json`、`favicon.svg`、`idea.css`、`ideas/` 15 页、`sitemap.xml`、`robots.txt`）。解压上传任意静态托管即可。
+- `preview-desktop.png`（线上首屏）、`preview-mobile.png`（手机首屏）、`preview-categories.png`（按形式逛）、`preview-idea-page.png`（独立页整页）。
 
 ## 这一份怎么来的
 
 - `sources.py`：**15 个公开热榜 / 趋势源**——Hacker News、HN Show、GitHub Trending、Product Hunt、B站热门、百度热榜、Google Trends US、V2EX 热门、少数派、IT之家、爱范儿、App Store 免费榜、知乎热榜、贴吧热议、什么值得买。今天抓了 **180 条信号，15 个源全部成功**。
-- `radar.py`：DeepSeek（`deepseek-chat`）三步：
-  1. 从信号里初选 **24 个候选：6 种形式各 4 个**（视频必须真能拍）；
+- `radar.py`：DeepSeek（`deepseek-chat`）流水线：
+  1. 从信号里初选候选（6 种形式各一份，视频必须真能拍）；
   2. **证据核对**：逐候选只留 0–2 条直接支撑的信号，顺手重写 `why_now`；实在没有信号的方向留空当灵感，主推必须有真实信号；
-  3. 定 1 个主推，写大白话字段和一段口语 brief；再给主推外的所有候选各写一段能粘给反重力的话（`picks`）。
-- 今天的主推「考研英语二估分器」的证据是 **ZH10 · 知乎热榜** 与 **BD11 · 百度热榜** 的考研英语相关话题。机会判断是 AI 对热榜信号的解读，商业数字（例如 39–69 元定价）只是 AI 的建议，不是市场调查数据。
+  3. **主编打分 / 去重**：`curate_candidates` 给每个候选 0–100 “值得做指数”和理由，同需求/同人群只留最好，宁缺毋滥（每类最多 4 个、至少 1 个，总数 12–18）；模型失败时有按信号数粗排的兜底。
+  4. 定 1 个主推，写大白话字段、为什么是现在、谁掏钱、对手情况 `competitors`、最快怎么验证 `validate`，再写一段口语 brief；主推外的每个候选由 `write_picks` 写一段能粘给反重力的话（picks，各带 `competition`、`validate`、`score`、`score_reason`）。
+- 今天主推「考研英语估分器」的证据：ZH11 知乎热榜、BD7 百度热榜的考研英语相关话题。机会判断是 AI 对热榜信号的解读，商业数字（定价、市场规模）只是 AI 建议，不是市场调查；发布前请自己点开原帖看一眼。
 
 ### 「换一批」怎么做
 
 - 当天已给用户看过的名字和信号编号记在 `state/shown-{date}.json`。
-- 再点换一批时：提示词要求模型不重复已推名字、不换皮同一个方向、不用已用过的信号编号；初选后还会按名字 / 信号再过滤出「全新候选」。
-- 为了保证**六类每天都有**：全新候选不够每类 3 个时，用同一类里初选剩下的补位；一个全新候选都没有才整体回退。
-- 实测（日志 `logs/generate-cat2-20261219-1910.log`）：11 个全新 + 7 个同形式补位，六类齐全，共 18 个点子，覆盖 34→52 个 shown 名字。
+- 再点换一批时：提示词要求模型不重复已推名字、不换皮同一个方向、不用已用过的信号编号；初选后还会按名字 / 信号过滤出「全新候选」。
+- 为了保证**六类每天都有**：全新候选不够时，用同类候选补位到每类 3 个；完全没有全新候选才整体回退。
 - 注意：同一天反复点很多次，热榜里合适的点子是有限的，后面会越来越多复用当天早先的候选。
+- 换一批在本地 8765 已验证（`POST /api/refresh`，约 30 秒后页面自动刷新）；云端 GitHub Pages 暂不能换一批。
 
-## B站日更视频（已出今天这一条样片）
+## 质量字段和用户反馈
 
-- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，97.5 秒，3.0 MB，H.264 + AAC，口播 8 段）
-- 封面上传用 `video/2026-12-19/cover.png`（1146×717），另有 `cover-16x9.png`（1920×1080）
-- 字幕 `video/2026-12-19/2026-12-19.srt`；口播稿 `script.md`；B站标题 / 简介 / 标签见 `upload.md`
-- 每天按今天的主推重新生成：`python make_video.py`（默认最新一期）或 `python make_video.py --date 2026-12-19`；`--tts-only` 只重做口播和文案。
-- 需要 `edge-tts` 联网、`playwright` + 系统 Chrome、`ffmpeg/ffprobe`、Pillow；脚本在 `make_video.py`，音色 `zh-CN-YunxiNeural`、语速 `+8%`、30fps、8 页画面。
-- 成片已用 ffprobe 检查（h264 1920×1080 / aac / 97.52s / 3.0MB）并抽帧目检；音量 mean -27.9dB、max -5.6dB。没有配背景音乐。
-- 没有自动上传 B站；登录、封面和投稿由用户自己来。
+- 每条主推 / 其它点子：`score`（0–100 值得做指数）+ `score_reason`，页面显示“值得做指数 N”+ 理由；主推有 `competitors`（别人在做没）与 `validate`（最快怎么验证），其它点子有 `competition` 与 `validate`。
+- 反馈：页面「这个点子行吗？行/不行」→ 本地 `POST /api/feedback` 写入 `state/feedback.json`（date/name/kind/vote/at），同时写浏览器 localStorage。`GET /api/feedback?date=YYYY-MM-DD` 可读。
+- `radar.py` 里的 `_feedback_hint()` 会读最近 200 条投票，按形式统计 likes/dislikes，把“同等条件下多给点过行的形式、避开点过不行的”拼进候选和主编的提示词。
+- 边界：在 GitHub Pages（纯静态）上投票只会存在你的浏览器 localStorage，不能回传服务器；只有本地 8765 的 `serve.py` 能落盘并影响下一次生成。
 
-## 每天怎么出下一份（目前只有手动 / 网页换一批）
+## 点子独立页 / 可被搜索
+
+- `build_pages.py`：读 `site/data.json`，生成 `site/ideas/{date}-{no:02d}.html`（主推 01、picks 02 起），每页有独立 `<title>`、meta description、canonical、og 标签、schema.org Article JSON-LD、kind 徽章、值得做指数、各章节、证据链接、深色复制区、回本期链接。
+- 同时生成 `site/sitemap.xml`（首页 + 每页）和 `site/robots.txt`（Sitemap 指向）。
+- `radar.py` 的 `rebuild_site_data()` 写完结果后会自动调用 `build_idea_pages(data)`，本地生成与 GitHub Actions 云跑都会自动重建独立页。
+- 页面入口：首屏主推的「这个点子有独立页 · 可搜可转 ↗」；每张其它点子卡的「有独立页 · 可搜可转 ↗」。
+
+## B站日更视频（今天这条已升级）
+
+- 成片：`video/2026-12-19/2026-12-19.mp4`（1920×1080，**95.6 秒，4.0 MB**，H.264 + AAC 30fps，口播 8 段）
+- 画面：每页 **Ken Burns 缓慢推近** + **ASS 小句字幕已烧录**（底部深色描边，不压内容）+ **很轻的合成和弦背景音乐**（numpy 自合成，无版权素材，混在成片里）；另附 `2026-12-19.srt`（小句级时间轴）、`script.md`（口播稿）、`upload.md`（3 个标题候选 / 简介 / 标签 / 置顶评论 / 上传提示）。
+- 封面上传用 `video/2026-12-19/cover.png`（1146×717），另有 `cover-16x9.png`（1920×1080）。
+- 运行：`python make_video.py`（默认最新一期）或 `python make_video.py --date 2026-12-19`；`--tts-only` 只重做口播和文案。需要 `edge-tts` 联网、`playwright` + 系统 Chrome、`ffmpeg/ffprobe`、Pillow、numpy；音色 `zh-CN-YunxiNeural`、语速 `+8%`。
+- 已用 ffprobe 核对：h264 1920×1080 30fps + aac，95.607 秒，4,080,520 字节；音量 mean −27.5 dB / max −5.2 dB；抽查 2 / 6 / 20 / 40 / 60 / 85 秒帧，字幕正常、不挡内容。
+- **没有自动上传 B站**：本机 B站插件 `bili-cli` 没有视频投稿命令；登录、封面和投稿由用户自己来，`upload.md` 里有现成文案。
+
+## 手动命令
 
 ```powershell
 cd E:\DSH\opportunity-radar
 python serve.py              # 起本地服务（桌面快捷方式会自动起）
-python radar.py              # 抓当天信号、出一份新的日报、更新 site/data.js
+python radar.py              # 抓当天信号、出一份新的日报、更新网页数据 + 独立页
 python radar.py --date 2026-12-19
 python radar.py --rerender   # 不调模型，用 raw + llm 缓存重新渲染
 python radar.py --digest-only # 只看抓到的信号
+python build_pages.py        # 只重建点子独立页 + sitemap + robots
+python make_video.py --date 2026-12-19   # 重做 B站视频
+python tools/gh_client.py ... # 本地 GitHub 调用 helper（tools/ 不进 git）
 ```
 
-- 需要 Python 3.11、`requests`；`DEEPSEEK_API_KEY` 从环境变量或 Windows 用户环境变量里读（脚本不会打印 Key）。
-- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost 来源，同一时间只跑一个，最长 600 秒）。服务日志在 `logs/server-access.log`，每次换一批日志在 `logs/refresh-*.log`。
-- 每次生成会更新 `reports/{date}.md`、`reports/latest.md`、`state/issue-{date}.json`、`state/shown-{date}.json`、`state/history.json`，并重建 `site/data.js` / `site/data.json`。
-- **目前没有创建任何计划任务 / 自启动**。不会自己到点跑；要每天早上自动更新，等用户点头再加。
+- 需要 Python 3.11；`requirements.txt` 为 `requests>=2.31`；额外视频依赖按上面。
+- 本地服务接口：`GET /api/health`、`GET /api/refresh/status`、`POST /api/refresh`（只接受 localhost，同一时间只跑一个，最长 600 秒）、`GET /api/feedback?date=...`、`POST /api/feedback`。服务日志 `logs/server-access.log`，每次换一批日志 `logs/refresh-*.log`。
+- 每次生成会更新 `reports/{date}.md`、`reports/latest.md`、`state/issue-{date}.json`、`state/shown-{date}.json`、`state/history.json`、`site/data.js` / `site/data.json`，并自动重建 `site/ideas/`、`site/sitemap.xml`、`site/robots.txt`。
+- 云端由 GitHub Actions 的 `daily.yml` 负责，每天北京时间 07:30 一次；不再依赖 Windows 计划任务。
 
 ## 目录
 
 ```
 opportunity-radar/
-├── radar.py                  # 抓取 → 24 候选 → 证据核对 → 主推 + 各形式点子 → 报告 / 网页数据
+├── radar.py                  # 抓取 → 候选 → 证据核对 → 主编打分去重 → 主推 + 各形式点子 → 网页数据 + 独立页
 ├── sources.py                # 15 个热榜源
-├── serve.py                  # 本地静态服务 + /api/refresh（调用 radar.py）
+├── build_pages.py            # 点子独立页 + sitemap.xml + robots.txt
+├── serve.py                  # 本地静态服务 + /api/refresh + /api/feedback
 ├── launch.pyw                # 桌面快捷方式入口：没服务就起 serve.py，再开浏览器
-├── make_video.py             # 把当天主推做成 B站口播视频（画面 + TTS + 字幕 + 封面）
-├── reports/
-│   ├── 2026-12-19.md         # 今天的《今天干啥》文字版
-│   └── latest.md
-├── state/
-│   ├── raw-2026-12-19.json   # 今天抓到的原始信号
-│   ├── llm-2026-12-19.json   # 候选 + 核对后的终稿
-│   ├── issue-2026-12-19.json # 网页用的结构化日报（main + picks）
-│   ├── shown-2026-12-19.json # 今天已展示的名字 / 信号编号（换一批去重用）
-│   └── history.json          # 每天的 主推 + 其它点子，避免以后重复推
-├── site/                     # 「今天干啥」网站
-│   ├── index.html            # 页面骨架
-│   ├── styles.css            # 暖纸底编辑日报风 + 分类 tab / 点子卡 / 换一批
-│   ├── app.js                # 渲染、分类切换、往期切换、复制、换一批
-│   ├── data.js / data.json   # 自动生成的所有期数据
-│   └── favicon.svg
-├── logs/                     # 生成 / 服务 / 换一批日志
-├── video/2026-12-19/         # B站样片：2026-12-19.mp4 / cover.png / cover-16x9.png / srt / script / upload / slides / audio
-├── dist/today-daily-2026-12-19.zip  # 静态发布包
-├── preview-desktop.png / preview-mobile.png / preview-categories.png
-├── .cache/verify/            # 测试脚本、截图、日志（不是页面依赖）
-├── skill-nav/                # 旧版技能导航站，仅保留，不再是首页、没有链接入口
+├── make_video.py             # B站视频：动态画面 + TTS 口播 + ASS 烧录字幕 + 轻 BGM + 封面/文案
+├── requirements.txt
+├── .github/workflows/daily.yml  # 云端每日生成 + 提交 + Pages 部署 + 失败 issue
+├── tools/                    # 本地辅助（Cf MCP / GitHub helper），不进 git
+├── reports/{date}.md、latest.md
+├── state/{raw,llm,issue,shown}-2026-12-19.json、history.json、feedback.json
+├── site/                     # 「今天干啥」线上静态站
+│   ├── index.html、styles.css、app.js、data.js、data.json、favicon.svg
+│   ├── idea.css、ideas/2026-12-19-01..15.html
+│   └── sitemap.xml、robots.txt
+├── logs/                     # 生成 / 服务 / 换一批 / 视频 / 云端失败日志
+├── video/2026-12-19/         # B站样片：mp4 / cover / srt / script / upload / slides / audio / parts
+├── dist/today-daily-2026-12-19.zip
+├── preview-desktop.png / preview-mobile.png / preview-categories.png / preview-idea-page.png
+├── .cache/verify/            # 测试脚本、截图、日志（不进 git）
+├── skill-nav/                # 旧版技能导航站，仅保留，不再是首页
 └── README.md
 ```
 
 ## 验收记录（2026-12-19）
 
-- `python -m py_compile radar.py serve.py launch.pyw` 通过；bundled node `--check site/app.js` 通过。
-- Playwright + 系统 Chrome headless：分类版 `test4.py` **34/34 passed, 0 failed**（最新 18 件数据，日志 `.cache/verify/test4.log`）：
-  - 6 个形式 tab 都有内容；默认视频 4 个；逐个 tab 点开数量与小结正确；所有 tab 合起来 17 个无重复无漏；
-  - 展开详情、卡片 brief 正确、复制到剪贴板 + 按钮/toast 反馈；hero 形式条跳到小工具并提示主推同类；
-  - 手机 390×844 无横向溢出、6 个 tab 都在视口内、切到玩法 3 个；桌面 / 手机无 console error、无 page error、无 4xx/5xx 请求。
-- 之前的阶段检查：`test2.py` 104/104（首版《今天干啥》）、`test3.py` 47/47（多机会 + 换一批第一版）、`test_refresh.py` 真实点击换一批 30.4 秒后自动刷新且名称/信号零重叠（分类改版前）。
-- 分类改版后换一批后端实测：`logs/generate-cat2-20261219-1910.log` 完成，exit 0，180 条信号 / 15 源，11 个全新 + 7 个同形式补位，六类齐全；之后重拍截图并重跑 test4。
-- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播时长 9.19 + 6.74 + 13.01 + 11.98 + 18.96 + 9.55 + 12.70 + 15.41 秒，成片 97.52 秒；ffprobe 检查 h264/aac/1920×1080/30fps；抽 6 帧和 8 页画面目检无溢出；`logs/make-video-20261219-1925.log`。
-- 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`。
+- 语法：`python -m py_compile radar.py serve.py launch.pyw build_pages.py make_video.py` 通过；bundled node `--check site/app.js` 通过。
+- 界面：`test4.py` **35/35 passed**（分类 tab、默认视频、主推独占分类提示、展开、复制到剪贴板、手机 390 无溢出等；最新云数据 15 件）；`test5.py` **30/30 passed**（值得做指数、别人在做没、最快怎么验证、行/不行投票、reload 保留）；`test_seo.py` **22/22 passed**（15 个独立页、title 唯一、canonical、JSON-LD、sitemap 16 loc、robots、复制、手机）。
+- 更早阶段：`test2.py` 104/104、`test3.py` 47/47、`test_refresh.py` 真实点换一批 30.4 秒成功；分类改进后重跑 `test4` 多次均通过。
+- 云端：run 50484594138 **success**；Pages `https://falonmottermozu-beep.github.io/today-daily/` HTTP 200 且 Playwright 打开 title 等正常；失败重试 run 50484446947 的失败 issue 已由 GitHub Actions 自动创建（验证了失败提醒）。
+- B站视频：`make_video.py --date 2026-12-19` 退出 0，8 段口播 9.02 + 7.20 + 12.14 + 13.25 + 16.94 + 10.27 + 11.76 + 15.05 秒，成片 95.607 秒、4,080,520 字节；抽帧目检（小句字幕、缩放、封面）；日志 `logs/make-video-20261219-2035.log`、`logs/make-video-20261219-2040.log`。
+- 截图在 `.cache/verify/`：`md_desktop_top.png`、`md_desktop_full.png`、`md_desktop_picks.png`、`md_mobile_top.png`、`md_mobile_full.png`、`md_mobile_picks.png`、`cat_desktop_video.png`、`cat_desktop_pack.png`、`cat_desktop_tool.png`、`cat_mobile_video.png`、`cat_mobile_play.png`、`idea_desktop_top.png`、`idea_desktop_full.png`、`idea_mobile_top.png` 等。
 
 ## 已知边界
 
 - 目前只有 1 期真实内容（2026-12-19）；往期功能之前用测试数据验证过，列表结构没变。
-- 「换一批」当天反复点多次后会复用当天已出过的候选（热榜里合适的点子有限）。
+- 云端 GitHub Pages 是静态托管：它没有本地 `/api`，所以「换一批」和口味落盘只在本地 8765 有效；线上「换一批」会提示连不上，投票只存浏览器 localStorage。
+- 每日云端工作流只运行网页生成；B站视频仍要本机手动跑，云端不会自动生成/上传。
+- 「换一批」当天反复点很多次后会复用当天已出过的候选（热榜里合适的点子有限）。
 - 快捷方式点了会调 `pythonw.exe launch.pyw`；若 8765 已有别的进程占用、或 Python 环境变动，需要手动重启 `serve.py`。
-- 纯静态托管没有本地服务，「换一批」按钮会提示连不上；静态包只保证浏览 / 分类 / 复制。
 - 旧技能导航站没有删，留在 `skill-nav/`；8765 首页已经是《今天干啥》。
+- 机会判断和商业数字都是 AI 依据热榜的推断，没有逐条核实，发布前自己看原帖。

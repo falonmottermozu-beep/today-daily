@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://falonmottermozu-beep.github.io/today-daily/sitemap.xml

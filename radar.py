@@ -24,6 +24,7 @@ from pathlib import Path
 import requests
 
 from sources import build_digest, fetch_all
+from build_pages import build_idea_pages
 
 ROOT = Path(__file__).resolve().parent
 REPORT_DIR = ROOT / "reports"
@@ -904,6 +905,8 @@ def rebuild_site_data():
         "window.TODAY_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     (SITE_DIR / "data.json").write_text(
         json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    # 每个点子一个可被搜索引擎收录的独立静态页 + sitemap.xml / robots.txt
+    build_idea_pages(data)
     return data
 
 

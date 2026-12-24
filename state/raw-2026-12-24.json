@@ -1,0 +1,1180 @@
+{
+ "sources": {
+  "Hacker News": {
+   "prefix": "HN",
+   "items": [
+    {
+     "title": "Shellvetica",
+     "url": "https://eieio.games/shellvetica/",
+     "heat": "877 分 · 125 评论",
+     "summary": "Hacker News · by samwho",
+     "_rank": 877
+    },
+    {
+     "title": "Moonshot Kimi 3.2 Flash",
+     "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+     "heat": "469 分 · 157 评论",
+     "summary": "Hacker News · by ma2kx",
+     "_rank": 469
+    },
+    {
+     "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+     "url": "https://news.ycombinator.com/item?id=51027707",
+     "heat": "325 分 · 144 评论",
+     "summary": "Hacker News · by stackghost",
+     "_rank": 325
+    },
+    {
+     "title": "Baldur's Gate II",
+     "url": "https://www.filfre.net/2026/12/baldurs-gate-ii/",
+     "heat": "324 分 · 170 评论",
+     "summary": "Hacker News · by doppp",
+     "_rank": 324
+    },
+    {
+     "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+     "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+     "heat": "308 分 · 150 评论",
+     "summary": "Hacker News · by hubraumhugo",
+     "_rank": 308
+    },
+    {
+     "title": "Air Force shoots down probable drone suspected of violating Finnish airspace",
+     "url": "https://yle.fi/a/74-20263893",
+     "heat": "295 分 · 319 评论",
+     "summary": "Hacker News · by robotswantdata",
+     "_rank": 295
+    },
+    {
+     "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+     "url": "https://github.com/erfanzar/inferrex",
+     "heat": "293 分 · 85 评论",
+     "summary": "Hacker News · by erfanzar",
+     "_rank": 293
+    },
+    {
+     "title": "Beating optimized CUDA with ordinary Rust",
+     "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+     "heat": "278 分 · 112 评论",
+     "summary": "Hacker News · by solaarphunk",
+     "_rank": 278
+    },
+    {
+     "title": "We are entering the software singularity",
+     "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+     "heat": "259 分 · 341 评论",
+     "summary": "Hacker News · by carnevalem",
+     "_rank": 259
+    },
+    {
+     "title": "C Appreciation: Curl",
+     "url": "https://aartaka.me/curl.html",
+     "heat": "155 分 · 45 评论",
+     "summary": "Hacker News · by todsacerdoti",
+     "_rank": 155
+    },
+    {
+     "title": "Ask HN: Books where one page holds what took you years to learn?",
+     "url": "https://news.ycombinator.com/item?id=51028704",
+     "heat": "133 分 · 135 评论",
+     "summary": "Hacker News · by yoda7marinated",
+     "_rank": 133
+    },
+    {
+     "title": "The UK Web Archive: continuing our work behind the scenes",
+     "url": "https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes",
+     "heat": "119 分 · 17 评论",
+     "summary": "Hacker News · by latein",
+     "_rank": 119
+    },
+    {
+     "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)",
+     "url": "http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html",
+     "heat": "116 分 · 29 评论",
+     "summary": "Hacker News · by hasheddan",
+     "_rank": 116
+    },
+    {
+     "title": "Paged Out Issue #10 [pdf]",
+     "url": "https://pagedout.institute/download/PagedOut_010.pdf",
+     "heat": "111 分 · 11 评论",
+     "summary": "Hacker News · by todsacerdoti",
+     "_rank": 111
+    },
+    {
+     "title": "What happened to SkyMall's IP addresses?",
+     "url": "https://quin.fyi/posts/skymall.html",
+     "heat": "110 分 · 32 评论",
+     "summary": "Hacker News · by todsacerdoti",
+     "_rank": 110
+    },
+    {
+     "title": "Why Tonga Is Betting on Underwater Volcano Power",
+     "url": "https://spectrum.ieee.org/tonga-offshore-geothermal",
+     "heat": "106 分 · 16 评论",
+     "summary": "Hacker News · by Brotikset",
+     "_rank": 106
+    },
+    {
+     "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+     "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+     "heat": "97 分 · 51 评论",
+     "summary": "Hacker News · by rtam07",
+     "_rank": 97
+    },
+    {
+     "title": "Inference engineering for decision models",
+     "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+     "heat": "97 分 · 9 评论",
+     "summary": "Hacker News · by philipkiely",
+     "_rank": 97
+    },
+    {
+     "title": "Is technological stagnation behind construction's poor productivity?",
+     "url": "https://www.construction-physics.com/p/is-technological-stagnation-behind",
+     "heat": "85 分 · 130 评论",
+     "summary": "Hacker News · by crescit_eundo",
+     "_rank": 85
+    },
+    {
+     "title": "The Technobenedictine Way",
+     "url": "https://longnow.org/ideas/digital-monasticism-benedict-john-last/",
+     "heat": "61 分 · 20 评论",
+     "summary": "Hacker News · by magoghm",
+     "_rank": 61
+    }
+   ]
+  },
+  "HN Show": {
+   "prefix": "HS",
+   "items": [
+    {
+     "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+     "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+     "heat": "308 分 · 150 评论",
+     "summary": "HN Show · by hubraumhugo",
+     "_rank": 308
+    },
+    {
+     "title": "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+     "url": "https://github.com/erfanzar/inferrex",
+     "heat": "293 分 · 85 评论",
+     "summary": "HN Show · by erfanzar",
+     "_rank": 293
+    },
+    {
+     "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+     "url": "https://mesmer.tools/free-tools/tts-generator",
+     "heat": "241 分 · 55 评论",
+     "summary": "HN Show · by mesmertech",
+     "_rank": 241
+    },
+    {
+     "title": "Show HN: Random Earth – Spin the globe and zoom in on a random place on Earth",
+     "url": "https://random.earth/",
+     "heat": "78 分 · 25 评论",
+     "summary": "HN Show · by kirchhoff",
+     "_rank": 78
+    },
+    {
+     "title": "Show HN: Paraph – Self-hosted Google Docs-style collaboration for Markdown",
+     "url": "https://github.com/mr-karan/paraph",
+     "heat": "68 分 · 12 评论",
+     "summary": "HN Show · by mr-karan",
+     "_rank": 68
+    },
+    {
+     "title": "Show HN: Dardo, a super fast open source Rust reimplementation of Skydive",
+     "url": "https://github.com/manurueda/dardo",
+     "heat": "59 分 · 21 评论",
+     "summary": "HN Show · by manurueda",
+     "_rank": 59
+    },
+    {
+     "title": "Show HN: Cubicles",
+     "url": "https://karimmaassen.com/cubicles/",
+     "heat": "49 分 · 23 评论",
+     "summary": "HN Show · by karimmaassen",
+     "_rank": 49
+    },
+    {
+     "title": "Show HN: A benchmark for Libc string/memory functions",
+     "url": "https://github.com/ClickHouse/libcBench",
+     "heat": "47 分 · 4 评论",
+     "summary": "HN Show · by zX41ZdbW",
+     "_rank": 47
+    },
+    {
+     "title": "Show HN: Counting tree rotations without rotating the tree",
+     "url": "https://enesunal.github.io/19states/",
+     "heat": "44 分 · 3 评论",
+     "summary": "HN Show · by enesunal",
+     "_rank": 44
+    },
+    {
+     "title": "Show HN: Elda – Erlang with a simpler syntax and a live-reloading shell",
+     "url": "https://github.com/otthe/elda",
+     "heat": "35 分 · 17 评论",
+     "summary": "HN Show · by makes",
+     "_rank": 35
+    },
+    {
+     "title": "Show HN: Recovering your data from an undocumented file format using only vizbin",
+     "url": "https://github.com/scottvr/vizbin",
+     "heat": "32 分 · 7 评论",
+     "summary": "HN Show · by ycombiredd",
+     "_rank": 32
+    },
+    {
+     "title": "Show HN: Kitbash-UI, UI component library for your software dev factories",
+     "url": "https://github.com/plattegruber/kitbash-ui",
+     "heat": "31 分 · 4 评论",
+     "summary": "HN Show · by pgruber",
+     "_rank": 31
+    }
+   ]
+  },
+  "GitHub Trending": {
+   "prefix": "GH",
+   "items": [
+    {
+     "title": "mlflow/mlflow",
+     "url": "https://github.com/mlflow/mlflow",
+     "heat": "14 stars today",
+     "summary": "Python · The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-"
+    },
+    {
+     "title": "pydantic/pydantic",
+     "url": "https://github.com/pydantic/pydantic",
+     "heat": "32 stars today",
+     "summary": "Python · Data validation using Python type hints"
+    },
+    {
+     "title": "apache/kafka",
+     "url": "https://github.com/apache/kafka",
+     "heat": "11 stars today",
+     "summary": "Java · Apache Kafka - A distributed event streaming platform"
+    },
+    {
+     "title": "solidjs/solid",
+     "url": "https://github.com/solidjs/solid",
+     "heat": "",
+     "summary": "TypeScript · A declarative, efficient, and flexible JavaScript library for building user interfaces."
+    },
+    {
+     "title": "sveltejs/svelte",
+     "url": "https://github.com/sveltejs/svelte",
+     "heat": "18 stars today",
+     "summary": "JavaScript · web development for the rest of us"
+    },
+    {
+     "title": "golang/go",
+     "url": "https://github.com/golang/go",
+     "heat": "45 stars today",
+     "summary": "Go · The Go programming language"
+    },
+    {
+     "title": "dmlc/xgboost",
+     "url": "https://github.com/dmlc/xgboost",
+     "heat": "5 stars today",
+     "summary": "C++ · Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark,"
+    },
+    {
+     "title": "vllm-project/vllm",
+     "url": "https://github.com/vllm-project/vllm",
+     "heat": "55 stars today",
+     "summary": "Python · A high-throughput and memory-efficient inference and serving engine for LLMs"
+    },
+    {
+     "title": "n8n-io/n8n",
+     "url": "https://github.com/n8n-io/n8n",
+     "heat": "137 stars today",
+     "summary": "TypeScript · Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations."
+    },
+    {
+     "title": "electron/electron",
+     "url": "https://github.com/electron/electron",
+     "heat": "43 stars today",
+     "summary": "C++ · Build cross-platform desktop apps with JavaScript, HTML, and CSS"
+    },
+    {
+     "title": "eslint/eslint",
+     "url": "https://github.com/eslint/eslint",
+     "heat": "4 stars today",
+     "summary": "JavaScript · Find and fix problems in your JavaScript code."
+    },
+    {
+     "title": "ruvnet/RuView",
+     "url": "https://github.com/ruvnet/RuView",
+     "heat": "676 stars today",
+     "summary": "Rust · π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video."
+    }
+   ]
+  },
+  "Product Hunt": {
+   "prefix": "PH",
+   "items": [
+    {
+     "title": "Pubbles",
+     "url": "https://www.producthunt.com/products/pubbles",
+     "heat": "",
+     "summary": "Shubhang Rajput · Annotate your screen super fast, right from your cursor"
+    },
+    {
+     "title": "Statefold",
+     "url": "https://www.producthunt.com/products/statefold-2",
+     "heat": "",
+     "summary": "Mohammed Farmaan · Run Claude Code, Codex and more in the cloud, on your plan"
+    },
+    {
+     "title": "Speechless",
+     "url": "https://www.producthunt.com/products/speechless-2",
+     "heat": "",
+     "summary": "Andy Tyler · Silent Dictation for Mac"
+    },
+    {
+     "title": "Playyy",
+     "url": "https://www.producthunt.com/products/playyy",
+     "heat": "",
+     "summary": "Zac Zuo · Create editable designs, decks & sites on one AI canvas"
+    },
+    {
+     "title": "RunEvr Collaborative Boards",
+     "url": "https://www.producthunt.com/products/runevr",
+     "heat": "",
+     "summary": "Zac Zuo · Interactive Boards for calls, review and collaboration"
+    },
+    {
+     "title": "Snugward",
+     "url": "https://www.producthunt.com/products/snugward",
+     "heat": "",
+     "summary": "Rushabh Yeole · Find leaked API keys on your Mac and clear out the junk"
+    },
+    {
+     "title": "Mistral 5",
+     "url": "https://www.producthunt.com/products/mistral-7b",
+     "heat": "",
+     "summary": "fmerian · Open-weight frontier models for agentic and coding workloads"
+    },
+    {
+     "title": "Bob",
+     "url": "https://www.producthunt.com/products/bob-6",
+     "heat": "",
+     "summary": "Nico Lumma · Open-source 3D engine your AI agent can drive"
+    },
+    {
+     "title": "Tabfall",
+     "url": "https://www.producthunt.com/products/tabfall",
+     "heat": "",
+     "summary": "Naval Bhandari · Falling guitar tab that listens to your real guitar"
+    },
+    {
+     "title": "Ideogram 4.6 Layerize",
+     "url": "https://www.producthunt.com/products/ideogram",
+     "heat": "",
+     "summary": "Rohan Chaubey · Turn any flat image into editable layers, text included"
+    },
+    {
+     "title": "Tesla Dive",
+     "url": "https://www.producthunt.com/products/tesla-dive",
+     "heat": "",
+     "summary": "Douglas Lacerda · Control your Mac from your Tesla, by touch or voice"
+    },
+    {
+     "title": "Osaurus for iPhone and iPad",
+     "url": "https://www.producthunt.com/products/osaurus",
+     "heat": "",
+     "summary": "Chris Messina · Call your agents running locally and have them call you back"
+    },
+    {
+     "title": "Devin for iPhone and iPad",
+     "url": "https://www.producthunt.com/products/devin-by-cognition",
+     "heat": "",
+     "summary": "Nico Lumma · Start, steer and merge coding agent work from your phone"
+    },
+    {
+     "title": "Things MCP",
+     "url": "https://www.producthunt.com/products/things",
+     "heat": "",
+     "summary": "Chris Messina · Let your AI assistant organize your to-dos in Things"
+    },
+    {
+     "title": "Claude 3D Builds",
+     "url": "https://www.producthunt.com/products/claude",
+     "heat": "",
+     "summary": "Surya · Describe an object and get a 3D model you can print"
+    }
+   ]
+  },
+  "B站热门": {
+   "prefix": "BL",
+   "items": [
+    {
+     "title": "现发团一致好评的冰版冷面！吃过一碗想两碗，根本停不下来~",
+     "url": "https://www.bilibili.com/video/BV12PUCzuE8C",
+     "heat": "88.9万播放",
+     "summary": "UP主 贾冰开饭啦 · 分区 美食制作 · "
+    },
+    {
+     "title": "《权御天下》经典开唱，洛天依联动实机来袭！",
+     "url": "https://www.bilibili.com/video/BV1cSUDzQEcY",
+     "heat": "60.9万播放",
+     "summary": "UP主 网易逆水寒 · 分区 国产动画 · 12月25日，洛天依跨次元步入江湖，2027国风线上演唱会燃爆开唱！ 👗权御天下同款古风打歌服、华美二创演出服与精美配饰等外观华丽登场 🎉除了联动外观，您甚至还"
+    },
+    {
+     "title": "电影里的菜都是真的吗？国宴大厨点评美食电影",
+     "url": "https://www.bilibili.com/video/BV1ocUQzVEa3",
+     "heat": "102.2万播放",
+     "summary": "UP主 影视飓风 · 分区 数码 · 眼花缭乱的刀工、让人直咽口水的美食，还有一言不合就摔盘子的主厨……电影里的厨房，现实中真是这样吗？这次，我们邀请到了国宴主厨林大厨，一起拉片美食电影，看看那些让"
+    },
+    {
+     "title": "【独家】《三体短篇集：平行之境》第1集 一天【12月国创】",
+     "url": "https://www.bilibili.com/video/BV17fUrz9E6v",
+     "heat": "230.5万播放",
+     "summary": "UP主 哔哩哔哩国创 · 分区 国产动画 · 在普通的一天，发生了一些不普通的大事..."
+    },
+    {
+     "title": "微光原创寓言·古埃及系列｜替法老疼的人",
+     "url": "https://www.bilibili.com/video/BV1LmSNzJEdQ",
+     "heat": "435.8万播放",
+     "summary": "UP主 微光丨Glimmer · 分区 人文历史 · 本故事为原创寓言，取材自古埃及真实的文物、习俗与神话，仅供故事欣赏，不视作典籍考据。 This is an original fable inspired by"
+    },
+    {
+     "title": "「玲珑心愿」特别纪念PV",
+     "url": "https://www.bilibili.com/video/BV11fUSzdEDQ",
+     "heat": "101.5万播放",
+     "summary": "UP主 明日方舟 · 分区 手机游戏 · 一片玲珑心上愿，且沐月华照梦圆。"
+    },
+    {
+     "title": "别在厨房偷吃东西！但不吃你就会饿死！",
+     "url": "https://www.bilibili.com/video/BV1wUUDzpEqh",
+     "heat": "39.9万播放",
+     "summary": "UP主 与山0v0 · 分区 单机游戏 · @耳朵有超能力 @蛙之歌 @小猪-0v0 游戏：老鼠游戏 喜欢本期内容！欢迎各位点赞！投币！充电！"
+    },
+    {
+     "title": "《最后的无上至尊》01",
+     "url": "https://www.bilibili.com/video/BV1ciUkzbEfN",
+     "heat": "67.3万播放",
+     "summary": "UP主 空山雨QVQ · 分区 影视剪辑 · 【叠个甲...纯动漫设定基础二创新剧情，不涉及任何小说剧情，骨王不是非人无感情向】 谁能想到，仅仅四名异乡来客，就攻陷了整个纳萨力克。 为了保护最后的家人，安兹"
+    },
+    {
+     "title": "根本没有这样的复联😭【复联5平行宇宙】",
+     "url": "https://www.bilibili.com/video/BV1pgUrztETz",
+     "heat": "343.3万播放",
+     "summary": "UP主 茶咩cc · 分区 搞笑 · "
+    },
+    {
+     "title": "「特别的一天」纪念录像2026",
+     "url": "https://www.bilibili.com/video/BV17QUUzkEUS",
+     "heat": "54.6万播放",
+     "summary": "UP主 明日方舟 · 分区 手机游戏 · 月亮会听到你的每一个小小心愿，将所有祝福洒向你身边。 阿米娅，生日快乐。"
+    },
+    {
+     "title": "最近有点爱上这鸭子了…",
+     "url": "https://www.bilibili.com/video/BV1P4UkzvE4f",
+     "heat": "127.6万播放",
+     "summary": "UP主 华南有志弹涂鱼 · 分区 美食记录 · @吃货绿毛鸭"
+    },
+    {
+     "title": "复联五观后感",
+     "url": "https://www.bilibili.com/video/BV1EnUXzJEnn",
+     "heat": "26.1万播放",
+     "summary": "UP主 抽象生活先生 · 分区 绘画 · "
+    },
+    {
+     "title": "群像的背后是更伟大的群像。",
+     "url": "https://www.bilibili.com/video/BV1u7UQzYEuc",
+     "heat": "53.5万播放",
+     "summary": "UP主 Coser小烨清 · 分区 仿妆cos · -"
+    },
+    {
+     "title": "【绝区零】听说哲要结婚，13个人冲进教堂抢婚！怎么一看见新娘就要退票？！",
+     "url": "https://www.bilibili.com/video/BV1NUUrzaEFL",
+     "heat": "53.2万播放",
+     "summary": "UP主 造梦的梦酱 · 分区 日常 · "
+    },
+    {
+     "title": "《万家一巷》第二回｜狮子坐头排",
+     "url": "https://www.bilibili.com/video/BV1HDUrzFEfD",
+     "heat": "125.9万播放",
+     "summary": "UP主 令狐本狐ovo · 分区 影视剪辑 · 说实话，第一回火了以后，我有点慌。 第一回打磨了很久，第二回却总想着趁大家还记得这条巷子，赶紧做出来。结果越急，改得越多，后半段推翻了好几遍。 上一回讲了一个七"
+    }
+   ]
+  },
+  "百度热榜": {
+   "prefix": "BD",
+   "items": [
+    {
+     "title": "努力让广大老干部生活幸福、老有所为",
+     "url": "https://www.baidu.com/s?wd=%E5%8A%AA%E5%8A%9B%E8%AE%A9%E5%B9%BF%E5%A4%A7%E8%80%81%E5%B9%B2%E9%83%A8%E7%94%9F%E6%B4%BB%E5%B9%B8%E7%A6%8F%E3%80%81%E8%80%81%E6%9C%89%E6%89%80%E4%B8%BA&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7904416 热度",
+     "summary": "全国老干部工作先进集体和先进个人表彰大会23日在京召开。习近平总书记作出重要指示，向全国广大老干部和老干部工作者致以问候，强调要“进一步加强离退休干部党的建设工作，强化政治引领、管理监督、激励关怀，扎实做好服务保障，努力让广大老干部生活幸福"
+    },
+    {
+     "title": "山西运城一化工厂爆炸 已致2人死亡",
+     "url": "https://www.baidu.com/s?wd=%E5%B1%B1%E8%A5%BF%E8%BF%90%E5%9F%8E%E4%B8%80%E5%8C%96%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8+%E5%B7%B2%E8%87%B42%E4%BA%BA%E6%AD%BB%E4%BA%A1&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7809139 热度",
+     "summary": "12月23日22时10分左右山西运城新绛经济技术开发区新绛德鑫化工有限公司发生爆炸，目前至少造成2人死亡。"
+    },
+    {
+     "title": "多地延长职工医保最低缴费年限",
+     "url": "https://www.baidu.com/s?wd=%E5%A4%9A%E5%9C%B0%E5%BB%B6%E9%95%BF%E8%81%8C%E5%B7%A5%E5%8C%BB%E4%BF%9D%E6%9C%80%E4%BD%8E%E7%BC%B4%E8%B4%B9%E5%B9%B4%E9%99%90&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7711814 热度",
+     "summary": "12月15日，‌河南省医保局‌调整‌职工医保最低缴费年限‌。近期‌多省份‌陆续出台政策，该年限向‌男30年、女25年‌统一，并要求满足‌实际缴费年限‌。"
+    },
+    {
+     "title": "高能同步辐射光源通过国家验收",
+     "url": "https://www.baidu.com/s?wd=%E9%AB%98%E8%83%BD%E5%90%8C%E6%AD%A5%E8%BE%90%E5%B0%84%E5%85%89%E6%BA%90%E9%80%9A%E8%BF%87%E5%9B%BD%E5%AE%B6%E9%AA%8C%E6%94%B6&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7616218 热度",
+     "summary": "大国重器上新！高能同步辐射光源23日通过国家验收正式运行，可穿透厚钢板，锁住百亿分之一秒的极速瞬间，能给高铁车轮内部探伤，也能研究电池老化机理，一起揭秘比太阳亮万亿倍的“超级X光机”。"
+    },
+    {
+     "title": "沈阳保洁大叔和高伟光合体拍广告",
+     "url": "https://www.baidu.com/s?wd=%E6%B2%88%E9%98%B3%E4%BF%9D%E6%B4%81%E5%A4%A7%E5%8F%94%E5%92%8C%E9%AB%98%E4%BC%9F%E5%85%89%E5%90%88%E4%BD%93%E6%8B%8D%E5%B9%BF%E5%91%8A&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7520660 热度",
+     "summary": "近日，“沈阳保洁大叔”与演员高伟光同框拍摄广告。两人梳着同款大背头、身穿黑色大衣，外形颇为相似。"
+    },
+    {
+     "title": "化工厂爆炸1公里外民房玻璃被震碎",
+     "url": "https://www.baidu.com/s?wd=%E5%8C%96%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B81%E5%85%AC%E9%87%8C%E5%A4%96%E6%B0%91%E6%88%BF%E7%8E%BB%E7%92%83%E8%A2%AB%E9%9C%87%E7%A2%8E&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7424285 热度",
+     "summary": "12月23日22时许，山西运城市新绛县一化工厂发生爆炸。附近一居民称，其住所距爆炸地约1公里，事发时感到强烈冲击波，以为发生地震。房屋门窗全碎，门变形无法打开，屋内不能住人，目前已去大队借宿。"
+    },
+    {
+     "title": "4架无人机抬棺上山 当地：不违反规定",
+     "url": "https://www.baidu.com/s?wd=4%E6%9E%B6%E6%97%A0%E4%BA%BA%E6%9C%BA%E6%8A%AC%E6%A3%BA%E4%B8%8A%E5%B1%B1+%E5%BD%93%E5%9C%B0%EF%BC%9A%E4%B8%8D%E8%BF%9D%E5%8F%8D%E8%A7%84%E5%AE%9A&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7331787 热度",
+     "summary": "近日，陕西镇巴县一村民因山区大雪、人手不足，花费1.6万元雇4架无人机将约900斤重的棺材吊运上山。当地称，飞手证件齐全且已报备，飞行高度未超120米，不违反规定。此事属主家与飞手的民间商业行为，无人机吊运原本多用于建材等货物运输。"
+    },
+    {
+     "title": "山西爆炸企业生产化学原料和化学制品",
+     "url": "https://www.baidu.com/s?wd=%E5%B1%B1%E8%A5%BF%E7%88%86%E7%82%B8%E4%BC%81%E4%B8%9A%E7%94%9F%E4%BA%A7%E5%8C%96%E5%AD%A6%E5%8E%9F%E6%96%99%E5%92%8C%E5%8C%96%E5%AD%A6%E5%88%B6%E5%93%81&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7233970 热度",
+     "summary": "12月23日22时许，山西运城市新绛县德鑫化工有限公司厂区发生爆炸，现场伴随较大火势与浓烟，周围多个建筑窗户被震碎。当地消防应急部门正调集周边救援力量赶赴现场增援。该公司成立于2010年，是一家以从事化学原料和化学制品制造业为主的企业。"
+    },
+    {
+     "title": "男子想一夜暴富 偷4万元彩票刮到天亮",
+     "url": "https://www.baidu.com/s?wd=%E7%94%B7%E5%AD%90%E6%83%B3%E4%B8%80%E5%A4%9C%E6%9A%B4%E5%AF%8C+%E5%81%B74%E4%B8%87%E5%85%83%E5%BD%A9%E7%A5%A8%E5%88%AE%E5%88%B0%E5%A4%A9%E4%BA%AE&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7138274 热度",
+     "summary": "12月22日，陕西西安警方通报一起盗窃案。嫌疑人因长期买彩票未中欠债，于12月7日凌晨撬门盗走经开区一彩票店价值4万余元的刮刮乐。此前，该男子在酒店将彩票刮了一夜，兑奖少得可怜后逃回老家。随后在民警与家属规劝下，其主动投案自首，目前已被刑拘"
+    },
+    {
+     "title": "刘德华演唱会唱嗨了忘记走位",
+     "url": "https://www.baidu.com/s?wd=%E5%88%98%E5%BE%B7%E5%8D%8E%E6%BC%94%E5%94%B1%E4%BC%9A%E5%94%B1%E5%97%A8%E4%BA%86%E5%BF%98%E8%AE%B0%E8%B5%B0%E4%BD%8D&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "7039378 热度",
+     "summary": "近日，刘德华演唱会唱嗨了忘记走位，被赖文慧一把拽走，一边被拽着还不忘拍手。"
+    },
+    {
+     "title": "航拍山西运城爆炸化工厂现场画面",
+     "url": "https://www.baidu.com/s?wd=%E8%88%AA%E6%8B%8D%E5%B1%B1%E8%A5%BF%E8%BF%90%E5%9F%8E%E7%88%86%E7%82%B8%E5%8C%96%E5%B7%A5%E5%8E%82%E7%8E%B0%E5%9C%BA%E7%94%BB%E9%9D%A2&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6943285 热度",
+     "summary": "12月23日22时10分左右，山西运城新绛经济技术开发区新绛德鑫化工有限公司发生爆炸，目前至少造成2人死亡。航拍山西运城爆炸化工厂现场画面，现场伴随较大火势与浓烟。"
+    },
+    {
+     "title": "“三亚最低气温0℃”不实",
+     "url": "https://www.baidu.com/s?wd=%E2%80%9C%E4%B8%89%E4%BA%9A%E6%9C%80%E4%BD%8E%E6%B0%94%E6%B8%A90%E2%84%83%E2%80%9D%E4%B8%8D%E5%AE%9E&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6847158 热度",
+     "summary": "三亚气象台辟谣：部分天气APP显示三亚最低温0℃不实，21日夜间最低14-19℃，气温后续回升，天气请认准官方预报。"
+    },
+    {
+     "title": "山西化工厂爆炸致5人失联、1人轻伤",
+     "url": "https://www.baidu.com/s?wd=%E5%B1%B1%E8%A5%BF%E5%8C%96%E5%B7%A5%E5%8E%82%E7%88%86%E7%82%B8%E8%87%B45%E4%BA%BA%E5%A4%B1%E8%81%94%E3%80%811%E4%BA%BA%E8%BD%BB%E4%BC%A4&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6751539 热度",
+     "summary": "12月23日22时10分左右，山西省新绛经济技术开发区德鑫化工有限公司发生爆炸，造成5名工人失联、1名工人轻伤。目前现场救援、医疗救治有序进行，事故原因正在进一步调查中。"
+    },
+    {
+     "title": "女子从床上被掳走 遭17名教官虐待",
+     "url": "https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E4%BB%8E%E5%BA%8A%E4%B8%8A%E8%A2%AB%E6%8E%B3%E8%B5%B0+%E9%81%AD17%E5%90%8D%E6%95%99%E5%AE%98%E8%99%90%E5%BE%85&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6668137 热度",
+     "summary": "2025年10月14日凌晨，李璇在湖北襄阳因做陪玩被父送重庆戒瘾机构关押159天，遭17名教官虐待殴打，随后报警。目前警方已对李璇遭殴打案刑事立案并开庭审理，其父花4万送戒网瘾称后悔。"
+    },
+    {
+     "title": "9岁男孩得知邻居爷爷去世：惊讶后哭了",
+     "url": "https://www.baidu.com/s?wd=9%E5%B2%81%E7%94%B7%E5%AD%A9%E5%BE%97%E7%9F%A5%E9%82%BB%E5%B1%85%E7%88%B7%E7%88%B7%E5%8E%BB%E4%B8%96%EF%BC%9A%E6%83%8A%E8%AE%B6%E5%90%8E%E5%93%AD%E4%BA%86&sa=fyb_news&rsv_dl=fyb_news",
+     "heat": "6565823 热度",
+     "summary": "近日，一段9岁男孩得知邻居爷爷离世的视频引发关注。男孩一开始对“不在了”感到茫然，在知晓爷爷因病去世后瞬间情绪崩溃。出殡抬棺时，他站在大人身后，用衣服遮住脸默默落泪。"
+    }
+   ]
+  },
+  "Google Trends US": {
+   "prefix": "GT",
+   "items": [
+    {
+     "title": "trail blazers vs celtics",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "2000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "travis barker and kourtney kardashian",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "2000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "spurs vs nets",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "10000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "jazz vs knicks",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "5000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "stanford vs oregon state",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "10000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "rockets vs 76ers",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "5000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "jade chan blind one eye",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "500+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "home alone streaming",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "1000+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "paul giamatti",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "200+ 搜索",
+     "summary": "相关新闻："
+    },
+    {
+     "title": "judge",
+     "url": "https://trends.google.com/trending/rss?geo=US",
+     "heat": "5000+ 搜索",
+     "summary": "相关新闻："
+    }
+   ]
+  },
+  "V2EX 热门": {
+   "prefix": "VX",
+   "items": [
+    {
+     "title": "你们真的分得清 ai 的强弱吗?",
+     "url": "https://www.v2ex.com/t/1266813",
+     "heat": "198 回复",
+     "summary": "节点 程序员 · 每天都有\"发现 xxxx 降智了\",\"xxxx 不如 xxx\"之类的对比言论.内容说得有理有据有模有样,一副看透底层,尽在掌握的样子. 我想起一句话:\"以绝大多数人的努力程度还不到"
+    },
+    {
+     "title": "A6API：每天可领 1000 万 token，万家商家比价，留言 ID 再加 1000 万",
+     "url": "https://www.v2ex.com/t/1266936",
+     "heat": "174 回复",
+     "summary": "节点 推广 · 开门见山：这是我自己做的站，推广帖，不感兴趣直接划走就行。 这次主要更新免费额度：注册后每天可以在站内领取 1000 万 token 先试用。在本帖留言你的 A6API 用户编号，"
+    },
+    {
+     "title": "两个月前还在劝大家别换车，昨天老婆给我换了辆 SU7",
+     "url": "https://www.v2ex.com/t/1266945",
+     "heat": "169 回复",
+     "summary": "节点 问与答 · 前情提要：[考虑再三，我发现，不换车最省钱](https://www.v2ex.com/t/1248672) 本来我是计划 all in QQQ，骑电动车上下班，能省就省，早日实现"
+    },
+    {
+     "title": "相亲对象说我不会来事",
+     "url": "https://www.v2ex.com/t/1266868",
+     "heat": "153 回复",
+     "summary": "节点 生活 · 今年的冬天，不知为何，格外寒冷。 前几年，我的电脑还在卧室里面放着，客厅炉子生上火后，把卧室门打开就行了。今年实在扛不住，早早就把电脑搬了出来。幸好客厅足够大，炉子北边是我小小的工"
+    },
+    {
+     "title": "今年你换手机了吗？",
+     "url": "https://www.v2ex.com/t/1266857",
+     "heat": "123 回复",
+     "summary": "节点 问与答 · 公司强制不允许使用水果设备，给了华为的优惠券，但是对于换机而已九牛一毛，远不如平台优惠划算。 顶着巨大的逆反心理换了小米 18 pro，幸好碰到了一家线下店搞活动：国补券 + 以旧"
+    },
+    {
+     "title": "做了个换发型换五官的 app 上架后曝光量为 0",
+     "url": "https://www.v2ex.com/t/1266877",
+     "heat": "101 回复",
+     "summary": "节点 分享创造 · ### 1 实现效果 3 年前的想法，最近终于做出来了，看了几十篇论文，改了几十稿，最后还是借助强大的 Gemini neno 完整实现了并且上架了，但是感觉有点落寞，费了天大的劲"
+    },
+    {
+     "title": "[HyperAPI 中转站]的老友们来领鸡蛋了，评论留 ID，送$15 体验额度",
+     "url": "https://www.v2ex.com/t/1266858",
+     "heat": "96 回复",
+     "summary": "节点 推广 · 站点： https://hyperapi.cc 欢迎加 QQ 群一起交流：1095326876"
+    },
+    {
+     "title": "再一次被学历卡了",
+     "url": "https://www.v2ex.com/t/1266890",
+     "heat": "89 回复",
+     "summary": "节点 问与答 · 一面线上都聊得很好，这家工资也给的 3 到 4w 然后 14 薪，然后到了发现公司确实很大肉眼可见的很可以，然后就是先填登记表，我简历写的吉林大学四年本科，实际是自考，填写的时候我"
+    }
+   ]
+  },
+  "少数派": {
+   "prefix": "SP",
+   "items": [
+    {
+     "title": "从习惯养成的视角，重新设计 2027 年的「年度计划」",
+     "url": "https://sspai.com/post/120381",
+     "heat": "",
+     "summary": "目标就是用来实现的。计划就是用来完成的。 查看全文"
+    },
+    {
+     "title": "怀旧手记｜东芝 Portege：从 3010CT 到 R500，东芝上演的两次「世界最轻薄」",
+     "url": "https://sspai.com/post/119597",
+     "heat": "",
+     "summary": "从东芝到夏普，Portege 系列的定义一直未曾改变——为那些要求最薄、最轻、极致移动性的人设计。 查看全文"
+    },
+    {
+     "title": "使用 iPhone Duo 30 天后，我为什么更少使用我的 iPad",
+     "url": "https://sspai.com/post/120623",
+     "heat": "",
+     "summary": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文"
+    },
+    {
+     "title": "派早报：《塞尔达传说》真人电影预告公布等",
+     "url": "https://sspai.com/post/121293",
+     "heat": "",
+     "summary": "小米发布 REDMI Note 18 系列，华硕 ROG 发布 CES 2027 OLED 显示器等。 查看全文"
+    },
+    {
+     "title": "社区速递 171｜iPhone Duo、宜家星星灯与派友们的年度使用数据",
+     "url": "https://sspai.com/post/121233",
+     "heat": "",
+     "summary": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文"
+    },
+    {
+     "title": "App+1｜lil babel：集不同语言的独特表达，建大同世界的小巴别塔",
+     "url": "https://sspai.com/post/120416",
+     "heat": "",
+     "summary": "在这个遍地大模型、追求大结果的大时代，我希望用小小的方式建造一座小小的巴别塔。 查看全文"
+    },
+    {
+     "title": "回顾 2026 这一年，我的远程工作、开源与商业化",
+     "url": "https://sspai.com/post/121051",
+     "heat": "",
+     "summary": "我时常在想，AI 时代，到底是人决定了上限，还是 AI 决定了上限？ 查看全文"
+    },
+    {
+     "title": "派早报：OpenAI 推出 Voyager 计划与 GPT-Ada 等",
+     "url": "https://sspai.com/post/121210",
+     "heat": "",
+     "summary": "少数派的近期动态给Apple的2026打分，请你一起参与。立刻前往兼顾随身阅读与自主开发的4.7英寸墨水屏设备小纸Pico现货上架少数派。前往购买你可能错过的文章一起盘算盘算，2026到底哪家盘划算？ ... 查看全文"
+    }
+   ]
+  },
+  "IT之家": {
+   "prefix": "IT",
+   "items": [
+    {
+     "title": "已在火星工作 5253 天，NASA“好奇号”超越“机遇号”成服役时间最长的火星车",
+     "url": "https://www.ithome.com/1/046/625.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，美国宇航局（NASA）的“好奇号”（Curiosity）火星车刚刚刷新了一项太空探索纪录。 当地时间 12 月 23 日， “好奇号”在火星上的工作时间达到 5112 个火星日，超越了“机遇号”（Opportunity）保持的 5111 个火星日的纪录，成为迄今服役时间最长的火星车。 "
+    },
+    {
+     "title": "IT早报 1224：雷军称手机市场竞争难度远超汽车；黄仁勋回应英伟达为何不立接班人；B站年度弹幕公布“懂你意思”；保时捷回应“20 多万开上二手 718”...",
+     "url": "https://www.ithome.com/1/046/624.htm",
+     "heat": "",
+     "summary": "“IT早报”时间，大家好，现在是 2026 年 12 月 24 日星期四，今天的重要科技资讯有： 1. 小米雷军称中国手机市场“最离谱”，竞争复杂度和难度远超汽车行业 小米创办人、董事长兼 CEO 雷军近期在访谈中谈及了手机市场和汽车市场。他表示，苹果、三星、华为都是这个星球上的科技巨头，竞争的难度特别高。他随后谈到了"
+    },
+    {
+     "title": "小鹏汽车股价大涨 13% 当天，副董事长顾宏地减持 200 万股套现约 7930 万港元",
+     "url": "https://www.ithome.com/1/046/623.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，美国证券交易委员会（SEC）披露的最新文件显示，小鹏汽车副董事长兼联席总裁顾宏地（Brian Gu）于 12 月 21 日在港股市场出售了 200 万股小鹏汽车 A 类普通股，套现约 7,930 万港元 （IT之家注：现汇率约合 6,795.2 万元人民币） ，而当天小鹏汽车股价大涨 "
+    },
+    {
+     "title": "美参议员警告 Meta、谷歌、OpenAI、SpaceXSI：不得报复“吹哨人”",
+     "url": "https://www.ithome.com/1/046/622.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，据路透社报道，当地时间 23 日，美国康涅狄格州民主党籍联邦参议员理查德 · 布卢门撒尔透露，自己已分别致信 Meta、谷歌、OpenAI 和 SpaceXSI 的 CEO，警告四家公司 不得打击报复“吹哨人” ，也不得设法阻挠举报人配合国会调查。 布卢门撒尔明年将按计划出任参议院一个"
+    },
+    {
+     "title": "Claude Code 之父切尔尼公开最新工作流，亲授 12 项 AI 使用心得",
+     "url": "https://www.ithome.com/1/046/621.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，Claude Code 创建者鲍里斯 · 切尔尼（Boris Cherny）今天（12 月 24 日）在 X 平台发布推文，系统梳理自己当下使用 Claude Code 的方法。 他坦言，如今的用法与一年前相比已大不相同。 截至 IT 之家发稿前，该组推文浏览量超过 190 万次。 使"
+    },
+    {
+     "title": "特斯拉收购德国机床制造商埃马克部分资产获批，涉及人形机器人生产设备",
+     "url": "https://www.ithome.com/1/046/620.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，据 MLex 当地时间 12 月 23 日报道，德国联邦卡特尔局（Bundeskartellamt）当天宣布，已在为期一个月的审查期限内，批准特斯拉收购德国机床制造商埃马克（EMAG）集团的部分资产。 此次收购涉及用于金属工件制造及电化学加工的生产系统和高精度机床，以及激光加工设备等。"
+    },
+    {
+     "title": "SK 海力士官宣超 13 万亿韩元投资计划，加码 AI 与半导体基金",
+     "url": "https://www.ithome.com/1/046/619.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，今天（24 日）早间，据韩媒 News1 报道，SK 海力士计划明年向“AI 与半导体基金”出资约 13.4 万亿韩元 （IT之家注：现汇率约合 673.62 亿元人民币） ，以分享 AI 产业长期增长的成果，提高投资回报。 韩国金融监督院电子披露系统当天披露的信息显示，SK 海力士董"
+    },
+    {
+     "title": "特斯拉高管段鹏飞透露：Cybercab 将支持“指哪开哪”",
+     "url": "https://www.ithome.com/1/046/618.htm",
+     "heat": "",
+     "summary": "IT之家 12 月 24 日消息，在特斯拉 向首位私人车主交付 Cybercab 无人驾驶汽车 后不久，该公司自动驾驶业务负责人段鹏飞（Phil Duan）透露，特斯拉计划推出一项新功能，允许车主通过点击中控屏指定车辆行驶或停放的位置。 Cybercab 首位私人车主马特 · 霍尔姆（Matt Holm）此前在 X 平"
+    }
+   ]
+  },
+  "爱范儿": {
+   "prefix": "IF",
+   "items": [
+    {
+     "title": "让 ChatGPT 给你写一封年终信，可能是今年最流行的赛博算命",
+     "url": "https://www.ifanr.com/1704107?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "这个年末，AI 有话对你说 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "揭榜｜爱范儿 2026 明日产品榜单 Tomorrow’s Product Awards 2026｜人工智能",
+     "url": "https://www.ifanr.com/1704092?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "我们相信，真正值得期待的技术进步，应当让人拥有更多选择生活的自由，以及创造新事物的勇气。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "AIVA ME7：当周更的大模型，遇上急不得的造车",
+     "url": "https://www.ifanr.com/1704029?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "专为 AI 造的车，绝对不能是一台「速成车」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "GPT-Ada 发布后，普通人花 200 美元买到顶级 AI 的时代结束了",
+     "url": "https://www.ifanr.com/1704005?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "此刻大概是 AI 平权最短暂、也最美好的一个阶段了。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "人类首次！星舰实现「一塔双捕」，火箭完全复用时代正在到来",
+     "url": "https://www.ifanr.com/1703952?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "高频通勤成为可能，人类离多星球物种更近一步 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "我用了一周 ChatGPT 手表，AI 让我的 Apple Watch 重获新生｜AI 器物志",
+     "url": "https://www.ifanr.com/1703895?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "Apple Watch ，完美的 AI 随身终端 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "揭榜｜爱范儿 2026 明日产品榜单 Tomorrow’s Product Awards 2026｜消费电子",
+     "url": "https://www.ifanr.com/1703844?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "我们相信，真正值得期待的技术进步，应当让人拥有更多选择生活的自由，以及创造新事物的勇气。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    },
+    {
+     "title": "预售 25 万元起，「豆包上车」后，AIVA ME7 想让 AI 接管你的出行",
+     "url": "https://www.ifanr.com/1703823?utm_source=rss&utm_medium=rss&utm_campaign",
+     "heat": "",
+     "summary": "通用大模型的新载体。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。"
+    }
+   ]
+  },
+  "App Store 免费榜": {
+   "prefix": "AS",
+   "items": [
+    {
+     "title": "Trump Accounts: Official App",
+     "url": "https://apps.apple.com/us/app/trump-accounts-official-app/id6767364919",
+     "heat": "免费榜第 1",
+     "summary": "U.S. Department of the Treasury"
+    },
+    {
+     "title": "frenzy - friends only",
+     "url": "https://apps.apple.com/us/app/frenzy-friends-only/id6753807741",
+     "heat": "免费榜第 2",
+     "summary": "Fire Apps Ltd"
+    },
+    {
+     "title": "Muse from Meta",
+     "url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601",
+     "heat": "免费榜第 3",
+     "summary": "Meta Platforms, Inc."
+    },
+    {
+     "title": "TikTok Pro - Events",
+     "url": "https://apps.apple.com/us/app/tiktok-pro-events/id6741796873",
+     "heat": "免费榜第 4",
+     "summary": "TikTok Ltd."
+    },
+    {
+     "title": "ChatGPT",
+     "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+     "heat": "免费榜第 5",
+     "summary": "OpenAI OpCo, LLC"
+    },
+    {
+     "title": "PineDrama - Short Dramas",
+     "url": "https://apps.apple.com/us/app/pinedrama-short-dramas/id6754134922",
+     "heat": "免费榜第 6",
+     "summary": "TikTok Ltd."
+    },
+    {
+     "title": "Claude by Anthropic",
+     "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+     "heat": "免费榜第 7",
+     "summary": "Anthropic PBC"
+    },
+    {
+     "title": "Shop: Track, Pay, Discover",
+     "url": "https://apps.apple.com/us/app/shop-track-pay-discover/id1223471316",
+     "heat": "免费榜第 8",
+     "summary": "Shopify Inc."
+    },
+    {
+     "title": "Vinted: Pre-loved marketplace",
+     "url": "https://apps.apple.com/us/app/vinted-pre-loved-marketplace/id632064380",
+     "heat": "免费榜第 9",
+     "summary": "Vinted Limited"
+    },
+    {
+     "title": "CapCut: Video & Photo Editor",
+     "url": "https://apps.apple.com/us/app/capcut-video-photo-editor/id1500855883",
+     "heat": "免费榜第 10",
+     "summary": "Bytedance Pte. Ltd"
+    }
+   ]
+  },
+  "知乎热榜": {
+   "prefix": "ZH",
+   "items": [
+    {
+     "title": "山西运城新绛县一厂区发生爆炸，造成 5 人失联、 1 人轻伤，目前情况怎么样？爆炸原因可能是什么？",
+     "url": "https://www.zhihu.com/question/2119213703216227419",
+     "heat": "729 万热度",
+     "summary": "记者从现场救援指挥部了解到，2026 年 12 月 23 日 22 时 10 分左右，山西省新绛经济技术开发区德鑫化工有限公司发生爆炸，造成 5 名工人失联、 1 名工人轻伤。 目前现场救援、医疗救治有序进行，事故原因正在进一步调查中。山西新绛一化工厂发生爆炸 造成 5 人失联、"
+    },
+    {
+     "title": "为什么 DeepSeek Harness 热门插件 DSH Go 作者被 GitHub 封号？有解决办法吗？",
+     "url": "https://www.zhihu.com/question/2119188461471256601",
+     "heat": "317 万热度",
+     "summary": "12 月 23 日，DeepSeek Harness 生态中最受欢迎的第三方插件之一 DSH Go，突然在 GitHub 上消失，访问项目仓库直接显示 404。 DSH Go 是一款可以让用户在手机上运行 DeepSeek Harness 、 Claude Code 和 Code"
+    },
+    {
+     "title": "为什么古人名字可以叫夫差、勾践、庆忌、要离，和现在名字完全不一样？",
+     "url": "https://www.zhihu.com/question/28484391",
+     "heat": "302 万热度",
+     "summary": ""
+    },
+    {
+     "title": "31 岁女子做游戏陪玩被父亲送戒瘾机构，机构及父母或担何责？为何子女已成年，有些父母仍要干涉其人生？",
+     "url": "https://www.zhihu.com/question/2119111765422367334",
+     "heat": "248 万热度",
+     "summary": "李璇房间那扇被撬开的窗 2025 年 10 月 14 日凌晨 2 点，湖北省襄阳市的一个农家小院里，55 岁的李伟群坐在轮椅上，看着几个陌生人撬开女儿的窗户，把她从床上抬走。李伟群全程没有阻拦——人正是他花钱请来的。直到 159 天后，女儿李璇从戒网瘾机构出来，独自坐高铁从重庆返"
+    },
+    {
+     "title": "武汉多所学校用 AI 改作业，十几分钟就能改完全班，准确率高达 90%，这种模式靠谱吗？能给老师减负吗？",
+     "url": "https://www.zhihu.com/question/2119033158502986916",
+     "heat": "176 万热度",
+     "summary": "几声轻响，40 多份物理作业，不到 10 分钟就能完成扫描、批改全流程。12 月 21 日，武汉市第六十四中学，八年级（19）班物理教师张文虎将课堂收齐的全班作业交由智能作业批改系统处理。一摞纸质作业经由高拍仪逐份扫描，系统自动完成判分、错题标注，完整留存批改痕迹。放在以往，这两"
+    },
+    {
+     "title": "刘国梁 16 岁女儿刘宇婕获女子欧巡全卡，她的高尔夫实力大概是什么水平，未来可能打职业吗？",
+     "url": "https://www.zhihu.com/question/2118715350120526329",
+     "heat": "166 万热度",
+     "summary": "16 岁刘宇婕拿到 2027 赛季女子欧巡全卡，她的高尔夫生涯面临选择。 北京时间 12 月 21 日，摩洛哥马拉喀什，女子欧巡资格赛事收官。16 岁的刘宇婕在最后一洞推进小鸟球，五轮交出 69 杆、 70 杆、 74 杆、 69 杆、 70 杆，总成绩低于标准杆 11 杆，并列"
+    },
+    {
+     "title": "马拉多纳死亡案 6 名医护被判过失杀人罪获刑 3 至 10 年，该判罚核心依据是什么？",
+     "url": "https://www.zhihu.com/question/2118878249480632084",
+     "heat": "163 万热度",
+     "summary": "据 @CCTV 国际时讯 消息，阿根廷布宜诺斯艾利斯省圣伊西德罗法院 12 月 22 日就足球名宿迭戈·马拉多纳死亡案件作出裁决，其医疗团队 6 名成员被判过失杀人罪成立，量刑 3 年至 10 年不等。 2020 年 11 月 25 日，马拉多纳在位于布宜诺斯艾利斯省蒂格雷的住所"
+    },
+    {
+     "title": "郑州两孩子确诊肾衰竭，医生称其饮食不健康经常熬夜，饮食生活习惯是肾衰的直接原因吗？家长该如何引导？",
+     "url": "https://www.zhihu.com/question/2111396490602201748",
+     "heat": "158 万热度",
+     "summary": "近日有媒体报道，河南郑州一名肾内科医生的诊室里接连接诊了两名肾衰竭的孩子，一名 9 岁、一名 16 岁，两名患者生活习惯高度相似：父母工作忙，常让孩子点外卖，饮料、炸鸡、汉堡不断，加上经常熬夜打游戏，多重因素加重了身体负担。目前 16 岁患者已进行急诊透析治疗。 儿童肾脏损伤增多"
+    },
+    {
+     "title": "身体不舒服了，使劲饿一下，就感觉到会好多，饥饿对健康有好处吗？",
+     "url": "https://www.zhihu.com/question/2113395296172519713",
+     "heat": "152 万热度",
+     "summary": "身体不舒服了，使劲饿一下，就感觉到会好多。"
+    },
+    {
+     "title": "如何看待复旦大学「高悦」和「李福明」被指出分别利用随机数生成和公式造假《Nature》系列论文？",
+     "url": "https://www.zhihu.com/question/2117071962992271562",
+     "heat": "145 万热度",
+     "summary": "2026 年 12 月 10 日，Blacklight 发布报告，将高分子科学系高悦教授的《Nature》论文列入清单。报告称，图 5a 的 12,005 个库仑效率值可用 NumPy 正态随机数生成。12 月 16 号，公众号文章曝出论文问题。12 月 17 日，「耿同学讲故事"
+    },
+    {
+     "title": "河南景区、加油站等纷纷尝试「胖东来化」，这股风潮为何集中出现在河南？是行业竞争倒逼出的经营转型吗？",
+     "url": "https://www.zhihu.com/question/2118972799956152757",
+     "heat": "131 万热度",
+     "summary": "2026 年国庆假期，京港澳高速原阳服务区，单日进来近六万人次，是平日的两倍多。有人专门拐进来，就为洗个热水澡，把换下来的衣服洗了。 一个跑了二十多年长途的司机说，他来过一百多回，有时候宁可绕一段路，也要进来吃口饭再走。 这个服务区在郑州北边，2008 年开业起就有免费洗浴，后来"
+    },
+    {
+     "title": "成都市民捞鱼发现古钱币，官方呼吁捡拾市民主动上交，逾期将依法追究责任，对此，你怎么看？",
+     "url": "https://www.zhihu.com/question/2118671348075713768",
+     "heat": "111 万热度",
+     "summary": "12 月 21 日，四川天府新区相关部门发布联合公告，经专家鉴定，市民在成都华阳街道发现的古钱币为唐代铜钱，属一般文物。官方呼吁捡拾市民于 2026 年 12 月 31 日前主动上交，逾期将依法追究责任。‌‌成都市民下河捞鱼挖出古钱币，官方回应：未主动上交将追责"
+    },
+    {
+     "title": "中国半导体行业呼吁业界放弃幻想、团结协同发展，当前我国半导体行业发展现状具体如何？",
+     "url": "https://www.zhihu.com/question/2119010909972719116",
+     "heat": "109 万热度",
+     "summary": "中国半导体行业协会公开发声，呼吁业界同仁不要再抱有任何幻想，外部挑战越大越要坚定信心、团结协同发展。在外部管制持续收紧的背景下，国内半导体产业链上下游可以通过哪些具体方式实现高效协同突破？ 引用来源：中国半导体行业协会：恳请政府采取必要、有力的反制措施"
+    },
+    {
+     "title": "杭州一女子冬天不开地暖，靠邻居家的热量也能维持 17 度室温，住在中间楼层真的能「蹭」到邻居家的地暖吗？",
+     "url": "https://www.zhihu.com/question/2118990289109115006",
+     "heat": "107 万热度",
+     "summary": "杭州的冬天，湿冷是钻进骨头里的。 今年入冬后，家住城东某精装小区的陈女士，却做了一个让朋友意外的决定：家里的地暖暂时不开，先靠邻居家的热量过冬。 「一开始只是试着关了几天，没想到室内并没有想象中那么冷。」 陈女士告诉记者，她家住在中间楼层，上下左右都有住户。每年一入冬，楼上邻居就"
+    },
+    {
+     "title": "如何评价 2027 广州零模语文作文题目：「马车制造专业」毕业那天，汽车已经发明出来了？",
+     "url": "https://www.zhihu.com/question/2118336418917438345",
+     "heat": "105 万热度",
+     "summary": "如图，作为一道漫画题，讽刺在汽车时代仍固守马车专业，也探讨时代发展与个人技能滞后。可作为一个大学生来说，我感觉出题人只是在将一个时代问题扁平化，为出题而出题。它假装是深刻的「时代问题」漫画，但可接受的考试答案很可能是平庸的陈词滥调，在我看来，只是「宏大叙事伪装下的浅薄」。 我的表"
+    }
+   ]
+  },
+  "贴吧热议": {
+   "prefix": "TB",
+   "items": [
+    {
+     "title": "山西运城一厂区发生爆炸",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377001&topic_name=%E5%B1%B1%E8%A5%BF%E8%BF%90%E5%9F%8E%E4%B8%80%E5%8E%82%E5%8C%BA%E5%8F%91%E7%94%9F%E7%88%86%E7%82%B8",
+     "heat": "207 万讨论",
+     "summary": "山西省运城市新绛县一厂区发生爆炸，现场火势较大并伴有浓烟，周边多个建筑窗户被震碎，当地消防、应急部门已调集救援力量赶赴现场增援。"
+    },
+    {
+     "title": "做题王你的解法变基础了",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376830&topic_name=%E5%81%9A%E9%A2%98%E7%8E%8B%E4%BD%A0%E7%9A%84%E8%A7%A3%E6%B3%95%E5%8F%98%E5%9F%BA%E7%A1%80%E4%BA%86",
+     "heat": "179 万讨论",
+     "summary": "吧友玩梗“做题王，你的解法越来越基础了”，那个只顾埋头刷题的少年，因为有了在意的人，开始愿意为她慢下来。"
+    },
+    {
+     "title": "BLG发布和Bin续约预告",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376872&topic_name=BLG%E5%8F%91%E5%B8%83%E5%92%8CBin%E7%BB%AD%E7%BA%A6%E9%A2%84%E5%91%8A",
+     "heat": "150 万讨论",
+     "summary": "BLG发布和Bin续约预告，未透露合同年限及具体条款，将最终答案留到了平安夜。"
+    },
+    {
+     "title": "发个年度打分贴",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374794&topic_name=%E5%8F%91%E4%B8%AA%E5%B9%B4%E5%BA%A6%E6%89%93%E5%88%86%E8%B4%B4",
+     "heat": "122 万讨论",
+     "summary": "2026年，总有一样你想拉上吧友一起评。一部番、一场比赛、一个梗都行。挑一个发帖，你来出题，吧友打分！"
+    },
+    {
+     "title": "今年这些互联网大事，你还记得几个？",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376915&topic_name=%E4%BB%8A%E5%B9%B4%E8%BF%99%E4%BA%9B%E4%BA%92%E8%81%94%E7%BD%91%E5%A4%A7%E4%BA%8B%EF%BC%8C%E4%BD%A0%E8%BF%98%E8%AE%B0%E5%BE%97%E5%87%A0%E4%B8%AA%EF%BC%9F",
+     "heat": "120 万讨论",
+     "summary": "从“啊？有这事？”到“年度大活”，一起给今年的互联网大事打个分。"
+    },
+    {
+     "title": "2027写给吧主的心愿帖",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376781&topic_name=2027%E5%86%99%E7%BB%99%E5%90%A7%E4%B8%BB%E7%9A%84%E5%BF%83%E6%84%BF%E5%B8%96",
+     "heat": "98 万讨论",
+     "summary": "“吧主，新的一年，我希望…”，每个经常逛吧的人，心里或许都藏着一些对这个吧的期待。新的一年，你希望这里发生哪些变化？又有哪些美好值得延续？带话题 #写给吧主的心愿帖# 发帖，@吧主，快来写下你对这个吧的新年期待，愿2027年回来还愿的就是你！"
+    },
+    {
+     "title": "疑似起点作者凌晨挂吧友",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376910&topic_name=%E7%96%91%E4%BC%BC%E8%B5%B7%E7%82%B9%E4%BD%9C%E8%80%85%E5%87%8C%E6%99%A8%E6%8C%82%E5%90%A7%E5%8F%8B",
+     "heat": "76 万讨论",
+     "summary": "楼主在《同时穿越：从诡秘开始的命途行者》书评吐槽“无女主理由牵强”，遭作者凌晨发小作文并被读者围攻，引吧友抱不平。"
+    },
+    {
+     "title": "上海吧友进入citywalk时代",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376964&topic_name=%E4%B8%8A%E6%B5%B7%E5%90%A7%E5%8F%8B%E8%BF%9B%E5%85%A5citywalk%E6%97%B6%E4%BB%A3",
+     "heat": "68 万讨论",
+     "summary": "吧友吐槽上海打车难不如步行，人在上海已进入citywalk时代。"
+    },
+    {
+     "title": "半导体协会呼吁反制美芯片法案",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376853&topic_name=%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%8D%8F%E4%BC%9A%E5%91%BC%E5%90%81%E5%8F%8D%E5%88%B6%E7%BE%8E%E8%8A%AF%E7%89%87%E6%B3%95%E6%A1%88",
+     "heat": "52 万讨论",
+     "summary": "中国半导体行业协会发布声明，针对美国通过的极端芯片出口管制法案，正式发出反制呼吁。"
+    },
+    {
+     "title": "吧友实测坦克世界炮弹非正态",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376869&topic_name=%E5%90%A7%E5%8F%8B%E5%AE%9E%E6%B5%8B%E5%9D%A6%E5%85%8B%E4%B8%96%E7%95%8C%E7%82%AE%E5%BC%B9%E9%9D%9E%E6%AD%A3%E6%80%81",
+     "heat": "39 万讨论",
+     "summary": "“坦克世界吧”数据大佬分析2009万发WoTStat实弹记录，提出“八级台阶”径向散布模型，推翻正态分布与越近越密说法，并给出公式与阶梯图。"
+    },
+    {
+     "title": "做题王是什么梗",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376922&topic_name=%E5%81%9A%E9%A2%98%E7%8E%8B%E6%98%AF%E4%BB%80%E4%B9%88%E6%A2%97",
+     "heat": "36 万讨论",
+     "summary": "做题王是什么梗？解法越讲越基础，是开窍还是恋爱脑？一句“这样她才能懂啊”，让老梗翻红。"
+    },
+    {
+     "title": "书评出圈到底碍着谁了",
+     "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28376911&topic_name=%E4%B9%A6%E8%AF%84%E5%87%BA%E5%9C%88%E5%88%B0%E5%BA%95%E7%A2%8D%E7%9D%80%E8%B0%81%E4%BA%86",
+     "heat": "30 万讨论",
+     "summary": "吧友弃书吐槽，凌晨被作者“找上门”对线到半夜；作者一篇小作文摇人，吧友反被围喷。书评一出圈，就真的变味了吗？"
+    }
+   ]
+  },
+  "什么值得买": {
+   "prefix": "SM",
+   "items": [
+    {
+     "title": "爆米花桶从25卖到99，跨年影院周边的水分都藏在哪？",
+     "url": "https://post.smzdm.com/p/arzlx5ox/",
+     "heat": "",
+     "summary": "图书音像 · 爆米花桶从25卖到99，跨年影院周边的水分都藏在哪？今年跨年，影院里最难抢的可能不是票，而是卖品部那只桶。《五月天5525大电影：昨日重现》12月31日锁定跨年场，五款\"五球\"爆米花桶炒得火热；另一边..."
+    },
+    {
+     "title": "马年珍享版开售、渠道转型定调 | 茅台12.23日报",
+     "url": "https://post.smzdm.com/p/al34m0rg/",
+     "heat": "",
+     "summary": "食品生鲜 · 马年珍享版在i茅台开售，溢价收窄到个位数；2027年定调渠道转型，26日渠道商会召开；站稳1500元的股王，机构与持有人开始分歧。马年珍享版开售，溢价收窄、入手变易贵州茅台酒（丙午马年）珍享版12月2..."
+    },
+    {
+     "title": "Luka 6官宣1月1日开售，东契奇圣诞主场战老詹 | 卢卡12.23日报",
+     "url": "https://post.smzdm.com/p/aqrkoep2/",
+     "heat": "",
+     "summary": "运动户外 · 东契奇六代签名鞋Luka 6官宣，1月1日中国率先开售；39分带队五连胜后，他将在圣诞大战主场迎战詹姆斯。Luka 6官宣：更轻更简洁，1月1日中国率先开售Jordan Brand正式发布卢卡·东契奇..."
+    },
+    {
+     "title": "整柜鹦鹉螺卖不动，圣诞源邸上新珍珠Gondolo｜百达翡丽12.23日报",
+     "url": "https://post.smzdm.com/p/a70g7v75/",
+     "heat": "",
+     "summary": "年末二手行情分化，热门款溢价收窄与降价说法同时出现；源邸圣诞活动进行中，新款珍珠带Gondolo是焦点，出手或添置前值得先对一遍。年末二级市场：热门款到底还值不值年关将近，百达翡丽的二手行情成了讨论热..."
+    },
+    {
+     "title": "快门一按取景器就黑一下：那零点几秒里，单反在忙什么",
+     "url": "https://post.smzdm.com/p/a03vlw6r/",
+     "heat": "",
+     "summary": "电脑数码 · 第一次把单反举到眼前，对着台灯调好焦，画面明亮清晰。食指按下快门，“咔”一声，取景器里突然黑了一下；还没回过神，灯又回来了。有人会心里一紧：相机不会是坏了吧？不是故障。取景时，镜头进来的光先被斜置的反..."
+    },
+    {
+     "title": "固态跌回低位、机械盘交期52周 | 硬盘12.23日报",
+     "url": "https://post.smzdm.com/p/a4q6z3rw/",
+     "heat": "",
+     "summary": "电脑数码 · 固态跌回年内低位、机械盘交期却飙到 52 周，两条行情线正走到分水岭；AI 冷数据、QLC 长期体验与 DAS 扩容，这轮买盘的判断和坑一次看全。 固态跌回低位、机械盘还在涨：两条行情线走到分水岭 ..."
+    },
+    {
+     "title": "数据泄露通知与元旦涨价传闻 | 劳力士12.23日报",
+     "url": "https://post.smzdm.com/p/anv506op/",
+     "heat": "",
+     "summary": "劳力士总部IT系统被入侵，中国等多地用户陆续收到泄露通知；岁末社区又在传2027年元旦涨公价，现在入手还是再等等，成了大家最纠结的两件事。 劳力士向多地用户发出数据泄露通知 劳力士瑞士总部部分IT系..."
+    },
+    {
+     "title": "Steam Machine卖一万值不值？三类玩家各有答案",
+     "url": "https://post.smzdm.com/p/ad7oek4p/",
+     "heat": "",
+     "summary": "游戏 · 去年夏天，V社被玩家骂惨了：一台\"只会跑Steam的盒子\"，512GB卖1049美元、手柄另买，折合人民币7100块，差不多就是两台PS5数字版的价钱，人家825GB还带手柄、只卖三千七。2TB带手柄..."
+    },
+    {
+     "title": "零下12分钟充满97%：比亚迪闪充，谁该加钱谁别加",
+     "url": "https://post.smzdm.com/p/apqwdg90/",
+     "heat": "",
+     "summary": "汽车消费 · 零下12分钟充满97%：比亚迪闪充，谁该加钱谁别加这几天全网都在传一项“特别惊艳”的闪充新技术，爆料称去年就做好了、特意留到现在才发布，官方没有回应。发布会之前，这条只能当悬案。但眼下该琢磨的事不该被..."
+    },
+    {
+     "title": "原料已跌三个月，你的蛋白粉装没看见：这降价是2027年的事",
+     "url": "https://post.smzdm.com/p/arzlx52x/",
+     "heat": "",
+     "summary": "食品生鲜 · 翻一下你的购物记录：去年买的蛋白粉，现在下单要多掏小一百。不是你的错觉，也不是店家黑你——是真正做粉的那个原料，其实已经跌了三个月，货架上的标签还没睡醒。先确认涨了多少。 界面新闻6月调查过一轮：康比..."
+    }
+   ]
+  }
+ },
+ "errors": {}
+}
